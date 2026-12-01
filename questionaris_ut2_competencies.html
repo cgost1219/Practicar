@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qüestionaris d'estudi — UT 2</title>
+<style>
+:root{--ink:#243047;--accent:#9d2456;--pale:#f7edf1;--bg:#f5f6fa;--good:#18794e;--bad:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#263244;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#762044,#b33b6d);color:white;padding:32px 18px}
+.wrap{max-width:900px;margin:auto;padding:0 16px}h1{margin:0 0 8px;font-size:clamp(1.7rem,4vw,2.5rem)}header p{margin:0;opacity:.92}
+main{padding:24px 0 60px}.panel{background:white;border-radius:16px;padding:22px;margin:0 0 18px;box-shadow:0 5px 22px #1c294010}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:650}
+.tab{background:var(--pale);color:#702044;text-align:left;border:2px solid transparent}.tab.active{border-color:var(--accent);background:#f4dce6}
+.primary{background:var(--accent);color:white}.secondary{background:#edf0f5;color:#263244}
+button:focus-visible,input:focus-visible{outline:3px solid #e6a3bd;outline-offset:2px}
+.meta{color:#667085;font-size:.92rem}.progress{height:9px;background:#eceef3;border-radius:20px;overflow:hidden;margin:12px 0 20px}.bar{height:100%;background:var(--accent);width:0;transition:width .2s}
+.q{border-top:1px solid #eceef3;padding:18px 0}.q:first-child{border:0}.q h3{font-size:1.05rem;margin:0 0 12px}
+.option{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #dfe3ea;border-radius:10px;margin:8px 0;cursor:pointer}.option:hover{background:#faf7f9}.option input{margin-top:5px;accent-color:var(--accent)}.option.correct{border-color:#65a887;background:#eef8f2}.option.wrong{border-color:#df8982;background:#fff2f0}
+.feedback{font-size:.92rem;margin:8px 0 0;color:#475467}.feedback strong{color:var(--good)}.result{font-size:1.15rem;font-weight:750}.hidden{display:none}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:520px){.panel{padding:16px}.tabs{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>UT 2 · Competències personals i socials</h1><p>50 preguntes tipus test per preparar l'examen · Tria un qüestionari i comprova les respostes.</p></div></header>
+<main class="wrap">
+<section class="panel"><h2>Tria un qüestionari</h2><p class="meta">Cada qüestionari té 10 preguntes. Pots repetir-los tantes vegades com vulguis.</p><div id="tabs" class="tabs"></div></section>
+<section class="panel" id="quizPanel"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h2 id="quizTitle" style="margin:0">Qüestionari 1</h2><div id="quizDesc" class="meta"></div></div><div id="counter" class="meta"></div></div>
+<div class="progress"><div id="bar" class="bar"></div></div><form id="quiz"></form>
+<div class="actions"><button class="primary" id="check" type="button">Corregir qüestionari</button><button class="secondary" id="retry" type="button">Torna a començar</button></div>
+<div id="result" class="panel hidden" style="margin-top:18px;background:#fbf8fa"></div>
+</section>
+</main>
+<script>
+const tests = [
+{title:"1. Competències personals i socials",desc:"Competències, hard skills i soft skills",q:[
+["Què és una competència?",["Un títol acadèmic exclusivament","Un conjunt de coneixements, destreses, capacitats i actituds","Només tenir experiència laboral","Una tasca concreta"],1,"Les competències combinen coneixements, destreses, capacitats i actituds."],
+["Què significa «saber fer»?",["Coneixements teòrics","Competències socials","Destreses","Actituds personals"],2,"El saber fer correspon a les destreses."],
+["Les hard skills són…",["Habilitats tècniques i coneixements específics del lloc de feina","Habilitats per gestionar emocions","Maneres de relacionar-se","Actituds ètiques"],0,"Les hard skills són les competències professionals i tècniques."],
+["Com s'adquireixen principalment les hard skills?",["Només per intuïció","Amb formació i experiència","Mitjançant l'empatia","Només treballant en grup"],1,"La formació i l'experiència permeten adquirir-les."],
+["Quina d'aquestes és una soft skill?",["Dominar una màquina específica","Conèixer un programa tècnic","Resoldre conflictes","Tenir un certificat professional"],2,"Resoldre conflictes és una competència personal i social."],
+["Quina opció NO apareix com a soft skill als apunts?",["Autonomia i iniciativa","Comunicació i treball en equip","Aprendre dels errors","Velocitat de mecanografia"],3,"Els apunts destaquen comunicació, equip, resolució de conflictes, ètica, autonomia, millora i adaptació."],
+["Què vol dir «saber ser i saber estar»?",["Tenir únicament coneixements tècnics","Disposar de competències personals i socials","Saber utilitzar maquinària","Tenir un càrrec directiu"],1,"Fa referència a les competències personals i socials."],
+["Dos candidats tenen la mateixa competència tècnica. Què pot marcar la diferència?",["Les soft skills","L'edat","La quantitat d'hores lliures","El nombre d'assignatures"],0,"Les soft skills poden fer que l'empresa triï el candidat ideal."],
+["Quin exemple mostra capacitat d'adaptació?",["Rebutjar qualsevol canvi","Ajustar-se a les característiques de l'empresa","Evitar aprendre","Culpar els companys"],1,"Adaptar-se a les característiques de l'empresa és una soft skill."],
+["Per ser competent en una feina, n'hi ha prou amb saber la teoria?",["Sí, sempre","Només si tens experiència","No: també cal saber fer, saber ser i saber estar","Sí, si tens un títol"],2,"Els coneixements tècnics no són suficients per si sols."]
+]},
+{title:"2. El treball en equip",desc:"Grup i equip, avantatges, disfuncions i rols de Belbin",q:[
+["Què caracteritza un equip de treball?",["Benefici exclusivament individual","Objectiu comú, repartiment de tasques i bona relació","Compartir informació sense objectiu comú","Absència de coordinació"],1,"Un equip treballa per aconseguir un benefici grupal."],
+["Quina és la diferència principal entre grup i equip segons els apunts?",["El grup sempre és més gran","L'equip cerca benefici grupal; el grup comparteix informació en benefici individual","El grup té sempre un líder","No hi ha cap diferència"],1,"L'equip comparteix un objectiu i cerca un resultat col·lectiu."],
+["Quin és un avantatge del treball en equip?",["Les solucions poden ser millors i més creatives","Sempre és més ràpid que treballar individualment","No hi ha desacords","Tothom fa exactament la mateixa tasca"],0,"La diversitat d'aportacions pot generar solucions més creatives."],
+["Quin és un possible inconvenient dels equips?",["S'aprèn dels altres","Milloren les relacions socials","El treball pot ser més lent per la dependència entre membres","Augmenta la motivació"],2,"Coordinar diverses persones pot alentir el treball."],
+["Què implica la falta de confiança?",["Que l'equip funciona millor","Que sense confiança mútua no s'assoleix un rendiment òptim","Que no cal comunicar-se","Que tothom té el mateix rol"],1,"La confiança mútua és la base del funcionament de l'equip."],
+["Què és la disfunció «temor al conflicte»?",["No voler afrontar discrepàncies per por de l'enfrontament","Discutir contínuament","Repartir les tasques","No tenir objectius"],0,"Evitar les discrepàncies impedeix tractar els problemes."],
+["Què significa evadir la responsabilitat?",["Assumir els errors propis","Culpar altres persones o factors externs dels resultats","Fer seguiment de les tasques","Comprometre's amb les decisions"],1,"És no assumir la responsabilitat que cadascú té definida."],
+["Quin rol de Belbin és creatiu i aporta idees i solucions?",["Finalitzador","Cohesionador","Cervell","Especialista"],2,"El cervell és creatiu i resol problemes difícils."],
+["Qui coordina els esforços per assolir metes i facilita la participació?",["Coordinador","Impulsor","Realitzador","Investigador de recursos"],0,"El coordinador orienta els esforços i facilita l'escolta."],
+["Quin rol transforma decisions i estratègies en tasques concretes?",["Monitor-avaluador","Realitzador","Cervell","Cohesionador"],1,"El realitzador converteix les idees en accions."]
+]},
+{title:"3. Intel·ligència emocional i conflictes",desc:"Les cinc fases i les emocions bàsiques",q:[
+["Què és la intel·ligència emocional?",["Evitar sentir emocions","Reconèixer, comprendre i gestionar emocions pròpies i alienes","Imposar les pròpies opinions","Recordar informació"],1,"Permet gestionar les emocions i millorar les relacions interpersonals."],
+["Què és l'autoconeixement emocional?",["Reconèixer i comprendre les pròpies emocions","Controlar les emocions dels altres","Ignorar els sentiments","Motivar els companys"],0,"Consisteix a identificar què sentim quan ens passa."],
+["Regular els impulsos per evitar una reacció desproporcionada és…",["Empatia","Automotivació","Autocontrol emocional","Cohesió"],2,"L'autocontrol ajuda a mantenir la calma davant situacions difícils."],
+["Trobar dins d'un mateix la disciplina i la voluntat per progressar és…",["Autoconeixement","Automotivació","Empatia","Comunicació no verbal"],1,"L'automotivació és la força interna per actuar i progressar."],
+["Comprendre els sentiments d'una altra persona i respondre adequadament és…",["Empatia","Autocontrol","Iniciativa tècnica","Planificació"],0,"L'empatia implica comprendre els sentiments dels altres."],
+["Manejar relacions interpersonals de manera efectiva correspon a…",["Autoconeixement","Habilitats socials","Por","Autocontrol"],1,"Les habilitats socials permeten gestionar i enfortir relacions."],
+["Quines són les cinc emocions bàsiques indicades als apunts?",["Alegria, tristesa, ira, por i fàstic","Alegria, sorpresa, vergonya, culpa i ira","Por, calma, orgull, tristesa i fàstic","Ira, sorpresa, enveja, alegria i por"],0,"Els apunts enumeren alegria, tristesa, ira, por i fàstic."],
+["Què pot provocar una mala gestió emocional dins un equip?",["Més confiança automàtica","Conflictes, menys productivitat i menys motivació","Cap efecte","Sempre més creativitat"],1,"La mala gestió emocional perjudica l'eficiència i l'èxit de l'equip."],
+["Quina estratègia s'indica per gestionar la por?",["Ignorar-la sempre","Identificar si l'amenaça és real o imaginària i practicar respiració conscient","Respondre agressivament","Evitar qualsevol decisió"],1,"La respiració conscient ajuda a regular la resposta del cos."],
+["Com es pot gestionar la ira segons els apunts?",["Alimentar els primers pensaments d'ira","Practicar empatia, distanciament i distracció","Culpar l'equip","No parlar mai del desacord"],1,"Cal intervenir sobre els pensaments inicials i evitar l'escalada."]
+]},
+{title:"4. La comunicació",desc:"Comunicació oral, no verbal i llenguatge corporal",q:[
+["Què és la comunicació oral?",["Transmetre un missatge amb llengua parlada","Comunicar només amb gestos","Enviar missatges escrits","Expressar-se amb postures sense parlar"],0,"La comunicació oral utilitza la llengua parlada."],
+["Quin aspecte cal tenir en compte en la comunicació oral?",["El context en què es produeix","Només el volum de veu","Només la roba","La distància entre edificis"],0,"Els apunts destaquen llenguatge, context, forma de transmetre i dificultats del missatge."],
+["Què convé fer al començament d'una exposició oral?",["Demanar disculpes abans de parlar","Explicar breument els punts que es tractaran i per què","Llegir sense ordre","Evitar mirar el públic"],1,"Una introducció breu ajuda l'auditori a situar-se."],
+["Com ha de ser el vocabulari d'una exposició?",["Sempre molt tècnic","Adaptat a l'auditori","El més complicat possible","Independent del públic"],1,"Cal adaptar el vocabulari a les persones que escolten."],
+["Què és la comunicació no verbal?",["Transmetre informació sense paraules mitjançant gestos, postures, expressions, etc.","Parlar en públic","Escriure un correu","Llegir en veu alta"],0,"Inclou gestos, expressions facials, postura, distància i entonació."],
+["Quina és una font de comunicació no verbal?",["Expressió facial","Ortografia","Bibliografia","Una nota escrita"],0,"La mirada, el somriure, la proximitat i la postura també en són fonts."],
+["Què pot indicar mirar als ulls mentre parlam?",["Desinterès","Seguretat i escolta activa","Manca de respecte","Que volem acabar"],1,"La mirada ajuda a crear confiança i respecte."],
+["Quina distància aproximada indiquen els apunts per a familiars i amics?",["50 cm","125 cm","2 metres","5 metres"],0,"Els apunts indiquen aproximadament 50 cm per a familiars i amics."],
+["Quina distància s'indica per a reunions laborals o socials?",["50 cm","125 cm","2 metres","4 metres"],1,"Per a reunions laborals o socials s'indiquen uns 125 cm."],
+["Què comunica la postura corporal?",["Només l'alçada","Actituds i sentiments cap als altres","El nivell de coneixements tècnics","La durada d'una conversa"],1,"La manera de col·locar el cos expressa actituds i sentiments."]
+]},
+{title:"5. Gestió del temps i de les tasques",desc:"Tècniques, planificació i eines digitals",q:[
+["Quin és l'objectiu de gestionar bé el temps?",["Fer més coses a qualsevol preu","Fer les tasques millor sense acabar estressat","Ocupar cada minut sense descans","Treballar sempre més hores"],1,"No es tracta de fer més coses amb menys temps, sinó de fer-les millor."],
+["Quin benefici té organitzar-se?",["Oblidar menys tasques i tenir clar què fer i quan","Eliminar la necessitat de treballar en equip","No haver de planificar","Fer totes les tasques alhora"],0,"L'organització redueix oblits i caos."],
+["En què consisteix la tècnica del pla del dia?",["Fer una llista de tasques ordenades per prioritat","Començar per qualsevol tasca","No planificar","Fer una llista de 20 tasques imprescindibles"],0,"Es recomana preparar una llista prioritzada abans de començar."],
+["Quantes coses importants recomanen com a màxim al pla del dia?",["2","5","10","15"],1,"Els apunts recomanen no més de cinc coses importants."],
+["Què proposa el mètode «Primer el més difícil»?",["Deixar la tasca difícil per al final","Fer primer la tasca complicada o que menys ve de gust","Alternar tasques cada minut","Eliminar les tasques difícils"],1,"Fer-la primer evita tenir-la present durant tota la jornada."],
+["En què consisteix la tècnica dels blocs de temps?",["Dividir el dia en franges de treball","Fer totes les tasques alhora","Treballar sense horari","Dedicar tot el dia a una única tasca"],0,"S'assignen franges del dia a tipus de tasques."],
+["Per a què serveix el matalàs de 10 minuts?",["Per allargar totes les reunions","Per deixar marge entre activitats davant imprevistos","Per evitar planificar","Per afegir distraccions"],1,"Cal preveure marge; per exemple, reservar 40 minuts si calculam que en calen 30."],
+["Què recomanen fer durant una tasca important?",["Consultar el mòbil sovint","Evitar distraccions com el mòbil i el correu constant","Obrir moltes tasques alhora","Aturar-se cada minut"],1,"Eliminar distraccions ajuda a mantenir la concentració."],
+["Quina eina permet compartir calendaris i programar reunions i recordatoris?",["Trello","Google Calendar","Evernote","Focus To-Do"],1,"Google Calendar serveix per programar reunions, terminis i tasques amb recordatoris."],
+["Quina eina dels apunts es basa en la tècnica Pomodoro?",["Notion","Microsoft To Do","Focus To-Do","Google Calendar"],2,"Focus To-Do treballa amb intervals i descansos."]
+]}
+];
+
+const tabs=document.getElementById('tabs'), form=document.getElementById('quiz');
+let current=0, submitted=false;
+function renderTabs(){tabs.innerHTML='';tests.forEach((t,i)=>{const b=document.createElement('button');b.className='tab'+(i===current?' active':'');b.textContent=t.title;b.onclick=()=>{current=i;render();};tabs.appendChild(b);});}
+function render(){submitted=false;renderTabs();const t=tests[current];document.getElementById('quizTitle').textContent=t.title;document.getElementById('quizDesc').textContent=t.desc;document.getElementById('counter').textContent=t.q.length+' preguntes';document.getElementById('result').classList.add('hidden');document.getElementById('bar').style.width='0%';form.innerHTML='';
+t.q.forEach((q,i)=>{const box=document.createElement('div');box.className='q';const h=document.createElement('h3');h.textContent=(i+1)+'. '+q[0];box.appendChild(h);q[1].forEach((opt,j)=>{const lab=document.createElement('label');lab.className='option';const inp=document.createElement('input');inp.type='radio';inp.name='q'+i;inp.value=j;const span=document.createElement('span');span.textContent=String.fromCharCode(65+j)+'. '+opt;lab.append(inp,span);box.appendChild(lab);});const fb=document.createElement('div');fb.className='feedback hidden';fb.id='fb'+i;box.appendChild(fb);form.appendChild(box);});}
+document.getElementById('check').onclick=()=>{if(submitted)return;const t=tests[current];let score=0,answered=0;t.q.forEach((q,i)=>{const chosen=form.querySelector('input[name="q'+i+'"]:checked');const fb=document.getElementById('fb'+i);fb.classList.remove('hidden');const labels=form.querySelectorAll('.q')[i].querySelectorAll('.option');labels.forEach((l,j)=>{if(j===q[2])l.classList.add('correct');if(chosen&&j===Number(chosen.value)&&j!==q[2])l.classList.add('wrong');});if(chosen){answered++;if(Number(chosen.value)===q[2])score++;}fb.innerHTML=(chosen&&Number(chosen.value)===q[2]?'<strong>Correcte!</strong> ':'<strong>Resposta correcta: '+String.fromCharCode(65+q[2])+'.</strong> ')+q[3];});submitted=true;document.getElementById('bar').style.width='100%';const r=document.getElementById('result');r.classList.remove('hidden');r.innerHTML='<div class="result">Resultat: '+score+' / '+t.q.length+' ('+Math.round(score/t.q.length*100)+'%)</div><p>Has contestat '+answered+' de '+t.q.length+' preguntes.</p><p>'+(score>=8?'Molt bé! Continua repassant.':score>=5?'Vas pel bon camí: revisa les explicacions de les errades.':'Convé repassar aquest apartat i tornar-ho a provar.')+'</p>';r.scrollIntoView({behavior:'smooth',block:'nearest'});};
+document.getElementById('retry').onclick=render;
+render();
+</script>
+</body></html>
