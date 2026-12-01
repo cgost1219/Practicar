@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menú de qüestionaris</title>
+<style>
+:root{--ink:#243047;--muted:#667085;--accent:#8d2854;--bg:#f4f5f9;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#54203e,#a83d6d);color:white;padding:42px 18px 34px}
+.wrap{max-width:1050px;margin:auto;padding:0 18px}
+header h1{font-size:clamp(2rem,5vw,3rem);margin:0 0 8px}
+header p{margin:0;opacity:.9}
+main{padding:26px 0 60px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.search{flex:1;min-width:220px;padding:13px 15px;border:1px solid #d8dce5;border-radius:12px;font:inherit;background:white}
+.count{color:var(--muted);font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}
+.subject{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 5px 22px #1c294010;border:1px solid #eceef3}
+.subject-head{display:flex;gap:13px;align-items:center;margin-bottom:15px}
+.icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#f7eaf0;font-size:25px}
+.subject h2{font-size:1.15rem;margin:0}
+.subject small{color:var(--muted)}
+.tests{display:grid;gap:9px}
+.test-link{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;background:#f7f8fb;color:#344054;text-decoration:none;border:1px solid transparent}
+.test-link:hover{border-color:#dca9bf;background:#fff8fb}
+.test-link span:last-child{color:var(--accent);font-weight:700}
+.empty{padding:30px;text-align:center;color:var(--muted);background:white;border-radius:14px;grid-column:1/-1}
+footer{color:var(--muted);font-size:.88rem;text-align:center;padding:20px}
+@media(max-width:500px){header{padding-top:30px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>📚 Els meus qüestionaris</h1>
+  <p>Tria una questionari i practica els tests per preparar els exàmens.</p>
+ </div>
+</header>
+<main class="wrap">
+ <div class="toolbar">
+  <input id="search" class="search" type="search" placeholder="Cerca una assignatura o un qüestionari..." aria-label="Cerca">
+  <div class="count" id="count"></div>
+ </div>
+ <section class="grid" id="subjects" aria-live="polite"></section>
+</main>
+<footer>Menú personal d'estudi · Afegeix o modifica assignatures al codi HTML.</footer>
+
+<script>
+// MODIFICA AQUESTA LLISTA per afegir les teves assignatures i qüestionaris.
+// Cada qüestionari ha d'apuntar al seu fitxer HTML dins del mateix repositori.
+const assignatures = [
+ {
+  nom: "IPO",
+  icona: "🎯",
+  tests: [
+   {nom: "UT 2 · Competències personals i socials", fitxer: "questionaris_ut2_competencies.html"}
+  ]
+ },
+];
+
+const container = document.getElementById("subjects");
+const search = document.getElementById("search");
+const count = document.getElementById("count");
+
+function pintaMenu() {
+ const terme = search.value.trim().toLocaleLowerCase("ca");
+ const filtrades = assignatures.map(a => ({
+  ...a,
+  tests: a.tests.filter(t => (a.nom + " " + t.nom).toLocaleLowerCase("ca").includes(terme))
+ })).filter(a => a.nom.toLocaleLowerCase("ca").includes(terme) || a.tests.length);
+
+ container.innerHTML = "";
+ let total = 0;
+ filtrades.forEach(a => {
+  total += a.tests.length;
+  const card = document.createElement("article");
+  card.className = "subject";
+  const head = document.createElement("div");
+  head.className = "subject-head";
+  const icon = document.createElement("div");
+  icon.className = "icon";
+  icon.textContent = a.icona;
+  const title = document.createElement("div");
+  const h = document.createElement("h2");
+  h.textContent = a.nom;
+  const small = document.createElement("small");
+  small.textContent = a.tests.length + (a.tests.length === 1 ? " qüestionari" : " qüestionaris");
+  title.append(h, small);
+  head.append(icon, title);
+  const list = document.createElement("div");
+  list.className = "tests";
+  a.tests.forEach(t => {
+   const link = document.createElement("a");
+   link.className = "test-link";
+   link.href = t.fitxer;
+   const name = document.createElement("span");
+   name.textContent = t.nom;
+   const arrow = document.createElement("span");
+   arrow.textContent = "→";
+   link.append(name, arrow);
+   list.append(link);
+  });
+  card.append(head, list);
+  container.append(card);
+ });
+ count.textContent = total + (total === 1 ? " qüestionari" : " qüestionaris") + " disponibles";
+ if (!filtrades.length) {
+  const empty = document.createElement("div");
+  empty.className = "empty";
+  empty.textContent = "No s'ha trobat cap assignatura o qüestionari.";
+  container.append(empty);
+ }
+}
+search.addEventListener("input", pintaMenu);
+pintaMenu();
+</script>
+</body>
+</html>
