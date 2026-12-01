@@ -149,7 +149,6 @@
       cursor: not-allowed;
     }
 
-    /* HUD / Stats bar */
     .hud {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -435,7 +434,7 @@
       </p>
 
       <div class="actions-row">
-        <button id="start-btn" class="btn btn-primary">Començar l'examen</button>
+        <button id="start-btn" type="button" class="btn btn-primary">Començar l'examen</button>
       </div>
     </section>
 
@@ -493,8 +492,8 @@
         </div>
 
         <div class="actions-row">
-          <button id="quit-btn" class="btn btn-danger">Finalitzar / Abandonar</button>
-          <button id="next-btn" class="btn btn-primary" disabled>Següent pregunta →</button>
+          <button id="quit-btn" type="button" class="btn btn-danger">Finalitzar / Abandonar</button>
+          <button id="next-btn" type="button" class="btn btn-primary" disabled>Següent pregunta →</button>
         </div>
       </div>
     </section>
@@ -544,88 +543,87 @@
       <div id="wrong-review-container"></div>
 
       <div class="actions-row">
-        <button id="restart-btn" class="btn btn-primary">Tornar a fer l'examen</button>
-        <button id="home-btn" class="btn btn-secondary">Tornar a la descripció</button>
+        <button id="restart-btn" type="button" class="btn btn-primary">Tornar a fer l'examen</button>
+        <button id="home-btn" type="button" class="btn btn-secondary">Tornar a la descripció</button>
       </div>
     </section>
   </div>
 
   <script>
-    // Dibuixos esquemàtics SVG per a les 7 expressions facials de comunicació no verbal
     function renderFaceSVG(type) {
-      // Esquema geomètric net i diferenciat per a cada emoció
       const schemas = {
         ira: `
           <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Ira">
             <circle cx="105" cy="75" r="58" fill="#334155" stroke="#f87171" stroke-width="2.5"/>
-            <!-- Selles juntes i cap avall -->
             <line x1="68" y1="48" x2="98" y2="62" stroke="#f1f5f9" stroke-width="4" stroke-linecap="round"/>
             <line x1="142" y1="48" x2="112" y2="62" stroke="#f1f5f9" stroke-width="4" stroke-linecap="round"/>
-            <!-- Mirada ferotge -->
             <circle cx="84" cy="67" r="5" fill="#f87171"/>
             <circle cx="126" cy="67" r="5" fill="#f87171"/>
-            <!-- Llavis apretats i estrets -->
             <line x1="80" y1="104" x2="130" y2="104" stroke="#f1f5f9" stroke-width="4.5" stroke-linecap="round"/>
           </svg>`,
         tristesa: `
           <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Tristesa">
             <circle cx="105" cy="75" r="58" fill="#334155" stroke="#60a5fa" stroke-width="2.5"/>
-            <!-- Parpella superior caiguda i mirada perduda -->
             <path d="M70 65 Q84 73 98 65" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
             <path d="M112 65 Q126 73 140 65" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
             <circle cx="84" cy="71" r="3.5" fill="#93c5fd"/>
             <circle cx="126" cy="71" r="3.5" fill="#93c5fd"/>
-            <!-- Extrems del llavi lleugerament caiguts -->
             <path d="M82 108 Q105 95 128 108" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
           </svg>`,
         felicitat: `
           <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Felicitat">
             <circle cx="105" cy="75" r="58" fill="#334155" stroke="#4ade80" stroke-width="2.5"/>
-            <!-- Peus de gall i galtes aixecades -->
             <path d="M70 66 Q84 55 98 66" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
             <path d="M112 66 Q126 55 140 66" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
             <line x1="62" y1="62" x2="68" y2="65" stroke="#4ade80" stroke-width="2"/>
             <line x1="62" y1="68" x2="68" y2="68" stroke="#4ade80" stroke-width="2"/>
             <line x1="148" y1="62" x2="142" y2="65" stroke="#4ade80" stroke-width="2"/>
             <line x1="148" y1="68" x2="142" y2="68" stroke="#4ade80" stroke-width="2"/>
-            <!-- Somriure ampli -->
             <path d="M78 96 Q105 118 132 96 Z" fill="#4ade80" stroke="#f1f5f9" stroke-width="2.5"/>
           </svg>`,
         por: `
           <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Por">
             <circle cx="105" cy="75" r="58" fill="#334155" stroke="#f59e0b" stroke-width="2.5"/>
-            <!-- Selles aixecades i unides -->
             <path d="M70 54 Q88 38 105 52 Q122 38 140 54" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
-            <!-- Ulls oberts amb parpelles tenses -->
             <circle cx="84" cy="68" r="7" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
             <circle cx="126" cy="68" r="7" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
             <circle cx="84" cy="68" r="3" fill="#f1f5f9"/>
             <circle cx="126" cy="68" r="3" fill="#f1f5f9"/>
-            <!-- Llavis estirats horitzontalment cap endarrere -->
             <line x1="72" y1="103" x2="138" y2="103" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
           </svg>`,
         fastic: `
           <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Fàstic">
             <circle cx="105" cy="75" r="58" fill="#334155" stroke="#a855f7" stroke-width="2.5"/>
-            <!-- Ulls mig tancats -->
             <line x1="72" y1="64" x2="96" y2="66" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
             <line x1="138" y1="64" x2="114" y2="66" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
-            <!-- Nas arrugat -->
             <path d="M100 68 L110 73 L99 78 L111 83" fill="none" stroke="#c084fc" stroke-width="2.8" stroke-linecap="round"/>
-            <!-- Llavi superior aixecat -->
             <path d="M80 103 Q95 92 105 97 Q115 92 130 103" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
           </svg>`,
         sorpresa: `
           <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Sorpresa">
             <circle cx="105" cy="75" r="58" fill="#334155" stroke="#38bdf8" stroke-width="2.5"/>
-            <!-- Selles arquejades cap amunt -->
             <path d="M70 50 Q84 36 98 50" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
             <path d="M112 50 Q126 36 140 50" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
-            <!-- Ulls i boca oberts -->
             <circle cx="84" cy="66" r="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
             <circle cx="126" cy="66" r="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
             <ellipse cx="105" cy="103" rx="11" ry="15" fill="#0f172a" stroke="#f1f5f9" stroke-width="3"/>
           </svg>`,
         menyspreu: `
           <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Menyspreu">
-            <cir
+            <circle cx="105" cy="75" r="58" fill="#334155" stroke="#fb7185" stroke-width="2.5"/>
+            <circle cx="84" cy="65" r="4" fill="#f1f5f9"/>
+            <circle cx="126" cy="65" r="4" fill="#f1f5f9"/>
+            <path d="M84 103 L114 101 L128 91" fill="none" stroke="#f1f5f9" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`
+      };
+      return schemas[type] || "";
+    }
+
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        topic: "1. Competències",
+        q: "Segons el temari, quina combinació defineix exactament el que es necessita per ser competent en una feina, més enllà de posseir únicament els sabers?",
+        options: [
+          "Saber fer (destreses) i saber ser / saber estar (competències personals i socials)",
+          "Saber estar (normativa) i saber diri
