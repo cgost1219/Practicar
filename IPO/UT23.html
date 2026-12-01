@@ -548,73 +548,16 @@
       </div>
     </section>
   </div>
-
   <script>
     function renderFaceSVG(type) {
       const schemas = {
-        ira: `
-          <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Ira">
-            <circle cx="105" cy="75" r="58" fill="#334155" stroke="#f87171" stroke-width="2.5"/>
-            <line x1="68" y1="48" x2="98" y2="62" stroke="#f1f5f9" stroke-width="4" stroke-linecap="round"/>
-            <line x1="142" y1="48" x2="112" y2="62" stroke="#f1f5f9" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="84" cy="67" r="5" fill="#f87171"/>
-            <circle cx="126" cy="67" r="5" fill="#f87171"/>
-            <line x1="80" y1="104" x2="130" y2="104" stroke="#f1f5f9" stroke-width="4.5" stroke-linecap="round"/>
-          </svg>`,
-        tristesa: `
-          <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Tristesa">
-            <circle cx="105" cy="75" r="58" fill="#334155" stroke="#60a5fa" stroke-width="2.5"/>
-            <path d="M70 65 Q84 73 98 65" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M112 65 Q126 73 140 65" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
-            <circle cx="84" cy="71" r="3.5" fill="#93c5fd"/>
-            <circle cx="126" cy="71" r="3.5" fill="#93c5fd"/>
-            <path d="M82 108 Q105 95 128 108" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
-          </svg>`,
-        felicitat: `
-          <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Felicitat">
-            <circle cx="105" cy="75" r="58" fill="#334155" stroke="#4ade80" stroke-width="2.5"/>
-            <path d="M70 66 Q84 55 98 66" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M112 66 Q126 55 140 66" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="62" y1="62" x2="68" y2="65" stroke="#4ade80" stroke-width="2"/>
-            <line x1="62" y1="68" x2="68" y2="68" stroke="#4ade80" stroke-width="2"/>
-            <line x1="148" y1="62" x2="142" y2="65" stroke="#4ade80" stroke-width="2"/>
-            <line x1="148" y1="68" x2="142" y2="68" stroke="#4ade80" stroke-width="2"/>
-            <path d="M78 96 Q105 118 132 96 Z" fill="#4ade80" stroke="#f1f5f9" stroke-width="2.5"/>
-          </svg>`,
-        por: `
-          <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Por">
-            <circle cx="105" cy="75" r="58" fill="#334155" stroke="#f59e0b" stroke-width="2.5"/>
-            <path d="M70 54 Q88 38 105 52 Q122 38 140 54" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
-            <circle cx="84" cy="68" r="7" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
-            <circle cx="126" cy="68" r="7" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
-            <circle cx="84" cy="68" r="3" fill="#f1f5f9"/>
-            <circle cx="126" cy="68" r="3" fill="#f1f5f9"/>
-            <line x1="72" y1="103" x2="138" y2="103" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
-          </svg>`,
-        fastic: `
-          <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Fàstic">
-            <circle cx="105" cy="75" r="58" fill="#334155" stroke="#a855f7" stroke-width="2.5"/>
-            <line x1="72" y1="64" x2="96" y2="66" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="138" y1="64" x2="114" y2="66" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M100 68 L110 73 L99 78 L111 83" fill="none" stroke="#c084fc" stroke-width="2.8" stroke-linecap="round"/>
-            <path d="M80 103 Q95 92 105 97 Q115 92 130 103" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
-          </svg>`,
-        sorpresa: `
-          <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Sorpresa">
-            <circle cx="105" cy="75" r="58" fill="#334155" stroke="#38bdf8" stroke-width="2.5"/>
-            <path d="M70 50 Q84 36 98 50" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M112 50 Q126 36 140 50" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
-            <circle cx="84" cy="66" r="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
-            <circle cx="126" cy="66" r="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
-            <ellipse cx="105" cy="103" rx="11" ry="15" fill="#0f172a" stroke="#f1f5f9" stroke-width="3"/>
-          </svg>`,
-        menyspreu: `
-          <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Menyspreu">
-            <circle cx="105" cy="75" r="58" fill="#334155" stroke="#fb7185" stroke-width="2.5"/>
-            <circle cx="84" cy="65" r="4" fill="#f1f5f9"/>
-            <circle cx="126" cy="65" r="4" fill="#f1f5f9"/>
-            <path d="M84 103 L114 101 L128 91" fill="none" stroke="#f1f5f9" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>`
+        ira: `<svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Ira"><circle cx="105" cy="75" r="58" fill="#334155" stroke="#f87171" stroke-width="2.5"/><line x1="68" y1="48" x2="98" y2="62" stroke="#f1f5f9" stroke-width="4" stroke-linecap="round"/><line x1="142" y1="48" x2="112" y2="62" stroke="#f1f5f9" stroke-width="4" stroke-linecap="round"/><circle cx="84" cy="67" r="5" fill="#f87171"/><circle cx="126" cy="67" r="5" fill="#f87171"/><line x1="80" y1="104" x2="130" y2="104" stroke="#f1f5f9" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+        tristesa: `<svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Tristesa"><circle cx="105" cy="75" r="58" fill="#334155" stroke="#60a5fa" stroke-width="2.5"/><path d="M70 65 Q84 73 98 65" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/><path d="M112 65 Q126 73 140 65" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/><circle cx="84" cy="71" r="3.5" fill="#93c5fd"/><circle cx="126" cy="71" r="3.5" fill="#93c5fd"/><path d="M82 108 Q105 95 128 108" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+        felicitat: `<svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Felicitat"><circle cx="105" cy="75" r="58" fill="#334155" stroke="#4ade80" stroke-width="2.5"/><path d="M70 66 Q84 55 98 66" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/><path d="M112 66 Q126 55 140 66" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/><line x1="62" y1="62" x2="68" y2="65" stroke="#4ade80" stroke-width="2"/><line x1="62" y1="68" x2="68" y2="68" stroke="#4ade80" stroke-width="2"/><line x1="148" y1="62" x2="142" y2="65" stroke="#4ade80" stroke-width="2"/><line x1="148" y1="68" x2="142" y2="68" stroke="#4ade80" stroke-width="2"/><path d="M78 96 Q105 118 132 96 Z" fill="#4ade80" stroke="#f1f5f9" stroke-width="2.5"/></svg>`,
+        por: `<svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Por"><circle cx="105" cy="75" r="58" fill="#334155" stroke="#f59e0b" stroke-width="2.5"/><path d="M70 54 Q88 38 105 52 Q122 38 140 54" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/><circle cx="84" cy="68" r="7" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/><circle cx="126" cy="68" r="7" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/><circle cx="84" cy="68" r="3" fill="#f1f5f9"/><circle cx="126" cy="68" r="3" fill="#f1f5f9"/><line x1="72" y1="103" x2="138" y2="103" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+        fastic: `<svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Fàstic"><circle cx="105" cy="75" r="58" fill="#334155" stroke="#a855f7" stroke-width="2.5"/><line x1="72" y1="64" x2="96" y2="66" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/><line x1="138" y1="64" x2="114" y2="66" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/><path d="M100 68 L110 73 L99 78 L111 83" fill="none" stroke="#c084fc" stroke-width="2.8" stroke-linecap="round"/><path d="M80 103 Q95 92 105 97 Q115 92 130 103" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+        sorpresa: `<svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Sorpresa"><circle cx="105" cy="75" r="58" fill="#334155" stroke="#38bdf8" stroke-width="2.5"/><path d="M70 50 Q84 36 98 50" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/><path d="M112 50 Q126 36 140 50" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/><circle cx="84" cy="66" r="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><circle cx="126" cy="66" r="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><ellipse cx="105" cy="103" rx="11" ry="15" fill="#0f172a" stroke="#f1f5f9" stroke-width="3"/></svg>`,
+        menyspreu: `<svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Menyspreu"><circle cx="105" cy="75" r="58" fill="#334155" stroke="#fb7185" stroke-width="2.5"/><circle cx="84" cy="65" r="4" fill="#f1f5f9"/><circle cx="126" cy="65" r="4" fill="#f1f5f9"/><path d="M84 103 L114 101 L128 91" fill="none" stroke="#f1f5f9" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
       };
       return schemas[type] || "";
     }
@@ -626,4 +569,2159 @@
         q: "Segons el temari, quina combinació defineix exactament el que es necessita per ser competent en una feina, més enllà de posseir únicament els sabers?",
         options: [
           "Saber fer (destreses) i saber ser / saber estar (competències personals i socials)",
-          "Saber estar (normativa) i saber diri
+          "Saber estar (normativa) i saber dirigir (autoritat jeràrquica formal)",
+          "Saber fer (tècnica) i saber delegar (assignació de tasques rutinàries)",
+          "Saber ser (ètica) i saber negociar (resolució de conflictes contractuals)"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el document indica que cal tenir els sabers (coneixements), el saber fer (destreses) i el saber ser i saber estar (competències personals i socials).",
+          "Incorrecte: el text no parla de saber dirigir ni d'autoritat jeràrquica com a eix de la competència.",
+          "Incorrecte: delegar tasques no és el segon pilar descrit al punt 1 del temari.",
+          "Incorrecte: negociar contractes no forma part de la definició general de competència del document."
+        ]
+      },
+      {
+        id: 2,
+        topic: "1. Competències",
+        q: "Quina afirmació sobre les hard skills s'ajusta exactament al que estableix el document?",
+        options: [
+          "S'adquireixen amb formació i experiència i, un cop apreses, són quasi impossibles d'oblidar",
+          "S'adquireixen únicament en l'entorn laboral i es perden fàcilment si no es practiquen cada setmana",
+          "Són aptituds innates vinculades al caràcter que permeten adaptar-se a qualsevol cultura empresarial",
+          "Són habilitats transversals de relació que determinen si un candidat és ideal o només idoni"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el temari defineix les hard skills com a habilitats tècniques i coneixements específics que, un cop apresos amb formació i experiència, són quasi impossibles d'oblidar.",
+          "Incorrecte: el document diu explícitament el contrari respecte a oblidar-les i esmenta formació i experiència.",
+          "Incorrecte: això descriu trets propis de les soft skills o d'aspectes actitudinals, no de les hard skills.",
+          "Incorrecte: marcar la diferència entre candidat idoni i ideal és un tret atribuït a les soft skills."
+        ]
+      },
+      {
+        id: 3,
+        topic: "1. Competències",
+        q: "Davant de dos candidats amb exactament la mateixa competència tècnica, quin criteri fa decantar l'empresa segons el temari?",
+        options: [
+          "El nivell de domini de les soft skills, que distingeix el candidat ideal de l'idoni",
+          "L'antiguitat en el sector anterior, encara que mostri resistència a la millora contínua",
+          "La preferència per treballar de manera aïllada per evitar dependències internes",
+          "El volum de titulacions acumulades, sense valorar l'autonomia ni la iniciativa"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el document afirma que les soft skills marquen la diferència entre un candidat idoni i el candidat ideal davant mateixa competència tècnica.",
+          "Incorrecte: el temari no associa l'antiguitat sense soft skills a la decisió final de l'empresa.",
+          "Incorrecte: l'aïllament o la manca d'habilitats socials va en contra de les soft skills del temari.",
+          "Incorrecte: l'acumulació de títols tècnics ja queda coberta per la competència tècnica igualada."
+        ]
+      },
+      {
+        id: 4,
+        topic: "1. Competències",
+        q: "Quin dels elements següents NO figura explícitament com a exemple de soft skill dins del llistat de l'apartat 1?",
+        options: [
+          "La capacitat de negociació salarial en convenis col·lectius",
+          "L'aprenentatge a partir dels errors i la millora contínua",
+          "L'adaptació a les característiques pròpies de l'empresa",
+          "L'autonomia, la iniciativa i el comportament ètic"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la negociació salarial en convenis no apareix al llistat de soft skills de l'apartat 1.",
+          "Incorrecte: aprendre dels errors i la millora contínua sí que s'esmenten com a soft skills.",
+          "Incorrecte: adaptar-se a les característiques de l'empresa forma part explícita del llistat.",
+          "Incorrecte: l'autonomia, la iniciativa i el comportament ètic figuren tots tres al temari."
+        ]
+      },
+      {
+        id: 5,
+        topic: "1. Competències",
+        q: "A què fa referència el comportament ètic dins de les soft skills segons el document?",
+        options: [
+          "Al comportament cap als altres companys i cap a la mateixa empresa",
+          "Al compliment estricte de les lleis fiscals i mercantils del sector",
+          "A la priorització dels interessos personals per sobre de l'organització",
+          "A l'evitació sistemàtica de qualsevol discrepància amb la direcció"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el punt 1 concreta el comportament ètic cap als altres i cap a l'empresa.",
+          "Incorrecte: el temari no ho defineix en termes de dret fiscal o mercantil.",
+          "Incorrecte: anteposar l'interès propi s'oposa a l'esperit d'equip i ètica del text.",
+          "Incorrecte: evitar discrepàncies és el temor al conflicte, no la definició de comportament ètic."
+        ]
+      },
+      {
+        id: 6,
+        topic: "1. Competències",
+        q: "Quina relació és correcta entre sabers, saber fer i saber ser i saber estar en el marc de l'apartat 1?",
+        options: [
+          "Els sabers són els coneixements; el saber fer, les destreses; el saber ser/estar, les competències personals i socials",
+          "Els sabers són les destreses; el saber fer, les actituds; el saber ser/estar, els coneixements tècnics",
+          "Els sabers són les habilitats socials; el saber fer, l'ètica; el saber ser/estar, l'experiència prèvia",
+          "Totes les altres opcions són correctes"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: aquesta correspondència és exactament la que estableix la pàgina 4 del PDF.",
+          "Incorrecte: inverteix els significats de coneixements, destreses i competències personals i socials.",
+          "Incorrecte: desplaça tots els conceptes respecte al text original.",
+          "Incorrecte: només la primera correspondència és fidel al temari."
+        ]
+      },
+      {
+        id: 7,
+        topic: "1. Competències",
+        q: "Quin tret caracteritza les hard skills respecte al lloc de treball concret?",
+        options: [
+          "Són habilitats tècniques i coneixements específics d'aquell lloc",
+          "Són trets emocionals que depenen de l'estat d'ànim del moment",
+          "Són dinàmiques grupals que només apareixen en equips grans",
+          "Són pautes de cortesia i salutació en reunions formals"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el document defineix les hard skills com a habilitats tècniques i coneixements específics del lloc de treball concret.",
+          "Incorrecte: això correspon a emocions o gestió emocional, no a hard skills.",
+          "Incorrecte: les hard skills pertanyen al bagatge tècnic del lloc, no a una dinàmica grupal.",
+          "Incorrecte: les formes de tracte o comunicació són un altre àmbit del temari."
+        ]
+      },
+      {
+        id: 8,
+        topic: "1. Competències",
+        q: "En el vocabulari del temari, quin parell de termes s'equipara directament a competències personals i socials?",
+        options: [
+          "Soft skills",
+          "Hard skills",
+          "Rols funcionals",
+          "Protocols operatius"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el títol de l'apartat 1.2 és Soft Skills (competències personals i socials).",
+          "Incorrecte: les hard skills equivalen a competències professionals/tècniques.",
+          "Incorrecte: els rols funcionals no apareixen com a sinònim d'aquest apartat.",
+          "Incorrecte: els protocols operatius no equivalen a soft skills en el text."
+        ]
+      },
+      {
+        id: 9,
+        topic: "2. Equips de treball",
+        q: "Quins són els tres pilars que defineixen què és el treball en equip a l'inici de l'apartat 2?",
+        options: [
+          "Objectius comuns, confiança mútua i bona comunicació",
+          "Lideratge únic, jerarquia rígida i repartiment igualitari d'hores",
+          "Competitivitat interna, autonomia absoluta i avaluació individual",
+          "Planificació setmanal, reunions diàries i rotació obligatòria"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 8 assenyala objectius comuns, confiança mútua i bona comunicació.",
+          "Incorrecte: el text no basa el treball en equip en la jerarquia rígida ni en l'avaluació individual.",
+          "Incorrecte: la competitivitat interna o l'aïllament s'oposen al benefici d'equip.",
+          "Incorrecte: aquests elements no constitueixen els tres pilars inicials del treball en equip."
+        ]
+      },
+      {
+        id: 10,
+        topic: "2. Equips de treball",
+        q: "Quina diferència fonamental separa un equip de treball d'un grup de treball segons l'apartat 2.1?",
+        options: [
+          "L'equip cerca un benefici grupal amb objectiu comú i tasques ben repartides; el grup comparteix informació en benefici individual",
+          "L'equip només es reuneix en línia i el grup treballa sempre en un mateix despatx físic",
+          "L'equip no té relació entre membres i el grup sempre té un objectiu comú obligatori",
+          "Cap de les altres opcions és correcta"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: l'equip busca benefici grupal amb objectiu comú, repartiment adequat de tasques i bona relació; el grup comparteix informació amb benefici individual.",
+          "Incorrecte: el document no fa aquesta distinció per canal presencial o digital.",
+          "Incorrecte: inverteix el paper de l'objectiu comú i la relació entre membres.",
+          "Incorrecte: la primera opció recull exactament la diferència del punt 2.1."
+        ]
+      },
+      {
+        id: 11,
+        topic: "2. Equips de treball",
+        q: "Com s'aconsegueix el benefici grupal en un equip de treball segons el punt 2.1?",
+        options: [
+          "Mitjançant els esforços individuals orientats a un objectiu comú",
+          "Eliminant les aportacions individuals per substituir-les per decisions automàtiques",
+          "Concentrant tot l'esforç en el membre amb més experiència tècnica",
+          "Evitant qualsevol repartiment previ de tasques per improvisar sobre la marxa"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el text explica que mitjançant els esforços individuals es pretén aconseguir un benefici grupal.",
+          "Incorrecte: el benefici grupal es construeix a partir dels esforços individuals, no eliminant-los.",
+          "Incorrecte: no es redueix a l'esforç d'una sola persona.",
+          "Incorrecte: cal un repartiment adequat de tasques."
+        ]
+      },
+      {
+        id: 12,
+        topic: "2. Equips de treball",
+        q: "Quins aspectes relacionals concrets milloren gràcies als equips de treball segons el punt 2.2?",
+        options: [
+          "L'assertivitat, l'empatia, l'escolta activa i el respecte",
+          "La resignació, la conformitat, la prudència excessiva i l'obediència",
+          "La competitivitat, l'ambició individual, la rapidesa i l'autosuficiència",
+          "La prudència, l'obediència, la rapidesa i la discreció"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 10 llista exactament l'assertivitat, l'empatia, l'escolta activa i el respecte.",
+          "Incorrecte: aquests termes no apareixen en la llista d'avantatges relacionals de l'equip.",
+          "Incorrecte: l'ambició individual o la competitivitat interna no són avantatges d'equip.",
+          "Incorrecte: no correspon als quatre aspectes relacionals indicats al text."
+        ]
+      },
+      {
+        id: 13,
+        topic: "2. Equips de treball",
+        q: "Per què pot augmentar la motivació dels membres dins d'un equip segons el punt 2.2?",
+        options: [
+          "Perquè se senten rellevants i més segurs dins del grup",
+          "Perquè redueixen la seva responsabilitat i no han de retre comptes",
+          "Perquè reben un salari superior automàticament en entrar a l'equip",
+          "Perquè eviten qualsevol interacció amb la resta de companys"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el document assenyala que augmenta la motivació en sentir-se rellevants i que els membres se senten més segurs.",
+          "Incorrecte: eludir responsabilitats és una disfunció, no la causa de la motivació positiva.",
+          "Incorrecte: el text no menciona cap compensació salarial automàtica.",
+          "Incorrecte: l'evitació de la interacció és contrària al treball en equip."
+        ]
+      },
+      {
+        id: 14,
+        topic: "2. Equips de treball",
+        q: "Quin és un dels inconvenients del treball en equip relacionat amb el ritme de feina?",
+        options: [
+          "Pot ser més lent que de manera individual perquè hi ha més persones i depenen les unes de les altres",
+          "Sempre és més lent que el treball individual sense excepció en qualsevol tasca",
+          "Només és lent quan l'equip supera les deu persones amb rols definits",
+          "Esdevé lent únicament per la manca d'eines digitals compartides"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el text diu que pot ser més lent que de manera individual en haver-hi més persones i dependre les unes de les altres.",
+          "Incorrecte: el temari utilitza pot ser, no una llei absoluta sense excepció.",
+          "Incorrecte: no fixa un llindar numèric de deu persones per a aquest inconvenient.",
+          "Incorrecte: la causa explicitada és la major quantitat de persones i la dependència mútua."
+        ]
+      },
+      {
+        id: 15,
+        topic: "2. Equips de treball",
+        q: "Quines conductes negatives d'alguns membres apareixen llistades com a inconvenients al punt 2.2?",
+        options: [
+          "Amagar-se sense aportar idees, reduir l'esforç individual o usar l'equip en benefici propi",
+          "Assumir massa tasques voluntàriament, compartir massa dades o fer excés de seguiment",
+          "Proposar massa solucions creatives, exigir massa respecte o fomentar la confiança",
+          "Cap de les altres opcions és correcta"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 10 esmenta que alguns s'amaguen i no aporten idees, redueixen l'esforç individual o intenten usar l'equip per al seu propi benefici.",
+          "Incorrecte: això no figura com a inconvenient al document.",
+          "Incorrecte: aquests elements formen part dels aspectes positius o desitjables.",
+          "Incorrecte: la primera opció reflecteix fidelment els inconvenients del text."
+        ]
+      },
+      {
+        id: 16,
+        topic: "2.3. Disfuncions en equips",
+        q: "Quina disfunció es produeix quan els membres prefereixen no encarar discrepàncies per por de l'enfrontament?",
+        options: [
+          "Temor al conflicte",
+          "Falta de compromís",
+          "Evadir la responsabilitat",
+          "Falta d'atenció al resultat"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el temor al conflicte consisteix a no encarar una discrepància per por de l'enfrontament i no afrontar una situació que sembla desagradable.",
+          "Incorrecte: la falta de compromís es refereix a no complir una decisió presa encara que s'estigués en contra.",
+          "Incorrecte: evadir la responsabilitat és tirar pilotes fora i culpar altres o factors externs.",
+          "Incorrecte: la falta d'atenció al resultat és centrar-se només en resultats individuals i oblidar el global."
+        ]
+      },
+      {
+        id: 17,
+        topic: "2.3. Disfuncions en equips",
+        q: "Quina és la postura del temari respecte al conflicte en si mateix dins d'un equip?",
+        options: [
+          "El conflicte en si no és dolent; ben gestionat pot fer millorar l'equip, i el problema és no afrontar-lo",
+          "El conflicte sempre és destructiu i cal evitar-lo en qualsevol circumstància",
+          "El conflicte només és útil quan el resol el responsable sense escoltar les parts",
+          "El conflicte és inevitable i no té cap efecte sobre la millora de l'equip"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el document afirma que el conflicte en si no és dolent, si és ben gestionat pot fer millorar l'equip, i que el problema és no afrontar-lo.",
+          "Incorrecte: contradiu la tesi explícita del punt 2.3.",
+          "Incorrecte: el text no condiciona la seva utilitat a una resolució autoritària sense escolta.",
+          "Incorrecte: sí que té efecte en la millora si es gestiona bé o en l'estancament si s'evita."
+        ]
+      },
+      {
+        id: 18,
+        topic: "2.3. Disfuncions en equips",
+        q: "Què exigeix la superació de la falta de compromís un cop s'ha pres una decisió en l'equip?",
+        options: [
+          "Que els membres es comprometin a complir-la, encara que haguessin estat en contra d'ella",
+          "Que la decisió es torni a votar cada dia fins que hi hagi unanimitat absoluta",
+          "Que només la compleixin els membres que van votar a favor inicialment",
+          "Que es deixi en suspens fins que tots els membres canviïn d'opinió"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: quan es pren una decisió, els membres han de comprometre's a complir-la encara que estiguessin en contra.",
+          "Incorrecte: el text no planteja repetir votacions fins a la unanimitat.",
+          "Incorrecte: això trencaria el compromís col·lectiu de l'equip.",
+          "Incorrecte: paralitzaria l'execució de l'equip."
+        ]
+      },
+      {
+        id: 19,
+        topic: "2.3. Disfuncions en equips",
+        q: "Quina fase de creació d'equips destaca el document com a molt important per combatre l'evasió de responsabilitat?",
+        options: [
+          "La fase normativa",
+          "La fase de dissolució",
+          "La fase d'auditoria externa",
+          "La fase de selecció inicial"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: en explicar evadir la responsabilitat (tirar pilotes fora), el text assenyala que per això és molt important la fase normativa en la creació d'equips.",
+          "Incorrecte: no s'esmenta la fase de dissolució.",
+          "Incorrecte: no s'esmenta cap auditoria externa.",
+          "Incorrecte: el text assenyala específicament la fase normativa."
+        ]
+      },
+      {
+        id: 20,
+        topic: "2.3. Disfuncions en equips",
+        q: "Què passa quan es manifesta la falta d'atenció al resultat dins d'un equip de treball?",
+        options: [
+          "No es para esment al resultat global i al seu seguiment, sinó només als resultats individuals, perdent sentit l'equip",
+          "Es controla excessivament el resultat global i es descuiden els terminis individuals",
+          "Es prioritza el bon ambient emocional per sobre de qualsevol objectiu mesurable",
+          "Es deleguen tots els resultats finals a agents externs a l'organització"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el punt 2.3 defineix aquesta disfunció com no parar esment al resultat global i al seu seguiment i atendre només els resultats individuals, fent que l'equip deixi de tenir sentit.",
+          "Incorrecte: no és el problema descrit en aquest punt.",
+          "Incorrecte: la definició exacta se centra en l'atenció exclusiva als resultats individuals.",
+          "Incorrecte: no es tracta d'externalitzar resultats a tercers."
+        ]
+      },
+      {
+        id: 21,
+        topic: "2.3. Disfuncions en equips",
+        q: "Per què es considera la falta de confiança com una disfunció fundacional en els equips?",
+        options: [
+          "Perquè la confiança és la base de l'equip i sense confiança mútua no es pot aconseguir un rendiment òptim",
+          "Perquè sense confiança els membres no poden utilitzar eines digitals compartides",
+          "Perquè la confiança només és necessària durant la primera reunió del projecte",
+          "Perquè la manca de confiança impedeix fixar horaris d'entrada i sortida"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el text indica que és la base de l'equip i que sense confiança mútua entre els membres no es pot aconseguir un rendiment òptim.",
+          "Incorrecte: no té relació amb la compatibilitat d'eines digitals.",
+          "Incorrecte: la confiança mútua és continuada, no limitada a la primera reunió.",
+          "Incorrecte: no es refereix al control horari."
+        ]
+      },
+      {
+        id: 22,
+        topic: "2.4. Rols de Belbin",
+        q: "Quin rol de Belbin es caracteritza per ser ple d'idees, creatiu i imaginatiu, resoldre problemes difícils i aportar més en les fases inicials d'un projecte?",
+        options: [
+          "Cervell",
+          "Monitor-avaluador",
+          "Realitzador",
+          "Finalitzador"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el Cervell és creatiu, imaginatiu, font de propostes, resol problemes difícils i destaca en les fases inicials.",
+          "Incorrecte: el Monitor-avaluador analitza idees, jutja amb exactitud i avalua la viabilitat, no és el generador inicial d'idees creatives.",
+          "Incorrecte: el Realitzador és pràctic i converteix les idees en tasques definides i accions.",
+          "Incorrecte: el Finalitzador fa seguiment continu, busca terminis i alts nivells de perfecció."
+        ]
+      },
+      {
+        id: 23,
+        topic: "2.4. Rols de Belbin",
+        q: "Quin rol de Belbin explora recursos de l'exterior, estableix contactes, busca oportunitats i destaca per ser optimista i comunicar bé dins i fora de l'equip?",
+        options: [
+          "Investigador de recursos",
+          "Especialista",
+          "Cohesionador",
+          "Impulsor"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: l'Investigador de recursos explora l'exterior, fa contactes, cerca oportunitats i combina optimisme amb comunicació interna i externa.",
+          "Incorrecte: l'Especialista aporta saber especialitzat i només contribueix quan coneix l'assumpte.",
+          "Incorrecte: el Cohesionador és sensible a necessitats i inquietuds i fomenta la unitat interna.",
+          "Incorrecte: l'Impulsor és dinàmic, treballa bé sota pressió i té coratge per superar obstacles."
+        ]
+      },
+      {
+        id: 24,
+        topic: "2.4. Rols de Belbin",
+        q: "Quina particularitat assenyala el temari sobre el rol de Coordinador?",
+        options: [
+          "Coordina esforços per assolir metes i transmet seguretat encara que no ocupi el càrrec de director o directora",
+          "Només pot ser exercit per qui ostenta el càrrec formal de direcció del departament",
+          "Es limita a redactar actes i comprovar l'ortografia dels informes finals",
+          "Evita escoltar propostes per imposar un criteri ràpid en situacions de pressió"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el text diu que coordina esforços i transmet seguretat encara que no ocupi el càrrec de director o directora, i s'expressa amb facilitat i sap escoltar.",
+          "Incorrecte: el document afirma expressament el contrari.",
+          "Incorrecte: això no defineix el rol de Coordinador.",
+          "Incorrecte: el text destaca que sap escoltar i s'expressa amb facilitat."
+        ]
+      },
+      {
+        id: 25,
+        topic: "2.4. Rols de Belbin",
+        q: "Quin rol de Belbin és molt motivat, empeny la resta per avançar, és dinàmic, treballa bé sota pressió i té coratge per superar obstacles?",
+        options: [
+          "Impulsor",
+          "Cohesionador",
+          "Finalitzador",
+          "Monitor-avaluador"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: aquesta és la descripció exacta de l'Impulsor a la pàgina 12.",
+          "Incorrecte: el Cohesionador busca l'harmonia i atén les necessitats i inquietuds de cada integrant.",
+          "Incorrecte: el Finalitzador se centra en el seguiment continu, els terminis i la perfecció.",
+          "Incorrecte: el Monitor-avaluador és seriós, perspicaç i estrateg, avaluant la viabilitat de les idees."
+        ]
+      },
+      {
+        id: 26,
+        topic: "2.4. Rols de Belbin",
+        q: "Quins trets defineixen el Monitor-avaluador segons la taula de Belbin del document?",
+        options: [
+          "És seriós, perspicaç i estrateg; analitza idees internes i externes i jutja amb exactitud la seva viabilitat",
+          "És entusiasta i impulsa canvis ràpids sense aturar-se a analitzar la viabilitat estratègica",
+          "És el més sensible a les emocions i busca evitar qualsevol anàlisi crítica de les propostes",
+          "Cap de les altres opcions és correcta"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el Monitor-avaluador analitza idees internes i externes, avalua la viabilitat respecte als objectius i és seriós, perspicaç, estrateg i exacte en el judici.",
+          "Incorrecte: això no descriu la funció analítica i prudent del Monitor-avaluador.",
+          "Incorrecte: el Monitor-avaluador avalua la viabilitat i jutja amb exactitud, a diferència del Cohesionador.",
+          "Incorrecte: la primera opció és la descripció exacta del rol."
+        ]
+      },
+            {
+        id: 27,
+        topic: "2.4. Rols de Belbin",
+        q: "Quin rol de Belbin és el més sensible a les necessitats i inquietuds de cada integrant, fomenta la unitat i sol tenir àmplia acceptació?",
+        options: [
+          "Cohesionador",
+          "Realitzador",
+          "Especialista",
+          "Cervell"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el Cohesionador atén necessitats i inquietuds, fomenta la unitat i les relacions harmonioses i sol gaudir d'àmplia acceptació.",
+          "Incorrecte: el Realitzador és pràctic i transforma decisions i estratègies en tasques concretes.",
+          "Incorrecte: l'Especialista aporta coneixement tècnic o especialitzat en el seu àmbit.",
+          "Incorrecte: el Cervell destaca per la creativitat i la generació d'idees."
+        ]
+      },
+      {
+        id: 28,
+        topic: "2.4. Rols de Belbin",
+        q: "Quina és la contribució clau del Realitzador dins d'un equip de Belbin?",
+        options: [
+          "És pràctic i transforma les decisions i estratègies en tasques definides i realitzables, convertint idees en accions",
+          "Genera hipòtesis teòriques complexes i evita baixar-les a plans operatius concrets",
+          "Estableix aliances comercials fora de l'organització i negocia contractes externs",
+          "Revisa els detalls finals per assegurar la perfecció estètica abans de l'entrega"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el Realitzador és pràctic, converteix decisions i estratègies en tasques definides i realitzables i passa les idees a l'acció.",
+          "Incorrecte: el Realitzador és eminentment pràctic i executiu.",
+          "Incorrecte: això correspon a l'Investigador de recursos.",
+          "Incorrecte: la recerca dels majors nivells de perfecció i seguiment continu correspon al Finalitzador."
+        ]
+      },
+      {
+        id: 29,
+        topic: "2.4. Rols de Belbin",
+        q: "Quin comportament distingeix l'Especialista segons la taula de rols de Belbin?",
+        options: [
+          "Aporta saber especialitzat, compleix les seves obligacions i només contribueix quan coneix l'assumpte",
+          "Assumeix qualsevol tasca de qualsevol àrea per cobrir absències encara que no en domini la matèria",
+          "Coordina l'agenda de tot el grup i media en els conflictes emocionals entre companys",
+          "Cerca noves idees en les fases inicials sense cenyir-se a un àmbit concret de coneixement"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el document indica que l'Especialista aporta el saber especialitzat sobre el qual es basa el servei o el producte, compleix les seves obligacions i només contribueix quan coneix l'assumpte.",
+          "Incorrecte: el text assenyala que només contribueix quan coneix l'assumpte.",
+          "Incorrecte: això descriu el Coordinador o el Cohesionador.",
+          "Incorrecte: això s'apropa més al Cervell o a l'Investigador de recursos."
+        ]
+      },
+      {
+        id: 30,
+        topic: "2.4. Rols de Belbin",
+        q: "Quin rol de Belbin fa un seguiment continu de les tasques, vetlla pels terminis i persegueix els majors nivells de perfecció?",
+        options: [
+          "Finalitzador",
+          "Investigador de recursos",
+          "Impulsor",
+          "Cervell"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el Finalitzador fa seguiment continu de les tasques de l'equip, busca el compliment dels terminis i els majors nivells de perfecció.",
+          "Incorrecte: l'Investigador de recursos cerca contactes i oportunitats externes.",
+          "Incorrecte: l'Impulsor empeny per avançar i superar obstacles sota pressió.",
+          "Incorrecte: el Cervell proposa idees i solucions creatives a problemes difícils."
+        ]
+      },
+      {
+        id: 31,
+        topic: "3. Intel·ligència emocional",
+        q: "Com defineix el temari la intel·ligència emocional?",
+        options: [
+          "Capacitat de reconèixer, comprendre i gestionar les emocions pròpies i alienes per aconseguir objectius i millorar relacions",
+          "Capacitat de reprimir totes les emocions negatives en l'entorn laboral per mostrar una neutralitat constant",
+          "Habilitat per convèncer els altres de canviar d'opinió mitjançant l'argumentació tècnica i lògica",
+          "Conjunt de tècniques per mesurar el coeficient intel·lectual en processos de selecció"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 14 defineix la intel·ligència emocional com la capacitat de reconèixer, comprendre i gestionar les emocions pròpies i alienes per aconseguir objectius i millorar les relacions interpersonals.",
+          "Incorrecte: el document no promou reprimir emocions, sinó reconèixer-les, comprendre-les i gestionar-les.",
+          "Incorrecte: això no és la definició d'intel·ligència emocional del temari.",
+          "Incorrecte: no es refereix al coeficient intel·lectual ni a proves psicomètriques."
+        ]
+      },
+      {
+        id: 32,
+        topic: "3. Intel·ligència emocional",
+        q: "Quin exemple il·lustra exactament l'autoconeixement emocional segons el document?",
+        options: [
+          "Saber que quan faci una presentació oral em posaré nerviós",
+          "Notar que un company està trist i preguntar-li com està mostrant interès",
+          "Mantenir la calma davant d'una crítica i fer veure que el comentari és desproporcionat",
+          "Trobar disciplina per dins quan la motivació externa és escassa"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: l'autoconeixement emocional és reconèixer i comprendre les pròpies emocions quan succeeixen; l'exemple del PDF és saber que et posaràs nerviós en una presentació oral.",
+          "Incorrecte: aquest exemple correspon a l'empatia.",
+          "Incorrecte: aquest exemple correspon a l'autocontrol emocional.",
+          "Incorrecte: això correspon a l'automotivació."
+        ]
+      },
+      {
+        id: 33,
+        topic: "3. Intel·ligència emocional",
+        q: "Quina fase de la intel·ligència emocional consisteix a regular impulsos i estats d'ànim per evitar reaccions desproporcionades?",
+        options: [
+          "Autocontrol emocional",
+          "Autoconeixement emocional",
+          "Empatia",
+          "Habilitats socials"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: l'autocontrol emocional regula impulsos i estats d'ànim per evitar reaccions desproporcionades.",
+          "Incorrecte: l'autoconeixement consisteix a reconèixer i comprendre les pròpies emocions.",
+          "Incorrecte: l'empatia és comprendre els sentiments dels altres i respondre adequadament.",
+          "Incorrecte: les habilitats socials són manejar relacions interpersonals de manera efectiva i enfortir-les."
+        ]
+      },
+      {
+        id: 34,
+        topic: "3. Intel·ligència emocional",
+        q: "Què defineix l'automotivació dins de les fases de la intel·ligència emocional segons el punt 3?",
+        options: [
+          "Trobar dins d'un mateix els motius, la disciplina i la voluntat per actuar i progressar, fins i tot amb poca motivació externa",
+          "Dependre d'incentius econòmics o del reconeixement del cap per mantenir el ritme de feina",
+          "Identificar quina emoció sent l'altra persona abans d'iniciar una conversa difícil",
+          "Evitar qualsevol tasca complexa per no perdre la confiança en les pròpies forces"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: l'automotivació és l'habilitat de trobar dins d'un mateix els motius, la disciplina i la voluntat per actuar i progressar, fins i tot en situacions difícils o amb escassa motivació externa.",
+          "Incorrecte: el text remarca trobar els motius dins d'un mateix fins i tot quan la motivació externa és escassa.",
+          "Incorrecte: això s'apropa a l'empatia o l'observació de l'altre.",
+          "Incorrecte: no es tracta d'evitar tasques complexes sinó d'actuar i progressar."
+        ]
+      },
+      {
+        id: 35,
+        topic: "3. Intel·ligència emocional",
+        q: "Quin exemple assenyala el document per il·lustrar les habilitats socials en la intel·ligència emocional?",
+        options: [
+          "Saber prendre la iniciativa davant d'una situació complexa",
+          "Adonar-se que et tremola la veu abans d'una exposició pública",
+          "Plorar després d'una pèrdua per recuperar l'equilibri intern",
+          "Comptar fins a deu per no cridar quan un company t'interromp"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 16 posa com a exemple d'habilitats socials saber prendre la iniciativa davant una situació complexa.",
+          "Incorrecte: això fa referència a reconèixer una reacció pròpia (autoconeixement).",
+          "Incorrecte: això s'associa a la tristesa i la seva gestió.",
+          "Incorrecte: això s'apropa a la regulació d'impulsos (autocontrol)."
+        ]
+      },
+      {
+        id: 36,
+        topic: "3. Emocions bàsiques",
+        q: "Quins efectes té l'emoció de la ira sobre el cos si no es gestiona bé, segons la taula de les 5 emocions bàsiques?",
+        options: [
+          "Augmenta el flux sanguini i l'adrenalina per lluitar o defensar-se; mal gestionada pot portar a explosions d'agressivitat o ressentiment prolongat",
+          "Redirigeix la sang als músculs per fugir o genera paràlisi per no ser detectat davant un perill",
+          "Disminueix l'energia i afavoreix la introspecció després d'una pèrdua",
+          "Activa el rebuig cap a substàncies nocives per protegir la salut física"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la ira augmenta flux sanguini i adrenalina (lluitar o defensar-se) i, si no es gestiona bé, pot provocar explosions d'agressivitat o ressentiment prolongat.",
+          "Incorrecte: aquesta descripció correspon a la por.",
+          "Incorrecte: aquesta descripció correspon a la tristesa.",
+          "Incorrecte: aquesta descripció correspon al fàstic."
+        ]
+      },
+      {
+        id: 37,
+        topic: "3. Emocions bàsiques",
+        q: "Quines estratègies recomana el temari per gestionar la ira i evitar que augmenti?",
+        options: [
+          "Intervenir en els primers pensaments que la desencadenen, practicar l'empatia, el distanciament i la distracció",
+          "Reprimir-la en silenci fins que desaparegui sola i evitar qualsevol conversa amb la persona implicada",
+          "Identificar si l'amenaça és imaginària i practicar la respiració conscient per evitar la fugida",
+          "Conrear la gratitud i fer activitats plaents com a única via per dissoldre-la"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: per a la ira, el document indica intervenir en els primers pensaments que la desencadenen, practicar l'empatia, el distanciament i la distracció.",
+          "Incorrecte: no es recomana la repressió passiva sense gestió cognitiva ni el ressentiment.",
+          "Incorrecte: aquesta pauta figura a la columna de gestió de la por.",
+          "Incorrecte: la gratitud i les activitats plaents apareixen vinculades a l'alegria."
+        ]
+      },
+      {
+        id: 38,
+        topic: "3. Emocions bàsiques",
+        q: "Com actua la por segons la taula de les 5 emocions bàsiques i com s'ha de gestionar?",
+        options: [
+          "Redirigeix la sang als músculs per facilitar la fugida o genera paràlisi; es gestiona identificant si l'amenaça és real o imaginària i amb respiració conscient",
+          "Augmenta l'adrenalina per atacar i es gestiona amb empatia i distanciament temporal",
+          "Redueix els sentiments negatius i es gestiona mitjançant la connexió social i la gratitud",
+          "Produeix rebuig per allunyar-se de situacions perjudicials sense prejudicis"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la por redirigeix la sang als músculs per fugir o genera paràlisi, i es gestiona valorant si l'amenaça és real o imaginària i fent respiració conscient.",
+          "Incorrecte: això correspon a la ira.",
+          "Incorrecte: això correspon a l'alegria.",
+          "Incorrecte: això correspon al fàstic."
+        ]
+      },
+      {
+        id: 39,
+        topic: "3. Emocions bàsiques",
+        q: "Quin paper té el plor dins de la tristesa segons la taula de les 5 emocions bàsiques?",
+        options: [
+          "Ajuda a processar emocions i a recuperar l'equilibri després d'una pèrdua",
+          "És un senyal d'alerta que cal contenir perquè impedeix qualsevol introspecció",
+          "Augmenta l'energia física per reaccionar de manera immediata davant d'un atac",
+          "Cap de les altres opcions és correcta"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la tristesa disminueix l'energia, motiva la introspecció després d'una pèrdua i el plor ajuda a processar emocions i recuperar l'equilibri.",
+          "Incorrecte: el document no diu que calgui contenir el plor per fer introspecció.",
+          "Incorrecte: la tristesa disminueix l'energia, no l'augmenta.",
+          "Incorrecte: la primera opció recull exactament el que diu la taula."
+        ]
+      },
+      {
+        id: 40,
+        topic: "3. Emocions bàsiques",
+        q: "Com s'ha de gestionar el fàstic segons el temari per no caure en errors?",
+        options: [
+          "Reconèixer la seva funció protectora per allunyar-se de situacions o persones perjudicials, sense caure en prejudicis irracionals",
+          "Ignorar completament la sensació de rebuig i mantenir-se en situacions tòxiques per cortesia",
+          "Aplicar-lo sistemàticament a qualsevol persona que tingui un estil de treball diferent",
+          "Practicar la respiració conscient per combatre la paràlisi muscular que provoca"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: cal reconèixer la funció protectora del fàstic per allunyar-se de persones o situacions perjudicials o tòxiques, sense caure en prejudicis irracionals.",
+          "Incorrecte: el fàstic té una funció protectora davant situacions o persones perjudicials o tòxiques.",
+          "Incorrecte: això seria caure en prejudicis irracionals, que el text adverteix d'evitar.",
+          "Incorrecte: la paràlisi muscular i la respiració conscient s'associen a la por."
+        ]
+      },
+      {
+        id: 41,
+        topic: "3.1. Emocions en equips",
+        q: "Quin efecte té una mala gestió emocional en un equip de treball segons l'apartat 3.1?",
+        options: [
+          "Pot generar conflictes, reduir la productivitat i afectar la motivació de l'equip",
+          "Només afecta el benestar privat de cada persona sense alterar la productivitat col·lectiva",
+          "Fa augmentar la creativitat en obligar els membres a debatre sense normes",
+          "Redueix el nombre de reunions necessàries per tancar projectes"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 18 indica que una mala gestió emocional pot generar conflictes, reduir la productivitat i afectar la motivació de l'equip.",
+          "Incorrecte: el document remarca que és una eina essencial per a l'eficiència i l'èxit de l'equip.",
+          "Incorrecte: una mala gestió emocional no és un motor positiu de productivitat.",
+          "Incorrecte: el text no menciona aquest efecte."
+        ]
+      },
+      {
+        id: 42,
+        topic: "3.1. Emocions en equips",
+        q: "En el marc dels equips de treball (apartat 3.1), quina és la clau per gestionar la ira i què fomenta la proactivitat davant la por?",
+        options: [
+          "La comunicació assertiva per expressar desacords sense agressivitat (ira) i un ambient segur que fomenti la confiança (por)",
+          "La imposició ràpida del criteri del líder (ira) i l'exigència de resultats setmanals estrictes (por)",
+          "L'evitació de qualsevol debat intern (ira) i la competència directa entre companys (por)",
+          "La celebració constant d'assoliments menors (ira) i el silenci davant dels errors (por)"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: a l'apartat 3.1, la ira es gestiona amb comunicació assertiva per expressar desacords sense agressivitat, i la por es combat creant un ambient segur que fomenti confiança i proactivitat.",
+          "Incorrecte: no correspon al tractament proposat per a la ira i la por en equips.",
+          "Incorrecte: evitar desacords o fomentar competència interna no és el que indica el text.",
+          "Incorrecte: celebrar assoliments s'associa a l'alegria, no a la gestió de la ira."
+        ]
+      },
+      {
+        id: 43,
+        topic: "3.1. Emocions en equips",
+        q: "Quina advertència específica fa l'apartat 3.1 sobre el fàstic dins d'un equip de treball?",
+        options: [
+          "Cal diferenciar quan el fàstic pot ser natural de quan està basat en prejudicis infundats cap a certes activitats o persones",
+          "El fàstic en un equip sempre és fruit de prejudicis infundats i mai no té base natural",
+          "El fàstic només apareix quan l'equip no té objectius comuns definits",
+          "Cap de les altres opcions és correcta"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el text diu que el que provoca fàstic a uns no ho provoca a altres i que cal diferenciar quan pot ser natural de quan es basa en prejudicis infundats.",
+          "Incorrecte: el document admet que pot ser natural o basat en prejudicis infundats.",
+          "Incorrecte: no limita el fàstic a la manca d'objectius comuns.",
+          "Incorrecte: la primera opció és fidel al punt 3.1."
+        ]
+      },
+      {
+        id: 44,
+        topic: "3.1. Emocions en equips",
+        q: "Què pot passar en un equip si la tristesa no es gestiona bé, i quina acció reforça la cohesió?",
+        options: [
+          "Pot reduir el compromís si no es gestiona bé; fer costat als companys en moments difícils reforça la cohesió del grup",
+          "Pot augmentar l'agressivitat verbal; aplicar sancions disciplinàries reforça la cohesió del grup",
+          "Pot paralitzar la comunicació escrita; reduir el contacte personal reforça la cohesió del grup",
+          "No afecta el compromís de l'equip; aïllar la persona afectada reforça la cohesió del grup"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 18 indica que la tristesa, quan no es gestiona bé, pot reduir el compromís, i que fer costat als companys en moments difícils reforça la cohesió del grup.",
+          "Incorrecte: les sancions o l'agressivitat no són el que indica el text per a la tristesa.",
+          "Incorrecte: reduir el contacte no reforça la cohesió segons el temari.",
+          "Incorrecte: aïllar no ajuda a la cohesió; fer costat als companys sí que la reforça."
+        ]
+      },
+      {
+        id: 45,
+        topic: "4.1. Comunicació oral",
+        q: "Quins quatre aspectes cal tenir en compte en la comunicació oral segons l'apartat 4.1?",
+        options: [
+          "Utilització correcta del llenguatge, context de la comunicació, formes de transmetre el missatge i dificultats del missatge",
+          "Volum de veu alt, ritme ràpid, absència de pauses i ús de tecnicismes complexos",
+          "Contacte visual constant, postura rígida, guió memoritzat i absència d'exemples",
+          "Ús de presentació digital, durada superior a deu minuts, torn obert i resum final"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 19 enumera exactament aquests quatre aspectes de la comunicació oral.",
+          "Incorrecte: el temari no recomana parlar ràpid sense pauses ni abusar de tecnicismes.",
+          "Incorrecte: això no correspon als quatre aspectes generals de la pàgina 19.",
+          "Incorrecte: l'activitat de la pàgina 29 parla d'una exposició oral de màxim 2 minuts."
+        ]
+      },
+      {
+        id: 46,
+        topic: "4.1. Exposició oral",
+        q: "Quina pauta recomana el document just abans o a l'inici d'una exposició oral?",
+        options: [
+          "Començar explicant breument els punts que es tractaran i per què, sense demanar disculpes ni permís abans de parlar",
+          "Començar demanant disculpes per si l'exposició no és prou bona i demanar permís per començar",
+          "Llegir literalment tot el contingut de les diapositives sense introduir l'estructura",
+          "Esperar a la meitat de la intervenció per explicar per què s'ha convocat el públic"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: l'apartat 4.1 indica començar explicant breument els punts i per què, i no demanar disculpes ni permís abans de parlar.",
+          "Incorrecte: demanar disculpes o permís abans de parlar és contrari a les recomanacions del text.",
+          "Incorrecte: el text aconsella ordre, frases curtes, vocabulari adaptat i mitjans audiovisuals (si es tenen).",
+          "Incorrecte: el motiu i els punts s'expliquen breument al començament."
+        ]
+      },
+      {
+        id: 47,
+        topic: "4.1. Exposició oral",
+        q: "Quina és la finalitat d'utilitzar alguna anècdota en una exposició oral segons el temari?",
+        options: [
+          "Resultar més proper i amè",
+          "Allargar el temps de la intervenció per superar els cinc minuts",
+          "Evitar haver de preparar un ordre lògic dels punts",
+          "Substituir l'adaptació del vocabulari a l'auditori"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el document diu explícitament que utilitzar alguna anècdota té la finalitat de resultar més proper i amè.",
+          "Incorrecte: el text no busca allargar artificiosament la intervenció.",
+          "Incorrecte: cal seguir un ordre en l'exposició i emprar frases curtes.",
+          "Incorrecte: el vocabulari s'ha d'adaptar igualment a l'auditori."
+        ]
+      },
+      {
+        id: 48,
+        topic: "4.1. Exposició oral",
+        q: "Com s'han de gestionar els comentaris i les crítiques durant o després d'una exposició oral?",
+        options: [
+          "Acceptar-los i evitar l'enfrontament",
+          "Rebatre'ls immediatament en to defensiu per demostrar autoritat",
+          "Ignorar-los sistemàticament per no perdre el fil del guió",
+          "Cap de les altres opcions és correcta"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el llistat d'èxit en l'exposició oral indica acceptar comentaris i crítiques, evitant l'enfrontament.",
+          "Incorrecte: entrar en enfrontament va contra la recomanació del text.",
+          "Incorrecte: no es recomana ignorar-los, sinó acceptar-los sense confrontació.",
+          "Incorrecte: la primera opció és la pauta recollida al PDF."
+        ]
+      },
+      {
+        id: 49,
+        topic: "4.1. Exposició oral",
+        q: "Quina durada màxima s'estableix a l'activitat pràctica d'exposició oral d'una anècdota personal a la pàgina 29?",
+        options: [
+          "Màxim 2 minuts",
+          "Màxim 5 minuts",
+          "Màxim 10 minuts",
+          "Sense límit de temps si s'utilitzen diapositives"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: l'activitat de la pàgina 29 demana preparar una exposició oral d'un màxim de 2 minuts.",
+          "Incorrecte: el límit fixat a l'activitat és de 2 minuts.",
+          "Incorrecte: no s'indiquen 10 minuts.",
+          "Incorrecte: el límit indicat és de 2 minuts."
+        ]
+      },
+      {
+        id: 50,
+        topic: "4.2. Comunicació no verbal",
+        q: "Quins elements inclou la definició de comunicació no verbal de l'apartat 4.2?",
+        options: [
+          "Gestos, expressions facials, postures corporals, contactes físics, distància, entonació de la veu o altres elements visuals i paralingüístics sense fer servir paraules",
+          "Únicament els moviments dels ulls i de les mans durant una conversa presencial",
+          "Els missatges escrits en correus electrònics formals i informes tècnics",
+          "Només la vestimenta corporativa i el to de veu en trucades telefòniques"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 21 defineix la comunicació no verbal com la transmissió d'informació, sentiments o actituds sense fer servir paraules, a través de gestos, expressions facials, postures, contactes físics, distància, entonació i elements visuals i paralingüístics.",
+          "Incorrecte: és molt més àmplia i no es limita als ulls i les mans.",
+          "Incorrecte: el text escrit no és comunicació no verbal en el sentit d'aquest apartat.",
+          "Incorrecte: deixa fora molts factors expressament esmentats."
+        ]
+      },
+      {
+        id: 51,
+        topic: "4.2. Fonts no verbals",
+        q: "Quines són les set fonts de comunicació del llenguatge no verbal llistades a la pàgina 22?",
+        options: [
+          "Expressió facial, mirada, somriure, proximitat, postura, moviment de les mans i aparença personal (imatge)",
+          "Expressió facial, mirada, to de veu, velocitat, vocabulari, silenci i gestualitat",
+          "Mirada, somriure, proximitat, empatia, assertivitat, escolta i respecte",
+          "Postura, moviment de les mans, respiració, parpelleig, gestos, to i distància"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 22 enumera exactament aquests set elements.",
+          "Incorrecte: no correspon exactament a la llista de 7 fonts de la pàgina 22.",
+          "Incorrecte: empatia, assertivitat i escolta són habilitats o competències, no les 7 fonts d'aquesta llista.",
+          "Incorrecte: no coincideix amb la llista de la pàgina 22."
+        ]
+      },
+      {
+        id: 52,
+        topic: "4.2. Expressió facial",
+        q: "Quin tret anatòmic correspon a la ira en les 7 expressions facials principals?",
+        options: [
+          "Selles juntes i cap avall, mirada ferotge i llavis apretats i estrets",
+          "Selles aixecades, ulls i boca oberts",
+          "Nas arrugat i llavi superior aixecat",
+          "Parpella superior caiguda, mirada perduda i extrems del llavi lleugerament caiguts"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la ira es caracteritza per selles juntes i cap avall, mirada ferotge i llavis apretats i estrets.",
+          "Incorrecte: això correspon a la sorpresa.",
+          "Incorrecte: això correspon al fàstic.",
+          "Incorrecte: això correspon a la tristesa."
+        ]
+      },
+      {
+        id: 53,
+        topic: "4.2. Expressió facial",
+        q: "Quins trets facials defineixen la por segons la pàgina 23?",
+        options: [
+          "Selles aixecades i unides, parpelles superiors aixecades, inferiors tenses i llavis estirats en horitzontal cap endarrere",
+          "Peus de gall, galtes aixecades i moviments en els músculs que mouen els ulls",
+          "Extrem del llavi estret i aixecat només per un costat de la cara",
+          "Llavis apretats i estrets amb mirada ferotge"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el document descriu la por amb selles aixecades i unides, parpelles superiors aixecades, inferiors tenses i llavis estirats en horitzontal cap endarrere.",
+          "Incorrecte: això correspon a la felicitat.",
+          "Incorrecte: això correspon al menyspreu.",
+          "Incorrecte: això correspon a la ira."
+        ]
+      },
+      {
+        id: 54,
+        topic: "4.2. Expressió facial",
+        q: "Com es reconeix el menyspreu entre les 7 expressions facials descrites a la pàgina 24?",
+        options: [
+          "L'extrem del llavi està estret i s'aixeca només un costat de la cara",
+          "Les selles s'aixequen i els ulls i la boca s'obren",
+          "El nas s'arruga i el llavi superior s'aixeca simètricament",
+          "Es formen peus de gall i s'aixequen les galtes"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el menyspreu es caracteritza perquè l'extrem del llavi està estret i s'aixeca només un costat de la cara.",
+          "Incorrecte: això és la sorpresa.",
+          "Incorrecte: això és el fàstic.",
+          "Incorrecte: això és la felicitat."
+        ]
+      },
+      {
+        id: 55,
+        topic: "4.2. Expressió facial",
+        q: "Quina emoció representa aquest esquema facial?",
+        svgType: "fastic",
+        options: [
+          "Fàstic",
+          "Sorpresa",
+          "Tristesa",
+          "Felicitat"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: l'esquema mostra el nas arrugat i el llavi superior aixecat, trets propis del fàstic.",
+          "Incorrecte: la sorpresa implica selles aixecades i ulls i boca oberts.",
+          "Incorrecte: la tristesa mostra parpella superior caiguda i extrems dels llavis caiguts.",
+          "Incorrecte: la felicitat mostra somriure, peus de gall i galtes aixecades."
+        ]
+      },
+      {
+        id: 56,
+        topic: "4.2. Expressió facial",
+        q: "A quina emoció bàsica correspon aquest esquema facial?",
+        svgType: "por",
+        options: [
+          "Por",
+          "Ira",
+          "Menyspreu",
+          "Fàstic"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: s'observen les selles aixecades i unides, ulls oberts i llavis estirats horitzontalment cap endarrere, propis de la por.",
+          "Incorrecte: la ira té selles juntes i cap avall i llavis apretats.",
+          "Incorrecte: el menyspreu aixeca un sol costat del llavi.",
+          "Incorrecte: el fàstic arruga el nas i aixeca el llavi superior."
+        ]
+      },
+      {
+        id: 57,
+        topic: "4.2. Expressió facial",
+        q: "Quina emoció identifica aquest esquema facial?",
+        svgType: "menyspreu",
+        options: [
+          "Menyspreu",
+          "Sorpresa",
+          "Tristesa",
+          "Por"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el llavi estret s'aixeca només per un costat de la cara, tret característic del menyspreu.",
+          "Incorrecte: la sorpresa obre ulls i boca i aixeca ambdues selles.",
+          "Incorrecte: la tristesa presenta caiguda dels extrems del llavi i mirada perduda.",
+          "Incorrecte: la por estira els llavis horitzontalment cap endarrere i aixeca o uneix les selles."
+        ]
+      },
+      {
+        id: 58,
+        topic: "4.2. Expressió facial",
+        q: "Quina emoció reflecteix aquest esquema facial?",
+        svgType: "sorpresa",
+        options: [
+          "Sorpresa",
+          "Ira",
+          "Fàstic",
+          "Felicitat"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: l'esquema mostra selles aixecades i ulls i boca oberts, propis de la sorpresa.",
+          "Incorrecte: la ira baixa i ajunta les selles i estreny els llavis.",
+          "Incorrecte: el fàstic arruga el nas i aixeca el llavi superior.",
+          "Incorrecte: la felicitat presenta galtes aixecades i peus de gall."
+        ]
+      },
+      {
+        id: 59,
+        topic: "4.2. Expressió facial",
+        q: "Quina emoció representa aquest esquema facial?",
+        svgType: "ira",
+        options: [
+          "Ira",
+          "Por",
+          "Tristesa",
+          "Menyspreu"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: les selles juntes i cap avall i els llavis apretats i estrets indiquen ira.",
+          "Incorrecte: la por uneix i aixeca les selles i estira els llavis cap endarrere.",
+          "Incorrecte: la tristesa mostra mirada perduda i extrems dels llavis caiguts.",
+          "Incorrecte: el menyspreu eleva només un costat del llavi."
+        ]
+      },
+      {
+        id: 60,
+        topic: "4.2. Expressió facial",
+        q: "A quina emoció correspon aquest esquema facial?",
+        svgType: "tristesa",
+        options: [
+          "Tristesa",
+          "Felicitat",
+          "Sorpresa",
+          "Fàstic"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la parpella caiguda, la mirada perduda i els extrems del llavi lleugerament caiguts corresponen a la tristesa.",
+          "Incorrecte: la felicitat eleva les galtes i forma peus de gall.",
+          "Incorrecte: la sorpresa obre els ulls i la boca.",
+          "Incorrecte: el fàstic arruga el nas."
+        ]
+      },
+      {
+        id: 61,
+        topic: "4.2. Expressió facial",
+        q: "Quina emoció indica aquest esquema facial?",
+        svgType: "felicitat",
+        options: [
+          "Felicitat",
+          "Por",
+          "Menyspreu",
+          "Tristesa"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: els peus de gall, les galtes aixecades i el somriure corresponen a la felicitat.",
+          "Incorrecte: la por estira els llavis horitzontalment i obre els ulls amb tensió.",
+          "Incorrecte: el menyspreu aixeca un sol costat del llavi.",
+          "Incorrecte: la tristesa fa caure els extrems dels llavis i baixa la mirada."
+        ]
+      },
+      {
+        id: 62,
+        topic: "4.2. Mirada i proximitat",
+        q: "Què demostra mirar als ulls del receptor quan es parla amb ell o quan ell parla, segons la pàgina 26?",
+        options: [
+          "Seguretat i escolta activa, creant un clima de confiança i respecte",
+          "Superioritat jeràrquica i voluntat d'imposar el criteri sense escoltar rèpliques",
+          "Timidesa i dubte sobre el contingut del missatge que s'està transmetent",
+          "Cap de les altres opcions és correcta"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el document indica que mirar als ulls demostra seguretat i escolta activa, creant un clima de confiança i respecte.",
+          "Incorrecte: el text associa la mirada als ulls a la confiança, el respecte i l'escolta activa, no a la imposició.",
+          "Incorrecte: mirar als ulls denota seguretat, no inseguretat.",
+          "Incorrecte: la primera opció és la resposta correcta segons el temari."
+        ]
+      },
+      {
+        id: 63,
+        topic: "4.2. Mirada i proximitat",
+        q: "Quina interpretació fa la pàgina 26 si l'interlocutor no ens mira quan parlem?",
+        options: [
+          "Que ens ha deixat d'escoltar",
+          "Que està mostrant un alt nivell d'escolta activa",
+          "Que desitja allargar la conversa amb més detalls",
+          "Que està confirmant l'acord ple amb la nostra proposta"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el text diu explícitament que si l'interlocutor no ens mira quan parlem, ens ha deixat d'escoltar.",
+          "Incorrecte: mirar quan parlem indica que ens presta atenció; no mirar indica que ha deixat d'escoltar.",
+          "Incorrecte: no s'associa a voler allargar la conversa.",
+          "Incorrecte: no indica acord."
+        ]
+      },
+      {
+        id: 64,
+        topic: "4.2. Proximitat",
+        q: "Quines són les tres distàncies físiques indicades a la pàgina 27 per a familiars/amics, reunions laborals/socials i persones alienes?",
+        options: [
+          "50 cm (familiars i amics), 125 cm (reunions laborals o socials) i 2 metres (persones alienes)",
+          "30 cm (familiars i amics), 90 cm (reunions laborals o socials) i 1,5 metres (persones alienes)",
+          "100 cm (familiars i amics), 150 cm (reunions laborals o socials) i 3 metres (persones alienes)",
+          "50 cm (persones alienes), 125 cm (familiars i amics) i 2 metres (reunions laborals o socials)"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 27 estableix 50 cm per a familiars i amics, 125 cm per a reunions laborals o socials i 2 metres per a persones alienes.",
+          "Incorrecte: no coincideix amb les mesures de la pàgina 27.",
+          "Incorrecte: no coincideix amb les distàncies del document.",
+          "Incorrecte: inverteix els grups de persones."
+        ]
+      },
+      {
+        id: 65,
+        topic: "4.2. Proximitat i postura",
+        q: "Quina diferència cultural europea s'esmenta a la pàgina 27 i què indica la postura a la pàgina 28?",
+        options: [
+          "Europa del nord (més freds) vs. Europa del sud (més càlids); la postura indica actituds i sentiments d'un mateix cap als altres",
+          "Europa del nord (més càlids) vs. Europa del sud (més freds); la postura només determina el nivell d'atenció visual",
+          "Europa del nord (distàncies de 2 m en reunions) vs. Europa del sud (distàncies de 2 m amb amics); la postura no té valor expressiu",
+          "Cap de les altres opcions és correcta"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el document assenyala que Europa del nord és més freda i Europa del sud més càlida en proximitat, i que la postura indica actituds i sentiments d'un mateix cap als altres.",
+          "Incorrecte: inverteix el contrast europeu i redueix el sentit de la postura.",
+          "Incorrecte: el text sí que atribueix valor expressiu a la postura i estableix les distàncies esmentades.",
+          "Incorrecte: la primera opció resumeix fidelment ambdues pàgines."
+        ]
+      },
+      {
+        id: 66,
+        topic: "5. Gestió del temps",
+        q: "Quina idea clau planteja l'inici del tema 5 sobre la gestió del temps i de les tasques?",
+        options: [
+          "No es tracta de fer més coses amb menys temps, sinó de fer-les millor sense acabar estressat",
+          "Es tracta de maximitzar el nombre de tasques simultànies per hora, encara que augmenti l'estrès",
+          "Sentir-se atabalat i sentir-se productiu són exactament el mateix en entorns exigents",
+          "La gestió del temps només és útil per a qui treballa en solitari i no en equip"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 30 afirma que no es tracta de fer més coses amb menys temps, sinó de fer-les millor sense acabar estressat, i diferencia sentir-se productiu d'estar atabalat.",
+          "Incorrecte: el text rebutja la lògica d'acabar estressat o fer-ho pitjor per anar més de pressa.",
+          "Incorrecte: el temari subratlla que hi ha diferència entre sentir-se productiu i estar atabalat.",
+          "Incorrecte: un dels tres beneficis indicats és treballar millor en equip perquè tots saben què els toca fer."
+        ]
+      },
+      {
+        id: 67,
+        topic: "5. Gestió del temps",
+        q: "Quins són els tres beneficis de saber organitzar-se enumerats a la pàgina 30?",
+        options: [
+          "Tenir clar què fer i quan sense oblits ni caos, treballar millor en equip i acabar les tasques a temps amb menys esforç",
+          "Augmentar l'horari laboral, assumir totes les urgències de l'equip i revisar el correu cada minut",
+          "Eliminar tots els terminis fixos, treballar sense prioritats i delegar les tasques fàcils",
+          "Reduir la comunicació amb l'equip, ajornar les tasques difícils i evitar l'ús d'agendes"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 30 llista exactament aquests tres punts.",
+          "Incorrecte: va en contra del que proposa el temari.",
+          "Incorrecte: el temari defensa prioritats, terminis i bona organització.",
+          "Incorrecte: contradiu els principis de planificació i treball en equip."
+        ]
+      },
+      {
+        id: 68,
+        topic: "5.1. Tècniques de temps",
+        q: "Quin límit de coses importants fixa la Tècnica del pla del dia perquè sigui realista?",
+        options: [
+          "No més de 5 coses importants, ordenades per prioritat abans de començar la jornada",
+          "No més de 10 coses importants, sense necessitat d'ordenar-les per prioritat",
+          "Exactament 8 coses importants, fixades a mitja tarda",
+          "Tantes tasques com càpiguen en un full, prioritzant les més curtes"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 31 indica fer abans de començar la jornada una llista ordenada per prioritat amb no més de 5 coses importants perquè sigui realista.",
+          "Incorrecte: el límit indicat és de 5 coses importants.",
+          "Incorrecte: es fa abans de començar la jornada i amb un màxim de 5.",
+          "Incorrecte: el text parla de no més de 5 coses importants ordenades per prioritat."
+        ]
+      },
+      {
+        id: 69,
+        topic: "5.1. Tècniques de temps",
+        q: "Què aconsella fer la Tècnica del pla del dia quan hi ha tasques petites?",
+        options: [
+          "Agrupar-les per fer-les juntes i no perdre temps canviant d'una cosa a una altra",
+          "Fer-ne una cada hora intercalada entre grans projectes",
+          "Deixar-les sempre per a la setmana següent",
+          "Assignar-les automàticament a altres membres sense revisar-les"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el document diu que si hi ha tasques petites cal agrupar-les per fer-les juntes i no perdre temps canviant d'una cosa a una altra.",
+          "Incorrecte: intercalar canvis constants fa perdre temps.",
+          "Incorrecte: no és el que indica la tècnica.",
+          "Incorrecte: el text no menciona això en aquesta tècnica."
+        ]
+      },
+      {
+        id: 70,
+        topic: "5.1. Tècniques de temps",
+        q: "Per què el mètode Primer el més difícil recomana fer la tasca complicada o que no et ve de gust res fer al principi?",
+        options: [
+          "Perquè deixar-la per al final fa que estiguis pensant en ella tot el dia i, a més, amb menys energia",
+          "Perquè al final del dia ja s'ha esgotat el temps de les reunions i no cal acabar-la",
+          "Perquè així es pot fer sense cap planificació prèvia ni concentració",
+          "Cap de les altres opcions és correcta"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el punt 5.1 explica que deixar-la per al final només farà que estiguis pensant en ella tot el dia i, a més, amb menys energia.",
+          "Incorrecte: no és el motiu exposat al text.",
+          "Incorrecte: el document no diu que es faci sense planificació.",
+          "Incorrecte: la primera opció recull exactament l'explicació del mètode."
+        ]
+      },
+      {
+        id: 71,
+        topic: "5.1. Tècniques de temps",
+        q: "Quin exemple de distribució horària il·lustra la Tècnica dels Blocs de Temps a la pàgina 32?",
+        options: [
+          "Matí: atenció al públic i respondre correus; Migdia: revisar documents i organitzar factures; Tarda: tasques administratives i reunions",
+          "Matí: reunions i factures; Migdia: atenció al públic; Tarda: revisar correus cada dos minuts",
+          "Matí: tasques administratives; Migdia: descans de dues hores; Tarda: només correus electrònics",
+          "Matí: fer la tasca més difícil; Migdia: planificar el mes; Tarda: tancar l'agenda"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 32 posa exactament aquest exemple de franges de treball per evitar saltar d'una tasca a una altra sense acabar res.",
+          "Incorrecte: no correspon a l'exemple de la pàgina 32.",
+          "Incorrecte: no correspon a l'exemple del text.",
+          "Incorrecte: no és la distribució de l'exemple de Blocs de Temps."
+        ]
+      },
+      {
+        id: 72,
+        topic: "5.1. Tècniques de temps",
+        q: "Com s'aplica el Matalàs de 10 minuts segons l'exemple numèric de la pàgina 32?",
+        options: [
+          "Si creus que alguna cosa et portarà 30 minuts, calcules 40 minuts per no quedar-te sense temps i evitar estrès",
+          "Si creus que alguna cosa et portarà 30 minuts, calcules 20 minuts per forçar la rapidesa",
+          "Restes 10 minuts a cada reunió perquè acabi abans de l'hora prevista",
+          "Afegeixes 10 minuts només a les tasques que duren més de tres hores"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el document posa l'exemple que si una cosa creus que et portarà 30 minuts, calculis 40 per no quedar-te sense temps i evitar estrès.",
+          "Incorrecte: el matalàs és un marge afegit per imprevistos, no una retallada.",
+          "Incorrecte: l'exemple es basa a calcular 40 minuts per a una tasca estimada en 30.",
+          "Incorrecte: la pauta és deixar un marge entre activitats per si sorgeixen imprevistos."
+        ]
+      },
+      {
+        id: 73,
+        topic: "5.1. Tècniques de temps",
+        q: "Què recomana l'estratègia d'Eliminació de distraccions respecte a consultar informació durant una tasca important?",
+        options: [
+          "Evitar el mòbil o revisar correus cada dos minuts; si cal consultar alguna cosa, agrupar-ho i fer-ho tot junt en una estona concreta",
+          "Mantenir oberta la safata d'entrada per respondre al moment cada notificació que arribi",
+          "Fer pauses de 15 minuts cada quart d'hora per consultar xarxes socials",
+          "Prioritzar la consulta de correus per sobre de la tasca principal"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el text indica evitar distraccions com el mòbil o revisar correus cada dos minuts i, si cal consultar alguna cosa, agrupar-ho en una estona concreta.",
+          "Incorrecte: revisar correus constantment és precisament el que s'evita.",
+          "Incorrecte: això no és el que recomana l'apartat d'eliminació de distraccions.",
+          "Incorrecte: la tasca important ha de tenir focus sense interrupcions constants."
+        ]
+      },
+      {
+        id: 74,
+        topic: "5.2. Eines digitals",
+        q: "Quina eina de la pàgina 33 es descriu com a gratuïta, ideal per programar reunions, terminis i tasques amb recordatoris, i sincronitzable amb correu i mòbil?",
+        options: [
+          "Google Calendar",
+          "Focus To-Do",
+          "Evernote",
+          "Notion"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 33 descriu Google Calendar com a gratuït, ideal per a reunions, terminis i tasques amb recordatoris, compartible i sincronitzable amb correu i mòbil.",
+          "Incorrecte: Focus To-Do es basa en la tècnica Pomodoro per a problemes de concentració.",
+          "Incorrecte: Evernote destaca per prendre notes, organitzar tasques en un lloc i adjuntar arxius, imatges i enllaços.",
+          "Incorrecte: Notion combina notes, llistes de tasques i base de dades i té opcions de pagament."
+        ]
+      },
+      {
+        id: 75,
+        topic: "5.2. Eines digitals",
+        q: "Quina eina utilitza taulers i llistes per organitzar tasques pendents, en procés i acabades, i és perfecta per assignar tasques en treballs en equip?",
+        options: [
+          "Trello",
+          "Microsoft To Do",
+          "Google Calendar",
+          "Evernote"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: Trello usa taulers i llistes (pendents, en procés i acabades), és visual per programar la setmana i permet assignar tasques en treballs en equip.",
+          "Incorrecte: Microsoft To Do se centra en llistes de tasques senzilles i prioritats sincronitzades amb Outlook i Microsoft.",
+          "Incorrecte: Google Calendar s'enfoca a calendaris, reunions, terminis i recordatoris.",
+          "Incorrecte: Evernote s'enfoca a notes, tasques i adjunts d'arxius, imatges i enllaços."
+        ]
+      },
+      {
+        id: 76,
+        topic: "5.2. Eines digitals",
+        q: "Quin tret diferencia Microsoft To Do a la pàgina 33?",
+        options: [
+          "És gratuït, permet fer llistes de tasques i establir prioritats, es sincronitza amb Outlook i altres eines de Microsoft i és ideal per a llistes senzilles",
+          "És de pagament obligatori, funciona amb taulers Kanban i està pensat únicament per a bases de dades complexes",
+          "Es basa exclusivament en la tècnica Pomodoro amb intervals cronometrats de 25 minuts",
+          "Està pensat per adjuntar àudios i gravacions de reunions en un bloc de notes visual"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: aquesta és la fitxa exacta de Microsoft To Do a la pàgina 33.",
+          "Incorrecte: Microsoft To Do és gratuït i ideal per a llistes senzilles integrades amb Microsoft.",
+          "Incorrecte: això correspon a Focus To-Do.",
+          "Incorrecte: això no és el que destaca de Microsoft To Do al document."
+        ]
+      },
+      {
+        id: 77,
+        topic: "5.2. Eines digitals",
+        q: "Com defineix la pàgina 34 Notion i quins usos li atribueix?",
+        options: [
+          "És una mescla de notes, llistes de tasques i base de dades (gratuït amb opcions de pagament), útil per a diferents formats, planificar projectes o agenda personal",
+          "És una eina exclusivament gratuïta que només serveix per enviar recordatoris al telèfon mòbil",
+          "És una aplicació centrada únicament en llistes de la compra i menús setmanals",
+          "Cap de les altres opcions és correcta"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: Notion és descrit com una mescla de notes, llistes de tasques i base de dades, gratuït amb opcions de pagament, útil per organitzar informació en diferents formats, planificar projectes o agenda personal.",
+          "Incorrecte: Notion té opcions de pagament i una funcionalitat molt més àmplia que els simples recordatoris mòbils.",
+          "Incorrecte: no es limita a això.",
+          "Incorrecte: la primera opció és la descripció fidel de la pàgina 34."
+        ]
+      },
+      {
+        id: 78,
+        topic: "5.2. Eines digitals",
+        q: "Quina eina es destaca a la pàgina 34 com a bona opció per a qui prefereix escriure i prendre apunts sobre la seva planificació, i permet adjuntar arxius, imatges i enllaços?",
+        options: [
+          "Evernote",
+          "Trello",
+          "Google Calendar",
+          "Focus To-Do"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: Evernote (gratuït i amb versió premium) permet prendre notes i organitzar tasques en un mateix lloc, adjuntar arxius, imatges i enllaços, i és bona opció per escriure i prendre apunts de planificació.",
+          "Incorrecte: Trello destaca pels taulers i llistes de tasques pendents, en procés i acabades.",
+          "Incorrecte: Google Calendar destaca per programar reunions, terminis i recordatoris.",
+          "Incorrecte: Focus To-Do destaca per la tècnica Pomodoro."
+        ]
+      },
+      {
+        id: 79,
+        topic: "5.2. Eines digitals",
+        q: "En quina tècnica es basa Focus To-Do i per a qui és especialment útil segons la pàgina 34?",
+        options: [
+          "Es basa en la tècnica Pomodoro (treballar en intervals amb descansos) i és útil per a qui té problemes de concentració i necessita dividir el temps en blocs",
+          "Es basa en la matriu de prioritats i és útil per a qui necessita bases de dades relacionals",
+          "Es basa en el calendari compartit i és útil per a qui necessita gestionar factures i correus",
+          "Es basa en l'escriptura lliure i és útil per a qui necessita arxivar documents PDF"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: Focus To-Do (gratuït i amb versió premium) es basa en la tècnica Pomodoro (intervals amb descansos) i és útil per a problemes de concentració i dividir el temps en blocs.",
+          "Incorrecte: no es basa en bases de dades relacionals.",
+          "Incorrecte: no es descriu per gestionar factures i correus.",
+          "Incorrecte: no es descriu com a gestor d'arxius PDF."
+        ]
+      },
+      {
+        id: 80,
+        topic: "1 & 2. Competències i equips",
+        q: "Quin és un error conceptual habitual si es confon un grup de treball amb un equip de treball segons el temari?",
+        options: [
+          "Pensar que compartir informació ja implica objectiu comú i benefici grupal, quan en un grup la relació i la informació poden orientar-se al benefici individual",
+          "Pensar que en un equip de treball els membres han de tenir una relació d'amistat íntima fora de la feina",
+          "Pensar que un equip necessita sempre més de deu integrants per funcionar",
+          "Pensar que un grup de treball no pot compartir cap mena d'informació"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el punt 2.1 mostra que el grup comparteix informació i té relació entre membres, però amb benefici individual, a diferència de l'equip amb objectiu comú, repartiment adequat de tasques i benefici grupal.",
+          "Incorrecte: el document no exigeix amistat íntima fora de la feina.",
+          "Incorrecte: no estableix un mínim de deu persones.",
+          "Incorrecte: el grup sí que comparteix informació."
+        ]
+      },
+      {
+        id: 81,
+        topic: "2.3. Disfuncions en equips",
+        q: "Si en un equip es prenen decisions però diversos membres no les apliquen perquè no hi estaven d'acord en la reunió, quina disfunció s'està produint i quina n'és la conseqüència?",
+        options: [
+          "Falta de compromís: els membres no assumeixen el compliment de la decisió presa tot i haver-hi estat en contra",
+          "Temor al conflicte: els membres no van voler parlar durant la reunió per por a perdre l'amistat",
+          "Falta d'atenció al resultat: els membres només van mesurar el seu propi rendiment individual",
+          "Cap de les altres opcions és correcta"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el text estableix que quan es pren una decisió els membres han de comprometre's a complir-la encara que estiguessin en contra.",
+          "Incorrecte: el temor al conflicte és no encarar discrepàncies per por de l'enfrontament.",
+          "Incorrecte: la falta d'atenció al resultat és centrar-se només en resultats individuals i ignorar el global.",
+          "Incorrecte: la primera opció encaixa exactament amb la situació descrita."
+        ]
+      },
+      {
+        id: 82,
+        topic: "2.3. Disfuncions en equips",
+        q: "Quan un membre d'un equip culpa un factor extern o altres companys dels mals resultats sense assumir la seva part definida, quina disfunció apareix?",
+        options: [
+          "Evadir la responsabilitat",
+          "Falta de confiança",
+          "Falta de compromís",
+          "Temor al conflicte"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el document descriu l'evasió de responsabilitat com no assumir la responsabilitat definida, tirar pilotes fora i culpar altres persones o factors externs.",
+          "Incorrecte: la falta de confiança afecta la base del vincle i el rendiment òptim.",
+          "Incorrecte: la falta de compromís es vincula a no complir decisions preses.",
+          "Incorrecte: el temor al conflicte es vincula a no afrontar discrepàncies per por de l'enfrontament."
+        ]
+      },
+      {
+        id: 83,
+        topic: "2.4. Rols de Belbin",
+        q: "Quins dos rols de Belbin estan més orientats, respectivament, a la generació creativa de propostes inicials i a l'avaluació rigorosa de la seva viabilitat?",
+        options: [
+          "Cervell (propostes creatives i resolució de problemes difícils) i Monitor-avaluador (anàlisi i viabilitat amb judici exacte)",
+          "Finalitzador (propostes creatives) i Impulsor (avaluació de viabilitat)",
+          "Cohesionador (propostes creatives) i Especialista (avaluació de viabilitat)",
+          "Investigador de recursos (propostes creatives) i Realitzador (avaluació de viabilitat)"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el Cervell aporta idees, creativitat i solucions a problemes difícils, mentre que el Monitor-avaluador analitza les idees i n'avalua la viabilitat respecte als objectius.",
+          "Incorrecte: intercanvia i desajusta les funcions dels rols.",
+          "Incorrecte: no correspon a les funcions definides al temari.",
+          "Incorrecte: l'Investigador de recursos busca oportunitats i contactes externs i el Realitzador passa a l'acció pràctica."
+        ]
+      },
+      {
+        id: 84,
+        topic: "2.4. Rols de Belbin",
+        q: "Quin rol de Belbin s'assembla més a algú que transforma les decisions en tasques definides i realitzables en comparació amb algú que vetlla per la perfecció i els terminis?",
+        options: [
+          "Realitzador (converteix decisions i estratègies en tasques definides i accions) i Finalitzador (seguiment continu, terminis i perfecció)",
+          "Impulsor (tasques definides) i Cohesionador (terminis i perfecció)",
+          "Cervell (tasques definides) i Investigador de recursos (terminis i perfecció)",
+          "Especialista (tasques definides) i Coordinador (terminis i perfecció)"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el Realitzador és pràctic i converteix decisions i estratègies en tasques definides i realitzables, mentre que el Finalitzador fa seguiment continu, busca terminis i alts nivells de perfecció.",
+          "Incorrecte: aquestes descripcions no corresponen a l'Impulsor ni al Cohesionador.",
+          "Incorrecte: no correspon al Cervell ni a l'Investigador de recursos.",
+          "Incorrecte: no correspon a l'Especialista ni al Coordinador."
+        ]
+      },
+      {
+        id: 85,
+        topic: "3. Intel·ligència emocional",
+        q: "Si saps identificar que t'estàs enfadant abans de perdre els nervis i decideixes fer un pas enrere per escoltar l'altra part, quines fases o recursos del tema 3 actives?",
+        options: [
+          "Autoconeixement i autocontrol emocional, juntament amb estratègies per a la ira com el distanciament i l'empatia",
+          "Només l'automotivació i la paràlisi pròpia de la por",
+          "Només la comunicació no verbal sense cap gestió emocional",
+          "Cap de les altres opcions és correcta"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: reconèixer l'emoció és autoconeixement, regular l'impuls és autocontrol, i aplicar distanciament i empatia forma part de la gestió de la ira del temari.",
+          "Incorrecte: la por i la paràlisi no descriuen aquesta situació.",
+          "Incorrecte: el document integra clarament les fases d'intel·ligència emocional i la gestió de la ira.",
+          "Incorrecte: la primera opció és la resposta correcta."
+        ]
+      },
+      {
+        id: 86,
+        topic: "3. Emocions bàsiques",
+        q: "Quin contrast hi ha entre l'efecte corporal de la ira i el de la por segons la taula de la pàgina 17?",
+        options: [
+          "La ira augmenta flux sanguini i adrenalina per lluitar o defensar-se; la por redirigeix la sang als músculs per facilitar la fugida o genera paràlisi",
+          "La ira genera paràlisi per evitar ser detectat; la por augmenta l'adrenalina per atacar de front",
+          "La ira disminueix l'energia; la por reforça la motivació i la socialització",
+          "Ambdues redueixen el flux sanguini i provoquen introspecció"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: aquesta comparació reflecteix fidelment les dues files de la taula de les 5 emocions bàsiques.",
+          "Incorrecte: inverteix els efectes de la ira i la por.",
+          "Incorrecte: disminuir l'energia i la introspecció corresponen a la tristesa, i reforçar la motivació i la socialització a l'alegria.",
+          "Incorrecte: cap de les dues es defineix per la introspecció i la pèrdua d'energia."
+        ]
+      },
+      {
+        id: 87,
+        topic: "3.1. Emocions en equips",
+        q: "Com contribueix l'alegria a l'equip de treball segons l'apartat 3.1?",
+        options: [
+          "És fonamental per a la motivació i el sentit de pertinença; un equip que celebra assoliments i manté un bon clima emocional treballa millor",
+          "Serveix únicament per evitar qualsevol discussió sobre errors passats",
+          "Substitueix la necessitat de repartir tasques o fer seguiment dels terminis",
+          "Només és rellevant en la fase de tancament definitiu d'un projecte"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 18 assenyala que l'alegria és fonamental per a la motivació i el sentit de pertinença, i que celebrar assoliments amb bon clima emocional fa treballar millor.",
+          "Incorrecte: no substitueix la gestió de conflictes ni l'organització.",
+          "Incorrecte: el treball en equip requereix organització i seguiment igualment.",
+          "Incorrecte: el bon clima emocional i la motivació són continus."
+        ]
+      },
+      {
+        id: 88,
+        topic: "4.1. Exposició oral",
+        q: "Quins elements pràctics s'han de cuidar en una exposició oral segons el llistat de la pàgina 20?",
+        options: [
+          "Ordre, frases curtes, vocabulari adaptat a l'auditori, mirar el públic, llenguatge corporal i mitjans audiovisuals si es té l'opció",
+          "Frases llargues i subordinades, vocabulari tècnic complex per a qualsevol públic, esquena girada i evitar mitjans audiovisuals",
+          "Improvisar sense cap ordre, demanar perdó a l'inici i respondre amb agressivitat a les crítiques",
+          "Totes les altres opcions són correctes"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 20 recomana ordre, frases curtes, vocabulari adaptat, mirar el públic, llenguatge corporal i audiovisuals si es té l'opció.",
+          "Incorrecte: el temari aconsella frases curtes i vocabulari adaptat a l'auditori.",
+          "Incorrecte: va en contra de les pautes del text.",
+          "Incorrecte: només la primera opció coincideix amb el temari."
+        ]
+      },
+      {
+        id: 89,
+        topic: "4.2. Expressió facial",
+        q: "Quina diferència anatòmica separa clarament la felicitat de la sorpresa en les expressions facials del temari?",
+        options: [
+          "La felicitat forma peus de gall, aixeca les galtes i mostra moviment en els músculs oculars; la sorpresa aixeca les selles i obre ulls i boca",
+          "La felicitat arruga el nas i aixeca el llavi superior; la sorpresa estira els llavis horitzontalment cap endarrere",
+          "La felicitat baixa les selles i estreny els llavis; la sorpresa deixa caure les parpelles superiors",
+          "No hi ha cap diferència en la zona dels ulls entre ambdues expressions"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el document detalla els peus de gall, les galtes aixecades i els músculs dels ulls per a la felicitat, i les selles aixecades amb ulls i boca oberts per a la sorpresa.",
+          "Incorrecte: això barreja trets de fàstic i por.",
+          "Incorrecte: això barreja trets d'ira i tristesa.",
+          "Incorrecte: sí que hi ha diferències clares en ulls, selles i boca."
+        ]
+      },
+      {
+        id: 90,
+        topic: "4.2. Proximitat i comunicació",
+        q: "Si mantens una reunió laboral i t'asseus a 50 cm de l'altra persona en un entorn on la norma del temari fixa 125 cm per a reunions laborals, què està passant?",
+        options: [
+          "S'està utilitzant la distància pròpia de familiars i amics (50 cm) en lloc de la indicada per a reunions laborals o socials (125 cm)",
+          "S'està aplicant la distància exacta per a persones alienes",
+          "S'està seguint l'estàndard europeu de 2 metres per a reunions de feina",
+          "Cap de les altres opcions és correcta"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 27 assigna 50 cm a familiars i amics, 125 cm a reunions laborals o socials i 2 metres a persones alienes.",
+          "Incorrecte: per a persones alienes s'indiquen 2 metres.",
+          "Incorrecte: el document no fixa 2 metres per a reunions laborals.",
+          "Incorrecte: la primera opció és la precisa segons el text."
+        ]
+      },
+      {
+        id: 91,
+        topic: "5.1. Tècniques de temps",
+        q: "Quina combinació de tècniques del punt 5.1 ajuda tant a no quedar-se sense temps per imprevistos com a no anar saltant de tasca sense acabar res?",
+        options: [
+          "Matalàs de 10 minuts (marge entre activitats per imprevistos) i Tècnica dels Blocs de Temps (franges de treball per no saltar d'una tasca a una altra)",
+          "Mètode Primer el més difícil (fer tasques petites al final) i Eliminació de distraccions (revisar el correu cada dos minuts)",
+          "Tècnica del pla del dia (fer 15 coses importants abans d'esmorzar) i Matalàs de 10 minuts (restar 10 minuts a cada feina)",
+          "Totes les altres opcions són correctes"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el matalàs de 10 minuts preveu imprevistos i els blocs de temps eviten saltar d'una tasca a una altra sense acabar res.",
+          "Incorrecte: el text recomana no revisar el correu cada dos minuts i fer la tasca difícil primer.",
+          "Incorrecte: el límit del pla del dia és de no més de 5 coses importants.",
+          "Incorrecte: només la primera opció és coherent amb el temari."
+        ]
+      },
+      {
+        id: 92,
+        topic: "5.2. Eines digitals",
+        q: "Quines eines de les sis descrites a les pàgines 33 i 34 inclouen explícitament la possibilitat d'una versió o opcions de pagament a més de la gratuïta?",
+        options: [
+          "Trello, Notion, Evernote i Focus To-Do",
+          "Google Calendar i Microsoft To Do únicament",
+          "Totes les sis eines es presenten exclusivament com a gratuïtes sense opcions de pagament",
+          "Cap de les altres opcions és correcta"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el temari indica que Google Calendar i Microsoft To Do són gratuïts, mentre que Trello, Evernote i Focus To-Do tenen versió gratuïta i premium, i Notion és gratuït amb opcions de pagament.",
+          "Incorrecte: Google Calendar i Microsoft To Do s'indiquen com a gratuïts.",
+          "Incorrecte: no totes les sis es descriuen només com a gratuïtes.",
+          "Incorrecte: la primera opció recull exactament les quatre eines amb versió o opcions de pagament."
+        ]
+      },
+      {
+        id: 93,
+        topic: "2.4. Rols de Belbin",
+        q: "Quin rol de Belbin pot ser especialment valuós quan un equip necessita algú que aporti coneixement tècnic profund i només intervingui quan domina la matèria?",
+        options: [
+          "Especialista",
+          "Cohesionador",
+          "Investigador de recursos",
+          "Impulsor"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: l'Especialista aporta el saber especialitzat i només contribueix quan coneix l'assumpte.",
+          "Incorrecte: el Cohesionador destaca per la sensibilitat interpersonal i l'harmonia grupal.",
+          "Incorrecte: l'Investigador de recursos busca contactes i oportunitats externes.",
+          "Incorrecte: l'Impulsor empeny per avançar i superar obstacles sota pressió."
+        ]
+      },
+      {
+        id: 94,
+        topic: "3. Intel·ligència emocional",
+        q: "Quin és l'objectiu final de desenvolupar la intel·ligència emocional segons la definició inicial del punt 3?",
+        options: [
+          "Aconseguir objectius i millorar les relacions interpersonals",
+          "Evitar sentir cap emoció desagradable al llarg de la vida laboral",
+          "Substituir el treball en equip per l'actuació individual",
+          "Aconseguir sempre l'aprovació de tothom sense expressar mai desacords"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el punt 3 defineix la intel·ligència emocional per aconseguir objectius i millorar les relacions interpersonals.",
+          "Incorrecte: les emocions bàsiques formen part de l'experiència humana i es gestionen, no s'anul·len per decret.",
+          "Incorrecte: al contrari, el punt 3.1 destaca el seu valor en els equips de treball.",
+          "Incorrecte: la comunicació assertiva permet expressar desacords sense agressivitat."
+        ]
+      },
+      {
+        id: 95,
+        topic: "4.1. Comunicació oral",
+        q: "Quin aspecte forma part explícitament de les consideracions sobre la comunicació oral a la pàgina 19?",
+        options: [
+          "Les dificultats del missatge",
+          "La distància en metres de l'auditori",
+          "La creació de bases de dades de seguiment",
+          "La rotació de rols de Belbin cada quinze minuts"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 19 esmenta explícitament les dificultats del missatge juntament amb l'ús del llenguatge, el context i les formes de transmetre'l.",
+          "Incorrecte: la distància forma part de l'apartat de proximitat en la comunicació no verbal.",
+          "Incorrecte: això correspon a la gestió d'eines digitals del tema 5.",
+          "Incorrecte: no forma part de l'apartat de comunicació oral."
+        ]
+      },
+      {
+        id: 96,
+        topic: "4.2. Expressió facial",
+        q: "Quina emoció facial es descriu amb la parpella superior caiguda, la mirada perduda i els extrems del llavi lleugerament caiguts?",
+        options: [
+          "Tristesa",
+          "Fàstic",
+          "Por",
+          "Sorpresa"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 23 descriu la tristesa exactament amb aquests tres trets.",
+          "Incorrecte: el fàstic arruga el nas i aixeca el llavi superior.",
+          "Incorrecte: la por aixeca i uneix les selles i estira els llavis horitzontalment cap endarrere.",
+          "Incorrecte: la sorpresa obre els ulls i la boca i aixeca les selles."
+        ]
+      },
+      {
+        id: 97,
+        topic: "5.1. Tècniques de temps",
+        q: "Si tens una feina d'oficina amb atenció al públic, revisió de documents i tasques administratives, quina combinació de pràctiques del tema 5 s'alinea millor amb l'objectiu de no acabar estressat?",
+        options: [
+          "Fer un pla del dia d'un màxim de 5 coses importants, començar per la més difícil, agrupar tasques petites i deixar un matalàs de 10 minuts",
+          "Fer 12 tasques sense prioritzar, deixar la més difícil per al final, mirar el mòbil cada minut i no deixar marges entre tasques",
+          "Evitar fer cap llista prèvia per mantenir l'espontaneïtat absoluta i no agrupar mai les tasques petites",
+          "Cap de les altres opcions és correcta"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: aquesta combinació integra el pla del dia (màx. 5 coses importants i agrupar petites), el mètode primer el més difícil i el matalàs de 10 minuts.",
+          "Incorrecte: acumula pràctiques desaconsellades al tema 5.",
+          "Incorrecte: el document aconsella organitzar-se per evitar oblits i caos i agrupar tasques petites.",
+          "Incorrecte: la primera opció és la que s'ajusta al temari."
+        ]
+      },
+      {
+        id: 98,
+        topic: "5.2. Eines digitals",
+        q: "Quina diferència pràctica destaca la pàgina 33 entre Trello i Google Calendar?",
+        options: [
+          "Trello organitza amb taulers i llistes (pendents, en procés, acabades) per programar la setmana i assignar tasques en equip; Google Calendar programa reunions, terminis i tasques amb recordatoris",
+          "Trello només serveix per enviar recordatoris al mòbil i Google Calendar només serveix per fer bases de dades",
+          "Google Calendar és de pagament i Trello és l'única eina gratuïta de tot el llistat",
+          "No hi ha cap diferència funcional entre ambdues eines segons el document"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el document distingeix clarament els taulers i llistes de Trello per a la setmana i l'assignació en equip respecte a la programació de reunions, terminis i recordatoris de Google Calendar.",
+          "Incorrecte: inverteix i tergiversa les funcions de les eines.",
+          "Incorrecte: Google Calendar és gratuït i Trello té versió gratuïta i premium.",
+          "Incorrecte: les fitxes de la pàgina 33 detallen funcions diferenciades."
+        ]
+      },
+      {
+        id: 99,
+        topic: "2.3. Disfuncions en equips",
+        q: "Quin efecte té en un equip la disfunció de falta d'atenció al resultat sobre el sentit mateix de l'equip?",
+        options: [
+          "L'equip deixa de tenir sentit perquè l'atenció se centra només en els resultats individuals i no en el global ni en el seu seguiment",
+          "L'equip guanya cohesió perquè cada persona treballa pel seu compte sense interferències",
+          "L'equip augmenta el compromís col·lectiu perquè no cal fer seguiment dels objectius",
+          "Cap de les altres opcions és correcta"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: la pàgina 11 indica expressament que quan es presta atenció només als resultats individuals i no al resultat global ni al seu seguiment, l'equip deixa de tenir sentit.",
+          "Incorrecte: el text diu just el contrari.",
+          "Incorrecte: no augmenta el compromís col·lectiu sinó que fa perdre sentit a l'equip.",
+          "Incorrecte: la primera opció és exacta."
+        ]
+      },
+      {
+        id: 100,
+        topic: "1. Competències",
+        q: "Quin enunciat resumeix millor la diferència entre tenir només coneixements tècnics i desenvolupar també competències personals i socials segons el temari?",
+        options: [
+          "Els coneixements tècnics són necessaris, però cal sumar-hi destreses i competències personals i socials (soft skills), que són les que marquen la diferència entre el candidat idoni i l'ideal",
+          "Els coneixements tècnics no tenen cap valor i les soft skills substitueixen per complet qualsevol formació o experiència",
+          "Les soft skills només són importants per a càrrecs directius i no afecten la resta de llocs de treball",
+          "Les hard skills i les soft skills són el mateix concepte amb noms diferents en anglès"
+        ],
+        correct: 0,
+        explanations: [
+          "Correcte: el temari combina coneixements, destreses i competències personals i socials, i subratlla que les soft skills distingeixen el candidat ideal de l'idoni quan la competència tècnica és la mateixa.",
+          "Incorrecte: les hard skills són importants i quasi impossibles d'oblidar; no s'anul·len.",
+          "Incorrecte: el document tracta les soft skills com a clau per a la feina i l'ocupabilitat en general.",
+          "Incorrecte: hard skills (tècniques i específiques) i soft skills (personals i socials) són diferents."
+        ]
+      }
+    ];
+
+    const state = {
+      queue: [],
+      cycle: 1,
+      questionCount: 0,
+      streak: 0,
+      targetStreak: 25,
+      correctCount: 0,
+      wrongCount: 0,
+      points: 0,
+      answeredCurrent: false,
+      milestones: [],
+      wrongHistory: []
+    };
+
+    let introScreen, quizScreen, summaryScreen;
+    let startBtn, quitBtn, nextBtn, restartBtn, homeBtn;
+    let hudQnum, hudStreak, hudPoints, hudGrade, hudCounts;
+    let streakPct, streakFill;
+    let qTopic, qIdLabel, qCycleLabel, qText, qSvgContainer, qOptions;
+    let feedbackBox, feedbackTitle, feedbackMain, feedbackReasons;
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    function formatCaNumber(num, decimals) {
+      const d = typeof decimals === "number" ? decimals : 2;
+      return num.toFixed(d).replace(".", ",");
+    }
+
+    function calcGrade(points, totalQ) {
+      if (totalQ <= 0) return 0;
+      const raw = (points / totalQ) * 10;
+      return Math.max(0, raw);
+    }
+
+    function refillQueue() {
+      state.queue = shuffleArray(QUESTION_BANK).map(function (item) {
+        const wrapped = item.options.map(function (text, idx) {
+          return {
+            text: text,
+            explanation: item.explanations[idx],
+            isCorrect: idx === item.correct
+          };
+        });
+        return {
+          id: item.id,
+          topic: item.topic,
+          q: item.q,
+          svgType: item.svgType || null,
+          options: shuffleArray(wrapped)
+        };
+      });
+    }
+
+    function resetState() {
+      state.cycle = 1;
+      state.questionCount = 0;
+      state.streak = 0;
+      state.correctCount = 0;
+      state.wrongCount = 0;
+      state.points = 0;
+      state.answeredCurrent = false;
+      state.milestones = [];
+      state.wrongHistory = [];
+      refillQueue();
+    }
+
+    function updateHUD() {
+      hudQnum.textContent = String(state.questionCount);
+      hudStreak.textContent = state.streak + " / " + state.targetStreak;
+      hudPoints.textContent = formatCaNumber(state.points, 1);
+      const currentGrade = calcGrade(state.points, state.questionCount);
+      hudGrade.textContent = formatCaNumber(currentGrade, 2);
+      hudCounts.textContent = state.correctCount + "✓ · " + state.wrongCount + "✗";
+
+      const pct = Math.min(100, Math.round((state.streak / state.targetStreak) * 100));
+      streakPct.textContent = pct + "%";
+      streakFill.style.width = pct + "%";
+    }
+
+    function renderNextQuestion() {
+      if (state.queue.length === 0) {
+        state.cycle += 1;
+        refillQueue();
+      }
+
+      const currentQ = state.queue.pop();
+      state.questionCount += 1;
+      state.answeredCurrent = false;
+      nextBtn.disabled = true;
+
+      feedbackBox.className = "feedback-box";
+      feedbackTitle.textContent = "";
+      feedbackMain.textContent = "";
+      feedbackReasons.innerHTML = "";
+
+      qTopic.textContent = currentQ.topic;
+      qIdLabel.textContent = "Pregunta del banc #" + currentQ.id;
+      qCycleLabel.textContent = state.cycle > 1 ? "· Volta " + state.cycle + " (banc re-barrejat)" : "";
+      qText.textContent = currentQ.q;
+
+      if (currentQ.svgType) {
+        qSvgContainer.innerHTML = renderFaceSVG(currentQ.svgType);
+        qSvgContainer.classList.remove("hidden");
+      } else {
+        qSvgContainer.innerHTML = "";
+        qSvgContainer.classList.add("hidden");
+      }
+        qOptions.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      currentQ.options.forEach(function (opt, idx) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.innerHTML = '<span class="option-key">' + letters[idx] + '.</span><span>' + opt.text + "</span>";
+        btn.addEventListener("click", function () {
+          handleAnswer(currentQ, idx, letters[idx]);
+        });
+        qOptions.appendChild(btn);
+      });
+
+      updateHUD();
+    }
+
+    function handleAnswer(currentQ, chosenIdx, chosenLetter) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+
+      const allButtons = qOptions.querySelectorAll(".option-btn");
+      allButtons.forEach(function (b) {
+        b.disabled = true;
+      });
+
+      const chosenOpt = currentQ.options[chosenIdx];
+      const correctIdx = currentQ.options.findIndex(function (o) {
+        return o.isCorrect;
+      });
+      const correctOpt = currentQ.options[correctIdx];
+      const letters = ["A", "B", "C", "D"];
+
+      if (chosenOpt.isCorrect) {
+        allButtons[chosenIdx].classList.add("correct");
+        state.correctCount += 1;
+        state.points += 1;
+        state.streak += 1;
+
+        feedbackBox.classList.add("is-correct", "show");
+        feedbackTitle.textContent = "✓ Correcte (+1 punt) · Ratxa: " + state.streak + "/" + state.targetStreak;
+        feedbackMain.textContent = correctOpt.explanation;
+      } else {
+        allButtons[chosenIdx].classList.add("wrong");
+        allButtons[correctIdx].classList.add("correct");
+        state.wrongCount += 1;
+        state.points -= 0.5;
+        const previousStreak = state.streak;
+        state.streak = 0;
+
+        feedbackBox.classList.add("is-wrong", "show");
+        feedbackTitle.textContent = "✗ Incorrecte (-0,5 punts) · La ratxa de " + previousStreak + " ha tornat a 0";
+        feedbackMain.textContent = 'La resposta correcta era la ' + letters[correctIdx] + ': "' + correctOpt.text + '".';
+
+        currentQ.options.forEach(function (opt, idx) {
+          if (!opt.isCorrect) {
+            const li = document.createElement("li");
+            const tag = idx === chosenIdx ? " [La teva tria]" : "";
+            li.innerHTML = "<strong>Opció " + letters[idx] + tag + ":</strong> " + opt.explanation;
+            feedbackReasons.appendChild(li);
+          }
+        });
+
+        state.wrongHistory.push({
+          qNum: state.questionCount,
+          topic: currentQ.topic,
+          qText: currentQ.q,
+          svgType: currentQ.svgType,
+          chosenText: chosenLetter + ". " + chosenOpt.text,
+          correctText: letters[correctIdx] + ". " + correctOpt.text,
+          wrongReason: chosenOpt.explanation,
+          correctReason: correctOpt.explanation
+        });
+      }
+
+      if (state.questionCount % 10 === 0) {
+        state.milestones.push({
+          qNum: state.questionCount,
+          right: state.correctCount,
+          wrong: state.wrongCount,
+          points: state.points,
+          grade: calcGrade(state.points, state.questionCount)
+        });
+      }
+
+      updateHUD();
+
+      if (state.streak >= state.targetStreak) {
+        nextBtn.textContent = "Has assolit les 25 seguides! Veure resum →";
+      } else {
+        nextBtn.textContent = "Següent pregunta →";
+      }
+      nextBtn.disabled = false;
+    }
+
+    function showSummary(reason) {
+      quizScreen.classList.add("hidden");
+      introScreen.classList.add("hidden");
+      summaryScreen.classList.remove("hidden");
+
+      const finalGrade = calcGrade(state.points, state.questionCount);
+
+      document.getElementById("summary-title").textContent =
+        reason === "streak"
+          ? "Enhorabona! Has completat 25 preguntes seguides correctes"
+          : "Examen finalitzat abans d'hora";
+
+      document.getElementById("summary-subtitle").textContent =
+        reason === "streak"
+          ? "Has assolit l'objectiu de 25 encerts consecutius després de " + state.questionCount + " preguntes respostes."
+          : "Has tancat el qüestionari després de respondre " + state.questionCount + " preguntes (ratxa final: " + state.streak + "/" + state.targetStreak + ").";
+
+      document.getElementById("sum-total").textContent = state.questionCount + " preguntes";
+      document.getElementById("sum-right-wrong").textContent =
+        state.correctCount + " encerts · " + state.wrongCount + " errades";
+      document.getElementById("sum-points").textContent = formatCaNumber(state.points, 1) + " punts";
+      document.getElementById("sum-final-grade").textContent = formatCaNumber(finalGrade, 2) + " / 10";
+
+      const tbody = document.getElementById("milestones-body");
+      tbody.innerHTML = "";
+
+      if (state.milestones.length === 0 && state.questionCount === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="color: var(--muted);">Encara no has respost cap pregunta.</td></tr>';
+      } else {
+        state.milestones.forEach(function (m) {
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td><strong>Pregunta " + m.qNum + "</strong></td>" +
+            "<td>" + m.right + "✓ · " + m.wrong + "✗</td>" +
+            "<td>" + formatCaNumber(m.points, 1) + "</td>" +
+            "<td><strong>" + formatCaNumber(m.grade, 2) + " / 10</strong></td>";
+          tbody.appendChild(tr);
+        });
+
+        if (state.questionCount > 0 && state.questionCount % 10 !== 0) {
+          const trFinal = document.createElement("tr");
+          trFinal.innerHTML =
+            "<td><strong>Final (Pregunta " + state.questionCount + ")</strong></td>" +
+            "<td>" + state.correctCount + "✓ · " + state.wrongCount + "✗</td>" +
+            "<td>" + formatCaNumber(state.points, 1) + "</td>" +
+            "<td><strong>" + formatCaNumber(finalGrade, 2) + " / 10</strong></td>";
+          tbody.appendChild(trFinal);
+        }
+      }
+
+      const reviewContainer = document.getElementById("wrong-review-container");
+      reviewContainer.innerHTML = "";
+
+      if (state.wrongHistory.length === 0) {
+        reviewContainer.innerHTML = '<p style="color: var(--success);">No has tingut cap resposta incorrecta en aquest intent!</p>';
+      } else {
+        state.wrongHistory.forEach(function (item) {
+          const div = document.createElement("div");
+          div.className = "review-item";
+          div.innerHTML =
+            '<div class="q-title">Pregunta #' + item.qNum + ' · <span style="color: var(--primary); font-weight: 600;">' + item.topic + "</span></div>" +
+            '<p style="margin-bottom: 10px;">' + item.qText + "</p>" +
+            '<p style="margin-bottom: 6px;"><span class="pill-err">La teva resposta:</span> ' + item.chosenText + "</p>" +
+            '<p style="margin-bottom: 8px; font-size: 0.92rem; color: var(--muted);"><strong>Per què va fallar:</strong> ' + item.wrongReason + "</p>" +
+            '<p style="margin-bottom: 4px;"><span class="pill-ok">Resposta correcta:</span> ' + item.correctText + "</p>" +
+            '<p style="font-size: 0.92rem; color: var(--muted);"><strong>Explicació:</strong> ' + item.correctReason + "</p>";
+          reviewContainer.appendChild(div);
+        });
+      }
+    }
+
+    function startExam() {
+      resetState();
+      introScreen.classList.add("hidden");
+      summaryScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      renderNextQuestion();
+    }
+
+    function initApp() {
+      introScreen = document.getElementById("intro-screen");
+      quizScreen = document.getElementById("quiz-screen");
+      summaryScreen = document.getElementById("summary-screen");
+
+      startBtn = document.getElementById("start-btn");
+      quitBtn = document.getElementById("quit-btn");
+      nextBtn = document.getElementById("next-btn");
+      restartBtn = document.getElementById("restart-btn");
+      homeBtn = document.getElementById("home-btn");
+
+      hudQnum = document.getElementById("hud-qnum");
+      hudStreak = document.getElementById("hud-streak");
+      hudPoints = document.getElementById("hud-points");
+      hudGrade = document.getElementById("hud-grade");
+      hudCounts = document.getElementById("hud-counts");
+
+      streakPct = document.getElementById("streak-pct");
+      streakFill = document.getElementById("streak-fill");
+
+      qTopic = document.getElementById("q-topic");
+      qIdLabel = document.getElementById("q-id-label");
+      qCycleLabel = document.getElementById("q-cycle-label");
+      qText = document.getElementById("q-text");
+      qSvgContainer = document.getElementById("q-svg-container");
+      qOptions = document.getElementById("q-options");
+
+      feedbackBox = document.getElementById("feedback-box");
+      feedbackTitle = document.getElementById("feedback-title");
+      feedbackMain = document.getElementById("feedback-main");
+      feedbackReasons = document.getElementById("feedback-reasons");
+
+      startBtn.addEventListener("click", startExam);
+      restartBtn.addEventListener("click", startExam);
+
+      homeBtn.addEventListener("click", function () {
+        summaryScreen.classList.add("hidden");
+        quizScreen.classList.add("hidden");
+        introScreen.classList.remove("hidden");
+      });
+
+      quitBtn.addEventListener("click", function () {
+        showSummary("quit");
+      });
+
+      nextBtn.addEventListener("click", function () {
+        if (!state.answeredCurrent) return;
+        if (state.streak >= state.targetStreak) {
+          showSummary("streak");
+        } else {
+          renderNextQuestion();
+        }
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
