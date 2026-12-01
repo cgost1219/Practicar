@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Avançat — UT 2. Competències personals i socials</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warning: #f59e0b;
+      --border: #334155;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      margin: 20px 0 10px;
+      color: var(--text);
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+
+    .rule-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .rule-box strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .rule-box span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #061322;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.25);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* HUD / Stats bar */
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 700px) {
+      .hud {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .streak-bar-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+
+    .streak-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      transition: width 0.25s ease;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .q-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .svg-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #2e3f57;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 22px;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .feedback-box {
+      margin-top: 20px;
+      border-radius: 12px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.is-correct {
+      background: var(--success-bg);
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+
+    .feedback-box.is-wrong {
+      background: var(--danger-bg);
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .feedback-box.is-correct .feedback-title {
+      color: #4ade80;
+    }
+
+    .feedback-box.is-wrong .feedback-title {
+      color: #f87171;
+    }
+
+    .feedback-list {
+      margin: 8px 0 0 18px;
+      font-size: 0.94rem;
+    }
+
+    .feedback-list li {
+      margin-bottom: 6px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 22px;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--primary);
+    }
+
+    .review-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--danger);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .review-item .q-title {
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .pill-err {
+      color: #f87171;
+      font-weight: 600;
+    }
+
+    .pill-ok {
+      color: #4ade80;
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- PANTALLA 1: DESCRIPCIÓ DE LA DINÀMICA -->
+    <section id="intro-screen" class="card">
+      <div class="badge">UT 2 · Itinerari Personal per a l'Ocupació 2</div>
+      <h1 style="margin-top: 10px;">Simulacre d'Examen: Competències Personals i Socials</h1>
+      <p class="subtitle">
+        Banc de <strong>100 preguntes d'alt nivell</strong> dissenyat per repassar tots els conceptes, matisos, excepcions i esquemes del temari sense pistes fàcils ni deduccions òbvies.
+      </p>
+
+      <h2>Dinàmica del test</h2>
+      <div class="rules-grid">
+        <div class="rule-box">
+          <strong>Condició de sortida: 25 seguides</strong>
+          <span>El qüestionari no s'acaba fins que encertis <strong>25 preguntes consecutives</strong>. Si en falles una, la ratxa torna a 0 i continues.</span>
+        </div>
+        <div class="rule-box">
+          <strong>Puntuació: +1 / -0,5</strong>
+          <span>Cada encert suma <strong>+1 punt</strong> i cada errada resta <strong>-0,5 punts</strong>. La nota es calcula proporcionalment sobre <strong>10</strong> (mínim mostrat: 0,00).</span>
+        </div>
+        <div class="rule-box">
+          <strong>Ordre aleatori i repetició</strong>
+          <span>Les preguntes i opcions es barregen a cada execució. Si s'esgoten les 100 sense fer 25 seguides, el banc es torna a barrejar.</span>
+        </div>
+        <div class="rule-box">
+          <strong>Feedback immediat i repàs</strong>
+          <span>Després de cada resposta veuràs per què fallen les opcions incorrectes. Al final tindràs el <strong>resum per trams (10, 20, 30...)</strong> i el <strong>repàs d'errades</strong>.</span>
+        </div>
+      </div>
+
+      <p style="font-size: 0.92rem; color: var(--muted);">
+        Pots prémer en qualsevol moment el botó <strong>Finalitzar / Abandonar</strong> durant el test si vols veure el resum i la nota proporcional fins al moment actual.
+      </p>
+
+      <div class="actions-row">
+        <button id="start-btn" class="btn btn-primary">Començar l'examen</button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: TEST EN CURS -->
+    <section id="quiz-screen" class="hidden">
+      <div class="hud">
+        <div class="stat">
+          <div class="stat-label">Pregunta actual</div>
+          <div id="hud-qnum" class="stat-value">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Ratxa actual</div>
+          <div id="hud-streak" class="stat-value" style="color: var(--warning);">0 / 25</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Punts nets</div>
+          <div id="hud-points" class="stat-value">0,0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Nota / 10</div>
+          <div id="hud-grade" class="stat-value" style="color: var(--primary);">0,00</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Encerts / Errors</div>
+          <div id="hud-counts" class="stat-value" style="font-size: 1rem;">0✓ · 0✗</div>
+        </div>
+      </div>
+
+      <div class="streak-bar-wrap">
+        <div class="streak-header">
+          <span>Objectiu: 25 respostes seguides correctes</span>
+          <span id="streak-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="streak-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="q-meta">
+          <span id="q-topic" class="badge">Apartat</span>
+          <span id="q-id-label"></span>
+          <span id="q-cycle-label"></span>
+        </div>
+
+        <div id="q-text" class="q-text"></div>
+        <div id="q-svg-container" class="svg-box hidden"></div>
+
+        <div id="q-options" class="options"></div>
+
+        <div id="feedback-box" class="feedback-box">
+          <div id="feedback-title" class="feedback-title"></div>
+          <div id="feedback-main" style="font-size: 0.96rem; margin-bottom: 8px;"></div>
+          <ul id="feedback-reasons" class="feedback-list"></ul>
+        </div>
+
+        <div class="actions-row">
+          <button id="quit-btn" class="btn btn-danger">Finalitzar / Abandonar</button>
+          <button id="next-btn" class="btn btn-primary" disabled>Següent pregunta →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: RESUM FINAL I REPÀS D'ERRADES -->
+    <section id="summary-screen" class="card hidden">
+      <div class="badge">Resultats del simulacre</div>
+      <h1 id="summary-title" style="margin-top: 10px;">Resum de l'examen</h1>
+      <p id="summary-subtitle" class="subtitle"></p>
+
+      <div class="rules-grid">
+        <div class="rule-box">
+          <strong>Preguntes respostes</strong>
+          <span id="sum-total"></span>
+        </div>
+        <div class="rule-box">
+          <strong>Encerts i errades</strong>
+          <span id="sum-right-wrong"></span>
+        </div>
+        <div class="rule-box">
+          <strong>Puntuació neta (+1 / -0,5)</strong>
+          <span id="sum-points"></span>
+        </div>
+        <div class="rule-box">
+          <strong>Nota final proporcional (sobre 10)</strong>
+          <span id="sum-final-grade" style="color: var(--primary); font-weight: 700; font-size: 1.05rem;"></span>
+        </div>
+      </div>
+
+      <h2>Nota proporcional per trams (10, 20, 30... preguntes)</h2>
+      <p style="font-size: 0.9rem; color: var(--muted);">
+        Càlcul proporcional sobre 10 a cada tall acumulat: <code>max(0, (punts_acumulats / n_preguntes) * 10)</code>.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Tall de preguntes</th>
+            <th>Encerts / Errors acumulats</th>
+            <th>Punts nets</th>
+            <th>Nota proporcional / 10</th>
+          </tr>
+        </thead>
+        <tbody id="milestones-body"></tbody>
+      </table>
+
+      <h2>Repàs de preguntes incorrectes</h2>
+      <div id="wrong-review-container"></div>
+
+      <div class="actions-row">
+        <button id="restart-btn" class="btn btn-primary">Tornar a fer l'examen</button>
+        <button id="home-btn" class="btn btn-secondary">Tornar a la descripció</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Dibuixos esquemàtics SVG per a les 7 expressions facials de comunicació no verbal
+    function renderFaceSVG(type) {
+      // Esquema geomètric net i diferenciat per a cada emoció
+      const schemas = {
+        ira: `
+          <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Ira">
+            <circle cx="105" cy="75" r="58" fill="#334155" stroke="#f87171" stroke-width="2.5"/>
+            <!-- Selles juntes i cap avall -->
+            <line x1="68" y1="48" x2="98" y2="62" stroke="#f1f5f9" stroke-width="4" stroke-linecap="round"/>
+            <line x1="142" y1="48" x2="112" y2="62" stroke="#f1f5f9" stroke-width="4" stroke-linecap="round"/>
+            <!-- Mirada ferotge -->
+            <circle cx="84" cy="67" r="5" fill="#f87171"/>
+            <circle cx="126" cy="67" r="5" fill="#f87171"/>
+            <!-- Llavis apretats i estrets -->
+            <line x1="80" y1="104" x2="130" y2="104" stroke="#f1f5f9" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>`,
+        tristesa: `
+          <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Tristesa">
+            <circle cx="105" cy="75" r="58" fill="#334155" stroke="#60a5fa" stroke-width="2.5"/>
+            <!-- Parpella superior caiguda i mirada perduda -->
+            <path d="M70 65 Q84 73 98 65" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M112 65 Q126 73 140 65" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="84" cy="71" r="3.5" fill="#93c5fd"/>
+            <circle cx="126" cy="71" r="3.5" fill="#93c5fd"/>
+            <!-- Extrems del llavi lleugerament caiguts -->
+            <path d="M82 108 Q105 95 128 108" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>`,
+        felicitat: `
+          <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Felicitat">
+            <circle cx="105" cy="75" r="58" fill="#334155" stroke="#4ade80" stroke-width="2.5"/>
+            <!-- Peus de gall i galtes aixecades -->
+            <path d="M70 66 Q84 55 98 66" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M112 66 Q126 55 140 66" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="62" y1="62" x2="68" y2="65" stroke="#4ade80" stroke-width="2"/>
+            <line x1="62" y1="68" x2="68" y2="68" stroke="#4ade80" stroke-width="2"/>
+            <line x1="148" y1="62" x2="142" y2="65" stroke="#4ade80" stroke-width="2"/>
+            <line x1="148" y1="68" x2="142" y2="68" stroke="#4ade80" stroke-width="2"/>
+            <!-- Somriure ampli -->
+            <path d="M78 96 Q105 118 132 96 Z" fill="#4ade80" stroke="#f1f5f9" stroke-width="2.5"/>
+          </svg>`,
+        por: `
+          <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Por">
+            <circle cx="105" cy="75" r="58" fill="#334155" stroke="#f59e0b" stroke-width="2.5"/>
+            <!-- Selles aixecades i unides -->
+            <path d="M70 54 Q88 38 105 52 Q122 38 140 54" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Ulls oberts amb parpelles tenses -->
+            <circle cx="84" cy="68" r="7" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+            <circle cx="126" cy="68" r="7" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+            <circle cx="84" cy="68" r="3" fill="#f1f5f9"/>
+            <circle cx="126" cy="68" r="3" fill="#f1f5f9"/>
+            <!-- Llavis estirats horitzontalment cap endarrere -->
+            <line x1="72" y1="103" x2="138" y2="103" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>`,
+        fastic: `
+          <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Fàstic">
+            <circle cx="105" cy="75" r="58" fill="#334155" stroke="#a855f7" stroke-width="2.5"/>
+            <!-- Ulls mig tancats -->
+            <line x1="72" y1="64" x2="96" y2="66" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="138" y1="64" x2="114" y2="66" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Nas arrugat -->
+            <path d="M100 68 L110 73 L99 78 L111 83" fill="none" stroke="#c084fc" stroke-width="2.8" stroke-linecap="round"/>
+            <!-- Llavi superior aixecat -->
+            <path d="M80 103 Q95 92 105 97 Q115 92 130 103" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>`,
+        sorpresa: `
+          <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Sorpresa">
+            <circle cx="105" cy="75" r="58" fill="#334155" stroke="#38bdf8" stroke-width="2.5"/>
+            <!-- Selles arquejades cap amunt -->
+            <path d="M70 50 Q84 36 98 50" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M112 50 Q126 36 140 50" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Ulls i boca oberts -->
+            <circle cx="84" cy="66" r="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+            <circle cx="126" cy="66" r="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+            <ellipse cx="105" cy="103" rx="11" ry="15" fill="#0f172a" stroke="#f1f5f9" stroke-width="3"/>
+          </svg>`,
+        menyspreu: `
+          <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Menyspreu">
+            <cir
