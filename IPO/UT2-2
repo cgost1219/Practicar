@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tests UT 2 · Competències personals i socials</title>
+<style>
+:root{
+  --bg:#faf7f8; --card:#ffffff; --text:#2b2d3a; --muted:#6b6f80; --accent:#9b1d4d; --accent2:#f5c542;
+  --ok:#1f8a4c; --okbg:#e3f5ea; --ko:#c0392b; --kobg:#fbe5e2; --line:#e6dfe2;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#17161a; --card:#222127; --text:#ececf1; --muted:#a2a3b0; --accent:#e0558a; --accent2:#f5c542;
+    --ok:#52c98a; --okbg:#173a28; --ko:#ff7b6b; --kobg:#44201c; --line:#37353d; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:1.6rem;margin:0 0 4px;color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;gap:12px}
+.tcard{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent2);border-radius:12px;padding:16px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+.tcard:hover{border-left-color:var(--accent)}
+.tcard b{display:block;font-size:1.05rem}
+.tcard span{color:var(--muted);font-size:.9rem}
+.badge{float:right;font-size:.8rem;background:var(--okbg);color:var(--ok);padding:2px 8px;border-radius:99px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 18px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.9rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.q h2{font-size:1.15rem;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:left;background:transparent;color:inherit;font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ko{border-color:var(--ko);background:var(--kobg)}
+.exp{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px dashed var(--line);font-size:.95rem}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer;margin-top:16px}
+.btn.sec{background:transparent;color:var(--accent);border:1.5px solid var(--accent);margin-left:8px}
+.score{font-size:2.4rem;font-weight:700;color:var(--accent);margin:6px 0}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;font-size:.95rem}
+.rev .a{color:var(--ok)} .rev .w{color:var(--ko)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="home">
+    <h1>Tests · UT 2. Competències personals i socials</h1>
+    <p class="sub">Itinerari Personal per a l’Ocupació 2. Preguntes de detall que mesclen tots els apartats del temari. Si no has llegit la teoria, costarà.</p>
+    <div class="grid" id="list"></div>
+  </div>
+  <div id="quiz" class="hide">
+    <div class="top"><span id="tname"></span><span id="cnt"></span></div>
+    <div class="bar"><i id="pb"></i></div>
+    <div class="q">
+      <h2 id="qt"></h2>
+      <div id="opts"></div>
+      <div id="exp" class="exp hide"></div>
+      <button class="btn hide" id="next">Següent</button>
+    </div>
+  </div>
+  <div id="result" class="hide">
+    <h1>Resultat</h1>
+    <div class="score" id="sc"></div>
+    <p id="msg" class="sub"></p>
+    <button class="btn" id="again">Repetir</button><button class="btn sec" id="back">Tornar al menú</button>
+    <h2 style="margin-top:28px;font-size:1.1rem">Revisió de les errades</h2>
+    <div id="review"></div>
+  </div>
+</div>
+
+<script>
+// En cada pregunta, la primera opció (o[0]) és la correcta; s'ordenen aleatòriament en temps d'execució.
+const TESTS = [
+{ name:"Test 1 · Conceptes clau", desc:"Mescla de competències, equips, emocions, comunicació i temps", qs:[
+ {q:"Segons el temari, quina afirmació sobre les hard skills és correcta?",
+  o:["Una vegada apreses són quasi impossibles d’oblidar","S’adquireixen només amb l’experiència, mai amb formació","Fan referència al saber ser i saber estar","Es perden ràpidament si no es practiquen cada dia"],
+  e:"Apartat 1: les hard skills s’adquireixen amb la formació i l’experiència, i una vegada apreses són quasi impossibles d’oblidar."},
+ {q:"Quina associació és la correcta segons la definició de competència?",
+  o:["Coneixements = sabers; destreses = saber fer; competències personals i socials = saber ser i saber estar","Coneixements = saber fer; destreses = sabers; competències personals i socials = saber ser","Coneixements = saber estar; destreses = saber ser; competències personals i socials = sabers","Coneixements = saber ser; destreses = saber estar; competències personals i socials = saber fer"],
+  e:"Apartat 1: sabers (coneixements), saber fer (destreses) i saber ser i saber estar (competències personals i socials)."},
+ {q:"Què caracteritza un GRUP de treball, a diferència d’un equip?",
+  o:["Hi ha relació entre els membres i es comparteix informació, però en benefici individual","Té un objectiu comú i un repartiment adequat de tasques","Els esforços individuals persegueixen un benefici grupal","Els membres tenen rols definits segons el model de Belbin"],
+  e:"Apartat 2.1: el grup comparteix informació però cadascú en busca el benefici individual; l’equip busca un benefici grupal."},
+ {q:"Sobre el temor al conflicte com a disfunció d’equip, el temari afirma que…",
+  o:["El conflicte en si no és dolent; si es gestiona bé ens pot fer millorar com a equip, el problema és no afrontar-lo","El conflicte sempre és perjudicial i s’ha d’evitar","El conflicte només és útil si el resol el coordinador","El conflicte és negatiu només quan hi ha més de tres persones implicades"],
+  e:"Apartat 2.3, Temor al conflicte."},
+ {q:"Quin rol de Belbin és «la persona pràctica que transforma les decisions i les estratègies en tasques definides i realitzables»?",
+  o:["Realitzador","Impulsor","Finalitzador","Coordinador"],
+  e:"Apartat 2.4: el Realitzador converteix les idees en accions. El Finalitzador fa el seguiment i busca perfecció i terminis."},
+ {q:"«Saber que quan faci una presentació oral em posaré nerviós» és un exemple de quina fase de la intel·ligència emocional?",
+  o:["Autoconeixement emocional","Autocontrol emocional","Automotivació","Habilitats socials"],
+  e:"Apartat 3: autoconeixement = reconèixer i comprendre les pròpies emocions quan et succeeixen."},
+ {q:"Segons la taula de les 5 emocions bàsiques, com es gestiona la ira?",
+  o:["Intervenint en els primers pensaments que la desencadenen i practicant l’empatia; també ajuden el distanciament i la distracció","Reprimint-la fins que desaparegui sola","Identificant si l’amenaça és real o imaginària i respirant conscientment","Conreant hàbits com la gratitud i la connexió amb els altres"],
+  e:"La resposta de la respiració i l’amenaça real/imaginària correspon a la por; la gratitud i la connexió, a l’alegria."},
+ {q:"Quina distància física recomana el temari per a reunions laborals o socials?",
+  o:["125 cm","50 cm","2 metres","80 cm"],
+  e:"Apartat 4.2, Proximitat: familiars i amics 50 cm; reunions laborals o socials 125 cm; persones alienes 2 m."},
+ {q:"En el «matalàs de 10 minuts», si calcules que una tasca et portarà 30 minuts, quant temps n’hauries de reservar?",
+  o:["40 minuts","35 minuts","45 minuts","60 minuts"],
+  e:"Apartat 5.1: si creus que et portarà 30 minuts, calcula’n 40 per evitar quedar-te sense temps i l’estrès."},
+ {q:"Quina eina del temari usa taulers i llistes per organitzar tasques pendents, en procés i acabades, i permet assignar tasques a altres persones?",
+  o:["Trello","Notion","Evernote","Microsoft To Do"],
+  e:"Apartat 5.2: Trello (gratuït i amb versió premium)."}
+]},
+{ name:"Test 2 · Detalls i excepcions", desc:"Preguntes del tipus «quin NO» i confusions habituals", qs:[
+ {q:"Quin d’aquests elements NO apareix a la llista de soft skills del temari?",
+  o:["Domini de les eines tècniques específiques del lloc de treball","El comportament ètic cap als altres i cap a l’empresa","La capacitat d’aprendre dels errors i la millora contínua","La capacitat d’adaptació a les característiques de l’empresa"],
+  e:"Els coneixements tècnics específics són hard skills (apartat 1)."},
+ {q:"Davant dos candidats amb la mateixa competència tècnica, les soft skills marquen la diferència entre…",
+  o:["El candidat idoni i el candidat ideal","El candidat júnior i el sènior","El candidat intern i l’extern","El candidat competent i l’incompetent"],
+  e:"Apartat 1: l’empresa es decanta per qui és més competent en aquestes habilitats."},
+ {q:"Quin d’aquests és un INCONVENIENT dels equips segons el temari?",
+  o:["Les persones amb rols negatius o limitadors poden perjudicar la marxa de l’equip","Els membres se senten més segurs","S’estimula la productivitat","Augmenta la motivació en sentir-se rellevants"],
+  e:"Apartat 2.2: la resta són avantatges."},
+ {q:"Sobre evadir la responsabilitat, el temari remarca la importància de quina fase en la creació d’equips?",
+  o:["La fase «normativa»","La fase «formativa»","La fase «d’execució»","La fase «de dissolució»"],
+  e:"Apartat 2.3: calen normes i responsabilitats ben definides per evitar «tirar pilotes fora»."},
+ {q:"Quin rol de Belbin només contribueix quan coneix l’assumpte i aporta el saber especialitzat del servei o producte?",
+  o:["Especialista","Monitor-avaluador","Cervell","Investigador de recursos"],
+  e:"Apartat 2.4."},
+ {q:"«Un company et critica davant de la classe i, en lloc de contestar malament, mantens la calma i li fas entendre que el comentari ha estat desproporcionat.» Quina fase il·lustra?",
+  o:["Autocontrol emocional","Empatia","Habilitats socials","Autoconeixement emocional"],
+  e:"Apartat 3: autocontrol = regular impulsos i estats d’ànim per evitar reaccions desproporcionades."},
+ {q:"Quin és l’efecte descrit per a la por a la taula d’emocions bàsiques?",
+  o:["Redirigeix la sang als músculs per facilitar la fugida o genera paràlisi per evitar ser detectat","Augmenta l’adrenalina preparant el cos per lluitar o defensar-se","Activa el rebuig davant substàncies nocives","Disminueix l’energia i motiva la introspecció"],
+  e:"Lluitar/defensar-se = ira; rebuig = fàstic; introspecció = tristesa."},
+ {q:"Quina expressió facial es descriu així: celles que s’aixequen i s’uneixen, parpelles superiors aixecades i inferiors tenses, llavis estirats horitzontalment cap enrere?",
+  o:["Por","Sorpresa","Ira","Menyspreu"],
+  e:"Apartat 4.2. A la sorpresa, les celles s’aixequen i els ulls i la boca s’obren."},
+ {q:"Segons la «tècnica del pla del dia», quantes coses importants com a màxim hauries d’incloure perquè sigui realista?",
+  o:["5","3","7","10"],
+  e:"Apartat 5.1: llista ordenada per prioritat, no més de 5 coses importants, i agrupar les tasques petites."},
+ {q:"Quina eina és una «bona opció per als qui prefereixen escriure i prendre apunts sobre la seva planificació» i permet adjuntar arxius, imatges i enllaços?",
+  o:["Evernote","Google Calendar","Focus To-Do","Trello"],
+  e:"Apartat 5.2: Evernote (gratuït i amb versió premium)."}
+]},
+{ name:"Test 3 · Equips, comunicació i temps", desc:"Aplicació de la teoria a situacions de feina", qs:[
+ {q:"Quin d’aquests NO és un dels tres pilars del treball en equip esmentats al temari?",
+  o:["Lideratge jeràrquic únic","Objectius comuns","Confiança mútua","Bona comunicació"],
+  e:"Apartat 2: objectius comuns, confiança mútua i bona comunicació."},
+ {q:"Quin rol de Belbin fa la seva major contribució a les fases inicials d’un projecte?",
+  o:["Cervell","Finalitzador","Realitzador","Impulsor"],
+  e:"Apartat 2.4: el Cervell és creatiu i imaginatiu i resol problemes difícils."},
+ {q:"Sobre el rol de Coordinador, el temari indica que…",
+  o:["Coordina els esforços de tots, encara que no ocupi el càrrec de director o directora","Ha de ser necessàriament el cap formal de l’equip","Evita escoltar per no perdre el focus","Només actua quan coneix l’assumpte"],
+  e:"Apartat 2.4: transmet seguretat, s’expressa amb facilitat i sap escoltar."},
+ {q:"Quina precisió fa el temari sobre el fàstic dins d’un equip?",
+  o:["Cal diferenciar quan és natural de quan es basa en prejudicis infundats sobre certes activitats o persones","Mai és legítim sentir fàstic en un entorn laboral","És una emoció que sempre millora la cohesió","S’ha de resoldre amb comunicació assertiva"],
+  e:"Apartat 3.1: el que per a uns provoca fàstic, per a uns altres no."},
+ {q:"Segons el temari, què reforça la cohesió del grup pel que fa a la tristesa?",
+  o:["Fer costat als companys en moments difícils","Evitar parlar-ne a la feina","Celebrar els assoliments","Crear un ambient segur"],
+  e:"Apartat 3.1. Celebrar assoliments = alegria; ambient segur = por."},
+ {q:"Quin d’aquests aspectes NO figura entre els que cal tenir en compte en la comunicació oral?",
+  o:["La durada màxima de la intervenció","La utilització correcta del llenguatge","El context en què es produeix la comunicació","Les dificultats del missatge"],
+  e:"Apartat 4.1: llenguatge, context, formes de transmetre el missatge i dificultats del missatge."},
+ {q:"Quina recomanació per a una exposició oral apareix al temari?",
+  o:["Començar explicant breument els punts que es tractaran i per què","Començar demanant disculpes per si hi ha errors","Utilitzar frases llargues per demostrar domini del tema","Evitar mirar el públic per no posar-se nerviós"],
+  e:"Apartat 4.1: no s’ha de demanar disculpes ni permís abans de parlar; frases curtes i vocabulari adaptat."},
+ {q:"Si l’interlocutor no ens mira mentre parlem, segons el temari…",
+  o:["Ens ha deixat d’escoltar","Ens està prestant una atenció especial","Està mostrant respecte","Està expressant sorpresa"],
+  e:"Apartat 4.2, Mirada: si ens mira, ens presta atenció; si no, ha deixat d’escoltar."},
+ {q:"En la tècnica dels blocs de temps de l’exemple del temari, què es fa al migdia?",
+  o:["Revisar documents i organitzar factures","Atenció al públic i respondre correus","Tasques administratives i reunions","Preparar la llista de prioritats del dia"],
+  e:"Apartat 5.1: matí = atenció al públic i correus; tarda = tasques administratives i reunions."},
+ {q:"Quin és l’objectiu de gestionar el temps segons el temari?",
+  o:["No fer més coses amb menys temps, sinó fer-les millor sense acabar estressat","Fer el màxim nombre de tasques possible cada dia","Eliminar totes les reunions d’equip","Treballar en solitari per evitar interrupcions"],
+  e:"Apartat 5."}
+]},
+{ name:"Test 4 · Emocions i llenguatge no verbal", desc:"Fases, emocions bàsiques i comunicació no verbal", qs:[
+ {q:"Quin és l’ordre de les cinc fases de la intel·ligència emocional presentat al temari?",
+  o:["Autoconeixement → autocontrol → automotivació → empatia → habilitats socials","Autocontrol → autoconeixement → empatia → automotivació → habilitats socials","Autoconeixement → empatia → autocontrol → habilitats socials → automotivació","Automotivació → autoconeixement → autocontrol → habilitats socials → empatia"],
+  e:"Apartat 3."},
+ {q:"«Saber prendre la iniciativa davant una situació complexa» és l’exemple que el temari dóna de…",
+  o:["Habilitats socials","Automotivació","Autocontrol emocional","Empatia"],
+  e:"Apartat 3: habilitats socials = manejar les relacions interpersonals de manera efectiva i enfortir-les."},
+ {q:"Notes que un company està trist des de fa dies, li demanes com està i mostres interès. Quina fase és?",
+  o:["Empatia","Habilitats socials","Autoconeixement emocional","Autocontrol emocional"],
+  e:"Apartat 3: comprendre els sentiments dels altres i respondre adequadament."},
+ {q:"Com recomana el temari gestionar l’alegria?",
+  o:["Conrear hàbits que la reforcin, com la gratitud, la connexió amb els altres i activitats plaents","Evitar-la en entorns laborals per no perdre el focus","Intervenir en els primers pensaments que la desencadenen","Practicar la respiració conscient"],
+  e:"Apartat 3, taula d’emocions bàsiques."},
+ {q:"Quina combinació de distàncies i països és correcta segons el temari?",
+  o:["Persones alienes a 2 m; familiars i amics a 50 cm; Europa del nord, més freds","Persones alienes a 50 cm; familiars i amics a 2 m; Europa del sud, més freds","Persones alienes a 125 cm; familiars i amics a 50 cm; Europa del nord, més càlids","Persones alienes a 2 m; familiars i amics a 125 cm; Europa del sud, més freds"],
+  e:"Apartat 4.2, Proximitat."},
+ {q:"Quin efecte atribueix el temari al fàstic?",
+  o:["Activa el rebuig no només davant substàncies nocives, sinó també davant persones o situacions que percebem com a tòxiques o perilloses","Redirigeix la sang als músculs per a la fugida","Augmenta el flux sanguini i l’adrenalina","Reforça la motivació i la socialització"],
+  e:"Apartat 3."},
+ {q:"Quina descripció facial correspon al menyspreu?",
+  o:["L’extrem del llavi s’estreny i s’aixeca només un costat de la cara","Nas arrugat i llavi superior aixecat","Parpella superior caiguda i mirada perduda","Peus de gall i galtes aixecades"],
+  e:"Apartat 4.2. Nas arrugat = fàstic; parpella caiguda = tristesa; peus de gall = felicitat."},
+ {q:"Quina descripció s’associa a la ira a l’expressió facial?",
+  o:["Celles juntes i cap avall, mirada ferotge i llavis apretats i estrets","Celles aixecades i uniformes, ulls i boca oberts","Parpella superior caiguda, mirada perduda","Llavis estirats horitzontalment cap enrere i parpelles inferiors tenses"],
+  e:"Apartat 4.2."},
+ {q:"Per què el mètode «Primer el més difícil» recomana fer primer la tasca complicada?",
+  o:["Deixar-la per al final fa que hi pensis tot el dia i, a més, amb menys energia","Perquè les tasques difícils sempre són les més urgents","Perquè així no cal fer cap llista","Perquè s’han d’agrupar amb les tasques petites"],
+  e:"Apartat 5.1."},
+ {q:"Quina eina del temari es pot sincronitzar amb Outlook i altres eines de Microsoft i és ideal per a llistes senzilles?",
+  o:["Microsoft To Do","Google Calendar","Notion","Focus To-Do"],
+  e:"Apartat 5.2."}
+]},
+{ name:"Test 5 · Casos pràctics", desc:"Identifica el concepte a partir d’una situació", qs:[
+ {q:"En una reunió s’acorda una decisió. Un membre que hi estava en contra no la compleix. Quina disfunció és?",
+  o:["Falta de compromís","Falta de confiança","Temor al conflicte","Falta d’atenció al resultat"],
+  e:"Apartat 2.3: cal comprometre’s a complir-la encara que s’hi estigués en contra."},
+ {q:"Cada membre només s’ocupa dels seus resultats individuals i ningú fa seguiment del resultat global. Quina disfunció és?",
+  o:["Falta d’atenció al resultat","Evadir la responsabilitat","Falta de compromís","Temor al conflicte"],
+  e:"Apartat 2.3: deixa de tenir sentit l’equip."},
+ {q:"Després d’un error, un company atribueix la culpa al client i al proveïdor. Quina disfunció és?",
+  o:["Evadir la responsabilitat","Falta de confiança","Falta de compromís","Falta d’atenció al resultat"],
+  e:"Apartat 2.3: «tirar pilotes fora» i culpar altres persones o factors externs."},
+ {q:"Una persona molt motivada, dinàmica, que treballa bé sota pressió i té coratge per superar obstacles, «empenta» la resta. Quin rol de Belbin és?",
+  o:["Impulsor","Coordinador","Realitzador","Cohesionador"],
+  e:"Apartat 2.4."},
+ {q:"Qui és la persona més sensible a les necessitats i inquietuds de cada integrant i fomenta la unitat i les relacions harmonioses?",
+  o:["Cohesionador","Coordinador","Investigador de recursos","Monitor-avaluador"],
+  e:"Apartat 2.4: sol gaudir d’una àmplia acceptació."},
+ {q:"Qui analitza les idees internes i externes, avalua la viabilitat respecte dels objectius i és seriós, perspicaç i estrateg?",
+  o:["Monitor-avaluador","Cervell","Finalitzador","Especialista"],
+  e:"Apartat 2.4."},
+ {q:"Dos companys discrepen durant una reunió. Segons el temari, quina és la clau per gestionar la ira dins l’equip?",
+  o:["La comunicació assertiva per expressar desacords sense agressivitat","Evitar el tema fins que s’oblidi","Crear un ambient segur per fomentar la proactivitat","Celebrar els assoliments de l’equip"],
+  e:"Apartat 3.1."},
+ {q:"Què indica la postura corporal segons el temari?",
+  o:["Les actituds i els sentiments d’un mateix cap als altres","Només el nivell de cansament","El grau de formació tècnica","La distància mínima que es manté amb l’interlocutor"],
+  e:"Apartat 4.2, Postura."},
+ {q:"Mentre fas una tasca important consultes el mòbil i el correu cada dos minuts. Què recomana el temari?",
+  o:["Evitar les distraccions i agrupar les consultes en una estona concreta","Contestar de seguida per no acumular missatges","Passar a la tècnica del matalàs de 10 minuts","Deixar la tasca per al final del dia"],
+  e:"Apartat 5.1, Eliminació de distraccions."},
+ {q:"Algú té problemes de concentració i necessita dividir el temps en blocs amb descansos. Quina eina del temari és la més adequada?",
+  o:["Focus To-Do","Evernote","Google Calendar","Notion"],
+  e:"Apartat 5.2: Focus To-Do està basada en la tècnica Pomodoro."}
+]},
+{ name:"Test 6 · Nivell expert", desc:"Matisos fins i tot de la teoria més ‘petita’", qs:[
+ {q:"Quin rol de Belbin explora els recursos de l’exterior, estableix contactes, busca oportunitats i es caracteritza per ser optimista?",
+  o:["Investigador de recursos","Coordinador","Cervell","Impulsor"],
+  e:"Apartat 2.4: té bones dots de comunicació dins i fora de l’equip."},
+ {q:"Quin rol realitza un seguiment continu de les tasques i cerca el compliment dels terminis i els màxims nivells de perfecció?",
+  o:["Finalitzador","Realitzador","Monitor-avaluador","Cohesionador"],
+  e:"Apartat 2.4."},
+ {q:"Quin d’aquests és un INCONVENIENT dels equips?",
+  o:["Alguns poden intentar usar l’equip per al seu propi benefici","Es milloren les relacions socials","Es poden dur a terme treballs que una persona sola no podria","Es donen solucions més creatives"],
+  e:"Apartat 2.2."},
+ {q:"Quin efecte té la tristesa segons la taula d’emocions bàsiques?",
+  o:["Disminueix l’energia i motiva la introspecció després d’una pèrdua; el plor ajuda a processar emocions i recuperar l’equilibri","Redueix els sentiments negatius i proporciona benestar","Prepara el cos per a l’acció","Activa el rebuig davant allò perillós"],
+  e:"Apartat 3."},
+ {q:"Què pot passar amb la ira si no es gestiona bé?",
+  o:["Pot portar a explosions d’agressivitat o ressentiment prolongat","Genera paràlisi per evitar ser detectat","Provoca rebuig envers substàncies nocives","Redueix el compromís de l’equip"],
+  e:"Apartat 3."},
+ {q:"Quina relació estableix el temari entre la por i l’equip?",
+  o:["Pot frenar la presa de decisions o la innovació; crear un ambient segur fomenta la confiança i la proactivitat","Millora la productivitat si és intensa","Només afecta els nous membres","Es resol celebrant els assoliments"],
+  e:"Apartat 3.1."},
+ {q:"Quina descripció s’associa a la felicitat a l’expressió facial?",
+  o:["Es formen peus de gall, s’aixequen les galtes i es mouen els músculs que envolten els ulls","Nas arrugat i llavi superior aixecat","Celles juntes i cap avall","Ulls i boca oberts amb celles aixecades"],
+  e:"Apartat 4.2."},
+ {q:"Quin d’aquests elements NO es troba entre les fonts del llenguatge no verbal enumerades al temari?",
+  o:["El vocabulari tècnic","La proximitat","El moviment de les mans","L’aparença personal: la imatge"],
+  e:"Llista: expressió facial, mirada, somriure, proximitat, postura, moviment de les mans, aparença personal."},
+ {q:"Quina és la definició d’intel·ligència emocional del temari?",
+  o:["Capacitat de reconèixer, comprendre i gestionar les emocions pròpies i alienes per aconseguir objectius i millorar les relacions interpersonals","Capacitat de suprimir les emocions en entorns laborals","Habilitat per memoritzar i aplicar tècniques de gestió del temps","Conjunt de coneixements tècnics aplicats a l’empresa"],
+  e:"Apartat 3."},
+ {q:"Quina de les següents NO és una de les tres raons que dóna el temari pels quals saber organitzar-se ajuda?",
+  o:["Reduir el nombre de reunions d’equip","Tenir clar què fer i quan, sense oblits ni caos","Treballar millor en equip, perquè tots saben què els toca fer","Acabar les tasques a temps i amb menys esforç"],
+  e:"Apartat 5."}
+]}
+];
+
+// Test aleatori
+const ALL = TESTS.flatMap(t=>t.qs);
+const $ = id=>document.getElementById(id);
+const shuffle = a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let best={}; try{best=JSON.parse(localStorage.getItem("ut2best")||"{}")}catch(e){}
+let cur=null, idx=0, score=0, wrong=[], items=[];
+
+function home(){
+  $("home").classList.remove("hide");$("quiz").classList.add("hide");$("result").classList.add("hide");
+  const list=$("list"); list.innerHTML="";
+  TESTS.forEach((t,i)=>list.appendChild(card(t.name,t.desc+" · "+t.qs.length+" preguntes",best["t"+i],()=>start(i))));
+  list.appendChild(card("Test aleatori (15 preguntes)","Tria 15 preguntes a l’atzar entre totes les "+ALL.length,best["rnd"],()=>start("rnd")));
+}
+function card(title,desc,b,fn){
+  const el=document.createElement("button");el.className="tcard";
+  el.innerHTML="<b></b><span></span>";
+  el.querySelector("b").textContent=title; el.querySelector("span").textContent=desc;
+  if(b!=null){const s=document.createElement("em");s.className="badge";s.textContent="Millor: "+b;el.prepend(s)}
+  el.onclick=fn;return el;
+}
+function start(k){
+  cur=k;
+  const src = k==="rnd" ? shuffle(ALL).slice(0,15) : shuffle(TESTS[k].qs);
+  items = src.map(q=>({q:q.q,e:q.e,correct:q.o[0],o:shuffle(q.o)}));
+  idx=0;score=0;wrong=[];
+  $("tname").textContent = k==="rnd" ? "Test aleatori" : TESTS[k].name;
+  $("home").classList.add("hide");$("result").classList.add("hide");$("quiz").classList.remove("hide");
+  show();
+}
+function show(){
+  const it=items[idx];
+  $("cnt").textContent=(idx+1)+" / "+items.length;
+  $("pb").style.width=(idx/items.length*100)+"%";
+  $("qt").textContent=it.q;
+  $("exp").classList.add("hide");$("next").classList.add("hide");
+  const box=$("opts");box.innerHTML="";
+  it.o.forEach(txt=>{
+    const b=document.createElement("button");b.className="opt";b.textContent=txt;
+    b.onclick=()=>answer(b,txt);box.appendChild(b);
+  });
+}
+function answer(btn,txt){
+  const it=items[idx];
+  [...$("opts").children].forEach(b=>{
+    b.disabled=true;
+    if(b.textContent===it.correct)b.classList.add("ok");
+  });
+  if(txt===it.correct){score++}else{btn.classList.add("ko");wrong.push({q:it.q,mine:txt,right:it.correct,e:it.e})}
+  $("exp").textContent=(txt===it.correct?"✔ Correcte. ":"✘ Incorrecte. ")+it.e;
+  $("exp").classList.remove("hide");
+  $("next").textContent = idx===items.length-1 ? "Veure resultat" : "Següent";
+  $("next").classList.remove("hide");
+}
+$("next").onclick=()=>{ idx++; idx<items.length ? show() : finish(); };
+function finish(){
+  $("quiz").classList.add("hide");$("result").classList.remove("hide");
+  const n=items.length;
+  $("sc").textContent=score+" / "+n;
+  const p=score/n;
+  $("msg").textContent = p===1?"Perfecte! Domines el temari.":p>=0.8?"Molt bé, quasi hi ets.":p>=0.5?"Aprovat, però repassa els apartats on has fallat.":"Cal tornar a llegir la teoria.";
+  const key = cur==="rnd"?"rnd":"t"+cur;
+  if(best[key]==null||score>best[key]){best[key]=score;try{localStorage.setItem("ut2best",JSON.stringify(best))}catch(e){}}
+  const r=$("review");r.innerHTML="";
+  if(!wrong.length){r.textContent="Cap errada. 🎉";return}
+  wrong.forEach(w=>{
+    const d=document.createElement("div");d.className="rev";
+    const a=document.createElement("div");a.textContent=w.q;a.style.fontWeight="600";
+    const b=document.createElement("div");b.className="w";b.textContent="La teva resposta: "+w.mine;
+    const c=document.createElement("div");c.className="a";c.textContent="Correcta: "+w.right;
+    const e=document.createElement("div");e.style.color="var(--muted)";e.textContent=w.e;
+    d.append(a,b,c,e);r.appendChild(d);
+  });
+}
+$("again").onclick=()=>start(cur);
+$("back").onclick=home;
+home();
+</script>
+</body>
+</html>
