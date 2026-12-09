@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UD3 Seguretat passiva - Tests</title>
+<style>
+:root{--bg:#f4f1e8;--card:#fff;--ink:#1c2433;--mute:#5d6678;--navy:#13294b;--red:#b00020;--ok:#1b7a3d;--okbg:#e4f4e9;--ko:#b3261e;--kobg:#fbe9e7;--line:#d9d4c5;--acc:#1f4e8c}
+@media (prefers-color-scheme:dark){:root{--bg:#10151f;--card:#1a2232;--ink:#e8ebf2;--mute:#9aa4b8;--navy:#0b1626;--ok:#58c47c;--okbg:#17332a;--ko:#ff8a80;--kobg:#3a1f22;--line:#2d3850;--acc:#7fb0ee}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--navy);color:#f3efe3;padding:28px 16px;border-left:10px solid var(--red)}
+header h1{margin:0;font-size:1.6rem}header p{margin:4px 0 0;opacity:.85}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.tile h3{margin:0}.tile p{margin:0;color:var(--mute);font-size:.92rem;flex:1}
+.tile.ch{border:2px solid var(--red)}
+.best{font-size:.85rem;color:var(--mute)}
+.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:8px;cursor:pointer}
+.btn.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.red{background:var(--red);color:#fff;border-color:var(--red)}
+.btn:hover{filter:brightness(1.08)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:16px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mute);font-size:.9rem;flex-wrap:wrap}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.bar>i{display:block;height:100%;background:var(--acc)}
+.segs{display:flex;gap:4px;margin:8px 0}.segs i{flex:1;height:10px;border-radius:4px;background:var(--line)}.segs i.on{background:var(--ok)}
+.q{font-size:1.15rem;margin:14px 0}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;align-items:flex-start}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default;opacity:1}
+.opt .let{font-weight:700;color:var(--acc);min-width:1.2em}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ko{border-color:var(--ko);background:var(--kobg)}
+.fb{display:none;margin:14px 0;padding:12px 14px;border-radius:10px;font-size:.95rem}
+.fb.show{display:block}.fb.good{background:var(--okbg);color:var(--ink)}.fb.bad{background:var(--kobg);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.score{font-size:3rem;font-weight:800;margin:6px 0}
+.fail{border-top:1px solid var(--line);padding:12px 0}.fail .a{color:var(--ko)}.fail .c{color:var(--ok)}
+input[type=number]{font:inherit;width:80px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chip{padding:6px 12px}
+</style>
+</head>
+<body>
+<header><h1>Seguretat Informàtica · UD3</h1><p>Seguretat passiva: equips · 100 preguntes · 5 tests + repte</p></header>
+<main id="app"></main>
+<script>
+/*DATA_START*/
+const RAW=[
+// ===== TEST 1: CPD, Tier, PRD i ubicacio =====
+["Quina és la diferència fonamental entre seguretat passiva i seguretat activa?","La passiva minimitza l'impacte i permet recuperar-se; l'activa protegeix dades i accés lògic","La passiva protegeix les dades amb programari; l'activa actua sobre l'entorn físic dels equips","La passiva evita que es produeixin els atacs; l'activa només repara el dany ja causat","La passiva s'aplica sobre xarxes i usuaris; l'activa només sobre edificis i sales","La passiva actua sobre l'entorn físic (SAI, refrigeració, CPD) i l'activa sobre programari i xarxa (antivirus, firewall, xifrat)."],
+["Quin d'aquests conjunts conté només mesures de seguretat passiva?","SAI, refrigeració i extinció automàtica d'incendis","SAI, firewall i extinció automàtica d'incendis","Refrigeració, antivirus i xifrat de les dades","Còpies xifrades, firewall i control d'accés lògic","Les passives actuen sobre l'entorn físic; firewall, antivirus i xifrat són seguretat activa."],
+["Quin dels següents NO és un motiu per centralitzar els servidors en un CPD?","Eliminar la necessitat de fer còpies de seguretat externes","Estalviar en despeses de protecció i manteniment de la sala","Optimitzar les comunicacions entre els servidors interns","Aprofitar millor el personal tècnic del departament d'informàtica","Els motius són estalvi, millors comunicacions i millor aprofitament del personal; les còpies cal fer-les igualment."],
+["Un CPD de Tier I admet 28,8 h d'aturada a l'any. Quina disponibilitat representa?","99,671 %","99,329 %","99,712 %","99,967 %","28,8 / 8.760 = 0,329 % d'aturada, és a dir 100 − 0,329 = 99,671 %."],
+["Què distingeix el Tier IV del Tier III segons la taula de la unitat?","Tolera la fallada de qualsevol component únic sense interrompre el servei","Permet fer manteniment programat sense aturar el servei","Incorpora components redundants, però cal aturar-lo per mantenir-lo","Garanteix una disponibilitat del 100 % cada any natural","El Tier III ja permet manteniment sense aturar; el IV a més no té cap punt únic de fallada. Cap Tier garanteix el 100 %."],
+["Com s'han d'interpretar les hores d'aturada de la taula de Tiers?","Com a total anual permès, repartible en una o diverses aturades","Com a aturada màxima mensual, que sumada dona el total anual","Com a límit de cada incident, sense límit de nombre d'incidents","Com a garantia contractual que el proveïdor ha de compensar","Són el total anual d'aturada permesa i objectius de disseny, no garanties."],
+["Un CPD té una disponibilitat del 99,982 %. Quantes hores d'aturada admet a l'any?","Aproximadament 1,6 h","Aproximadament 16 h","Aproximadament 0,16 h","Aproximadament 26 min","0,018 % de 8.760 h = 1,6 h (Tier III)."],
+["Quan s'ha d'actualitzar el pla de recuperació davant desastres (PRD)?","Cada cop que hi ha canvis significatius al CPD","Només després d'un sinistre real que hagi afectat el CPD","Un cop l'any, a la data de renovació de l'assegurança","Només quan canvia el Tier que té el centre de dades","El PRD ha de reflectir sempre l'estat actual del CPD, per això s'actualitza amb cada canvi significatiu."],
+["Com es comprova que un PRD funciona realment?","Amb simulacres periòdics que executen els procediments de recuperació","Revisant-lo un cop l'any amb el cap d'IT sense executar-ne cap pas","Comparant-lo amb el PRD d'un altre CPD del mateix nivell de Tier","Auditant només l'inventari de maquinari, programari i dades afectats","Un pla no provat pot fallar quan cal; per això s'han de fer simulacres."],
+["Què descriu el pla de recuperació davant desastres (PRD)?","Com actuar pas a pas quan les mesures de protecció fallen o el CPD no pot prestar servei","Com configurar refrigeració i cablejat perquè el CPD assoleixi un Tier superior","Com repartir el consum elèctric entre els equips per aconseguir un PUE inferior a 1,5","Com monitoritzar els atributs SMART dels discos per anticipar fallades abans que passin","El PRD inclou inventari, procediments, responsables i terminis de recuperació."],
+["Quina combinació justifica descartar la planta baixa i l'àtic per al CPD?","Planta baixa: inundació i sabotatge exterior; àtic: incendi de sostre","Planta baixa: incendi de sostre; àtic: inundació i sabotatge exterior","Planta baixa: calor excessiva; àtic: filtracions d'aigua de pluja","Planta baixa: pols i soroll; àtic: vibracions i sobrecàrrega del terra","Es recomanen plantes intermèdies."],
+["En quina ubicació dins l'edifici s'ha de situar el CPD?","En una planta intermèdia, amb dos accessos des de carrers independents","Al soterrani, amb un únic accés blindat des de l'interior de l'edifici","A l'àtic, amb un únic accés vigilat des del vestíbul de l'edifici","A la planta baixa, amb accés directe des del carrer principal","Planta intermèdia, dos accessos independents i sense senyalitzar."],
+["Quina funció té el fals terra a la sala del CPD?","Facilita el cablejat estructurat i la ventilació per sota","Aïlla elèctricament els racks per evitar descàrregues estàtiques","Amortigua les vibracions del grup electrogen i dels equips","Amaga la ubicació de la sala davant d'intrusos externs","Fals sostre i fals terra permeten passar cables i fer circular l'aire."],
+["Quin és el motiu d'utilitzar pintura plàstica a les parets de la sala?","Facilita la neteja i evita la generació de pols","Reflecteix la calor i redueix la càrrega de refrigeració","Fa de pantalla contra les interferències electromagnètiques","Retarda la propagació de les flames en cas d'incendi","La pintura plàstica es neteja bé i no deixa anar pols."],
+["Per què no s'ha de senyalitzar la ubicació del CPD?","Per discreció: no cal cridar l'atenció sobre un lloc que concentra els actius crítics","Perquè la senyalització metàl·lica pot generar interferències sobre els racks","Perquè la normativa vigent prohibeix cartells en plantes intermèdies d'edificis","Perquè el personal ja coneix la sala i els cartells només distreuen","És seguretat per discreció."],
+["Quin criteri de selecció de l'edifici és correcte?","Lluny de centrals nuclears, bases militars i dipòsits de gas","Prop d'una base militar, per tenir protecció i vigilància","A la vora d'un riu, per disposar d'aigua de refrigeració","Sota una línia d'alta tensió, per assegurar el subministrament","S'ha d'evitar la proximitat d'activitats perilloses i de zones amb risc d'accidents naturals."],
+["Quan es construeix el CPD dins un cofre de formigó armat?","Només en empreses d'alta seguretat, no en tots els CPD","En tots els CPD amb classificació Tier III o superior","En totes les sales amb més de deu equips en funcionament","En tots els CPD situats en plantes baixes d'edificis","El cofre de formigó és una mesura reservada a empreses d'alta seguretat."],
+["Una empresa tolera fins a 22 h d'aturada a l'any. Quin és el Tier mínim suficient?","Tier II","Tier I","Tier III","Tier IV","El Tier I admet 28,8 h (massa); el Tier II admet 22 h, que ja és suficient."],
+["Amb 22 h exactes d'aturada la fórmula dona 99,749 %, no el 99,741 % del Tier II. Per què?","Perquè les hores de la taula són arrodonides: en realitat són unes 22,7 h","Perquè la taula calcula l'any amb 365,25 dies en lloc de 365","Perquè el Tier II descompta les aturades programades de manteniment","Perquè l'Uptime Institute ignora les aturades inferiors a una hora","99,741 % correspon a unes 22,7 h; no s'han de barrejar percentatge i hores arrodonides."],
+["Per què es dissenyen passadissos amplis a la sala del CPD?","Per poder moure amb seguretat els equips pesants dins la sala","Per facilitar l'evacuació ràpida abans de la descàrrega del gas extintor","Per mantenir la distància mínima exigida entre racks per evitar EMI","Per deixar espai a l'equip de refrigeració dins del passadís","Els passadissos amplis permeten el moviment d'equips pesants."],
+// ===== TEST 2: Aillament ambiental, ventilacio i PUE =====
+["Quin és el rang de temperatura d'entrada recomanat per ASHRAE als equips?","18–27 °C","15–32 °C","20–24 °C","22–30 °C","18–27 °C és el recomanat; 15–32 °C és l'admissible de la classe A1."],
+["L'aire d'entrada als servidors està a 30 °C. Com es classifica?","Fora del recomanat, però dins l'admissible de la classe A1","Dins del rang recomanat per als CPD totalment automatitzats","Fora fins i tot de l'admissible de la classe A1 d'ASHRAE","Només és acceptable si hi ha personal treballant a la sala","30 °C supera el recomanat (27 °C) però és dins de 15–32 °C."],
+["En quin cas es fixa la temperatura de la sala a uns 22 °C?","Quan hi ha personal treballant a la sala","En qualsevol CPD de Tier III o superior","En CPD totalment automatitzats i sense personal","Només en sales amb fals terra i passadissos freds","Amb personal, 22 °C; en CPD automatitzats es pot pujar a 25–27 °C per estalviar refrigeració."],
+["Quin risc principal comporta una temperatura massa baixa a la sala?","Condensació d'humitat sobre els components","Errors de memòria i fallades de disc","Electricitat estàtica i dany instantani dels circuits","Degradació prematura dels components electrònics","La temperatura baixa provoca condensació; l'estàtica va lligada a la humitat baixa."],
+["Quin és l'efecte d'una humitat relativa massa baixa?","Electricitat estàtica, amb dany instantani dels components","Condensació sobre els components i risc de curtcircuits","Oxidació progressiva dels contactes metàl·lics de la placa","Fluctuacions contínues de tensió i degradació acumulada","Humitat baixa: estàtica; humitat alta: condensació, oxidació i curtcircuits."],
+["Quin és el criteri d'humitat de l'ASHRAE actual (5a edició, 2021)?","Punt de rosada entre −9 i 15 °C i humitat relativa ≤ 70 %","Punt de rosada entre 5 i 15 °C i humitat relativa ≤ 60 %","Humitat relativa entre 40 i 60 %, sense límit de punt de rosada","Punt de rosada entre −9 i 15 °C i humitat relativa ≤ 50 % sempre","L'edició anterior donava ≤ 60 %; el criteri clàssic és 40–60 %."],
+["Si hi ha molta contaminació gasosa, quina humitat relativa màxima indica ASHRAE?","≤ 50 %","≤ 60 %","≤ 70 %","≤ 40 %","Amb molta contaminació gasosa el límit baixa del 70 % al 50 %."],
+["Quin és el criteri clàssic, molt estès, per a la humitat relativa d'un CPD?","Entre el 40 i el 60 %","Entre el 30 i el 50 %","Entre el 45 i el 75 %","Entre el 20 i el 40 %","El criteri clàssic és mantenir la humitat relativa entre el 40 i el 60 %."],
+["Quina combinació conté només fonts d'interferència electromagnètica (EMI)?","Motors, transformadors, ràdio i llamps","Motors, humidificadors, ràdio i fibra òptica","Transformadors, rajoles perforades, llamps i extractors","Ràdio, extractors, cables blindats i llamps","Les EMI provenen de motors, transformadors, ràdio i llamps."],
+["Per què el cablejat de fibra òptica és immune a les EMI?","Perquè transporta llum i no electricitat","Perquè va dins d'un blindatge metàl·lic molt gruixut","Perquè el vidre és un bon aïllant tèrmic","Perquè treballa a una freqüència superior a la de les EMI","La fibra transporta llum, per això les interferències electromagnètiques no l'afecten."],
+["El monitor marca 31 °C i 75 % d'humitat relativa. Quines condicions surten del rang recomanat?","Totes dues: 31 °C supera els 27 °C i el 75 % supera el 70 %","Només la temperatura: el 75 % d'humitat és acceptable per ASHRAE","Només la humitat: 31 °C ja entra dins del rang recomanat","Cap de les dues: 31 °C entra dins de l'admissible A1 i es tolera","31 °C és admissible però no recomanat, i el 75 % supera el límit del 70 %."],
+["Quina és la solució estàndard davant d'una humitat fora de rang?","Humidificadors i deshumidificadors integrats a la climatització","Rajoles perforades addicionals al fals terra de la sala","Pintura plàstica antihumitat a totes les parets i sostres","Apantallament amb gabinets metàl·lics i cables blindats","La humitat es regula amb sistemes d'humidificació i deshumidificació dins la climatització."],
+["Què arriba al passadís fred i com hi arriba?","Aire fred des del fals terra a través de rajoles perforades","Aire fred des del fals sostre a través d'extractors","Aire calent recollit del terra per ventiladors de sala","Aire fred expulsat pels ventiladors de la part posterior dels racks","L'aire fred puja del fals terra pels frontals dels racks."],
+["Cap a quin passadís s'orienta la part posterior (sortida de calor) dels racks?","Cap al passadís calent, on uns extractors recullen l'aire","Cap al passadís fred, per reaprofitar el flux d'aire","Cap a la paret de la sala, per amagar el cablejat","Cap al fals terra, perquè l'aire calent baixi","La part posterior expulsa l'aire calent cap al passadís calent."],
+["Quin és el principal avantatge de separar passadissos freds i calents?","L'aire fred i el calent no es barregen, i la refrigeració és més eficient","S'elimina la necessitat d'humidificar l'aire de la sala del CPD","Es redueixen les EMI que es produeixen entre els racks veïns","Es poden fer servir sprinklers sense danyar els equips informàtics","Sense barreja d'aires, la refrigeració aprofita millor l'energia."],
+["Un CPD consumeix 480 kW en total, dels quals 300 kW van als equips. Quin és el PUE?","1,6","0,625","1,8","1,4","PUE = 480 / 300 = 1,6."],
+["Com es valora un PUE de 1,6?","Acceptable (CPD tradicional), una mica pitjor que la mitjana de 1,54","Eficient (CPD modern), una mica millor que la mitjana mundial de 1,54","Ineficient, perquè supera el límit de 2,0 que marca la taula","Excel·lent, comparable al dels grans operadors com Google o Meta","1,6–2,0 és acceptable; la mitjana mundial és ≈ 1,54."],
+["Per arribar a PUE = 1,25 amb 300 kW d'equips, quanta potència es pot destinar a refrigeració i infraestructura?","75 kW","375 kW","60 kW","125 kW","Total = 1,25 × 300 = 375 kW; menys els 300 kW d'equips, queden 75 kW."],
+["Què significa un PUE = 1,5?","Que per cada watt dels servidors es gasten 0,5 W més en infraestructura","Que la meitat de l'energia total no arriba mai als servidors","Que els servidors consumeixen un 50 % més que la mitjana mundial","Que el CPD gasta 1,5 vegades més energia que un CPD de Tier I","PUE = energia total / energia dels equips; 1,5 vol dir 0,5 W extra per cada watt."],
+["Quina és la mitjana mundial de PUE segons l'Uptime Institute (2025)?","≈ 1,54","≈ 1,25","≈ 1,80","≈ 1,10","La mitjana és ≈ 1,54, gairebé sense canvis des de fa sis anys; Google i Meta arriben a 1,1."],
+// ===== TEST 3: Subministrament electric i SAI =====
+["Quin problema elèctric és una interrupció de corrent de 8 ms?","Micro-tall","Sag","Surge","Tall (outage)","Un micro-tall és una interrupció de menys de 16 ms."],
+["Quant de temps solen aguantar un micro-tall les fonts d'alimentació dels equips a càrrega nominal?","Uns 10–20 ms","Uns 1–5 ms","Uns 100–200 ms","Uns 1–2 s","Les fonts aguanten un micro-tall d'uns 10–20 ms, però no un tall més llarg."],
+["Què és un sag?","Una baixada temporal de tensió que provoca errors de lectura i escriptura","Una pujada sobtada de tensió que fa un dany físic immediat","Una absència total de corrent durant minuts o hores","Unes fluctuacions contínues de baixa amplitud que degraden els equips","Sag = baixada temporal de tensió."],
+["Quin problema elèctric degrada els equips de manera acumulada en lloc de causar dany immediat?","Soroll elèctric","Surge","Tall (outage)","Micro-tall","El soroll elèctric són fluctuacions contínues de baixa amplitud: degradació acumulada."],
+["Quin risc principal comporta un tall total de corrent de minuts a hores?","Pèrdua de dades i dany dels discos","Errors de lectura i escriptura transitoris","Dany físic immediat per excés de tensió","Reinici dels equips sense pèrdua d'informació","El tall provoca pèrdua de dades i dany de disc."],
+["Quina d'aquestes NO és una funció d'un SAI?","Generar electricitat durant dies amb un motor dièsel","Filtrar i estabilitzar el subministrament, eliminant pics i soroll","Alimentar els equips amb bateries quan falta el corrent","Permetre una aturada ordenada dels servidors abans que s'esgotin","La generació prolongada és la feina del grup electrogen, no del SAI."],
+["Quin temps de commutació té típicament un SAI stand-by (off-line)?","Entre 4 i 25 ms","Entre 10 i 30 s","Exactament 0 ms","Entre 40 i 100 ms","El stand-by commuta a bateries en 4–25 ms; el grup electrogen tarda 10–30 s."],
+["En què consisteix la doble conversió d'un SAI en línia (on-line)?","AC → DC → AC: els equips s'alimenten sempre del SAI","DC → AC → DC: les bateries només actuen durant el tall","AC → AC: la xarxa alimenta directament amb un filtre i bateria en espera","AC → DC: els equips reben corrent continu de la bateria","El SAI en línia converteix a continu (carrega bateries) i torna a altern; commutació 0 ms."],
+["Un SAI stand-by està connectat als servidors. Què pot passar davant un micro-tall de 8 ms?","Pot no protegir-los: la commutació (fins a 25 ms) pot superar els 8 ms","Els protegeix sempre: 8 ms és més curt que qualsevol commutació","No els protegeix perquè només actua en talls de més d'un minut","Els protegeix perquè alimenta els equips amb bateria en permanència","Amb 4–25 ms de commutació el stand-by pot arribar tard; el SAI en línia elimina el risc."],
+["Quina parella SAI–ús és la recomanada a la unitat?","SAI en línia per a servidors crítics; stand-by per a PCs d'oficina","SAI stand-by per a servidors crítics; en línia per a PCs d'oficina","SAI en línia per a PCs d'oficina i servidors, mai stand-by","SAI stand-by per a tot, perquè genera menys calor","L'en línia és més car i genera més calor, però dona màxima protecció."],
+["Un SAI de 1500 VA / 900 W alimenta un servidor de 350 W, un switch de 80 W i dos monitors de 60 W cadascun. Quina potència consumeixen en total?","550 W","490 W","610 W","430 W","350 + 80 + 2 × 60 = 550 W."],
+["Amb una càrrega de 550 W, quin percentatge de marge de potència queda en un SAI de 900 W?","≈ 38,9 %","≈ 61,1 %","≈ 35 %","≈ 27,3 %","(900 − 550) / 900 = 38,9 %; el 61,1 % és la càrrega."],
+["Si la bateria d'un SAI de 900 W dura 10 min al 100 % de càrrega, quant durarà aprox. amb 550 W?","≈ 16 min","≈ 6 min","≈ 10 min","≈ 25 min","Aproximació lineal: 10 × 900 / 550 ≈ 16 min."],
+["Quin és l'objectiu de l'autonomia d'un SAI en un CPD?","Cobrir una aturada ordenada o fins que arrenqui el grup electrogen","Mantenir el CPD funcionant durant diversos dies de tall continuat","Cobrir només els micro-talls d'una durada inferior als 16 ms","Permetre canviar les bateries sense haver d'aturar els equips","L'autonomia típica és de 10–30 min."],
+["Què defineix un trigger del software d'un SAI?","Quan actuar (bateria baixa, tall), què fer i quina comanda executar","Només el nombre de minuts d'autonomia que queden a la bateria","La freqüència amb què es carreguen i descarreguen les bateries","La tensió de sortida i la freqüència de conversió del SAI","Els triggers defineixen el quan, el què i la comanda, per exemple l'aturada remota d'altres màquines."],
+["Quin software del servidor permet llegir el log del SAI i configurar triggers?","NUT o APC PowerChute","smartmontools o iotop","logrotate o cron","htop o vmstat","NUT i APC PowerChute es comuniquen amb el SAI per USB o xarxa (SNMP)."],
+["Per què cal un SAI quan hi ha un grup electrogen?","El grup triga 10–30 s a arrencar i el SAI cobreix aquest desfasament","El grup genera una tensió inestable que només el SAI pot filtrar","El grup només funciona amb càrregues inferiors a 900 W","El SAI recarrega el dipòsit de combustible del grup","Sense SAI, els equips s'apagarien durant l'arrencada del grup."],
+["Amb quina periodicitat es recomana provar el grup electrogen?","Mensualment","Cada setmana","Cada any","Cada tres anys","Un grup no provat pot no arrencar; es recomanen proves mensuals."],
+["Què és la redundància N+1?","Un element de reserva per a cada N en servei","Dos proveïdors per a cada un dels N circuits en servei","N circuits en servei i N de reserva (2N en total)","Un circuit addicional per a cada ampliació del CPD","N+1 vol dir un circuit de reserva per cada N circuits en servei."],
+["Quin risc específic s'esmenta dels SAI amb bateries d'ió liti?","Poden provocar incendis: cal vigilar-ne la temperatura i l'estat","Pateixen autodescàrrega total si no s'usen cada mes","No admeten el mode en línia perquè no suporten la doble conversió","Generen interferències electromagnètiques sobre els racks veïns","Les bateries d'ió liti poden provocar incendis."],
+// ===== TEST 4: Incendis i control d'acces =====
+["Quin detector s'indica per a incendis de flama ràpida?","Iònic: ionització de l'aire per partícules","Fotoelèctric: dispersió de llum pel fum","De temperatura: supera un llindar tèrmic","VESDA: aspiració i anàlisi de partícules","L'iònic detecta flama ràpida; el fotoelèctric, incendis lents."],
+["Quin tipus d'incendi detecta millor un detector fotoelèctric?","Incendis lents, sense flama i amb molt de fum","Incendis de flama ràpida amb pocs fums visibles","Qualsevol incendi que superi un llindar tèrmic","Només incendis que ja produeixen fum visible a simple vista","El fotoelèctric detecta la dispersió de llum que provoca el fum."],
+["Quin avantatge distintiu té el sistema VESDA?","Aspira contínuament l'aire i detecta fum abans que sigui visible","Detecta la flama per infrarojos sense necessitat de fum","Mesura només la temperatura de l'aire dels passadissos calents","Dispara l'extinció immediatament sense cap confirmació","VESDA analitza partícules aspirades i avisa molt aviat."],
+["Quin és l'inconvenient del detector de temperatura?","És menys precís: només reacciona en superar un llindar tèrmic","No detecta cap incendi de flama ràpida, només els que covan","Només detecta fum que ja és visible a simple vista","Dispara falses alarmes pels canvis d'humitat de la sala","Detecta calor elevada, però és el menys precís dels sistemes."],
+["Per què es combinen detectors abans de descarregar el gas?","Perquè una falsa alarma no provoqui una descàrrega innecessària","Perquè cada detector només cobreix la meitat de la sala","Perquè la norma exigeix un detector iònic i un de fotoelèctric","Per reduir el retard entre alarma i descàrrega fins a 10 s","La descàrrega s'activa quan dos detectors confirmen l'incendi."],
+["Quin sistema de detecció és preferible per a un CPD amb equips valorats en 200.000 €?","VESDA, perquè detecta el fum molt abans que sigui visible","Iònic, perquè detecta la flama ràpida abans de res","De temperatura, perquè és el més precís i econòmic","Fotoelèctric únic, perquè evita les falses alarmes","Amb actius cars compensa detectar com més aviat millor."],
+["Quin és el nom químic de l'agent extintor comercial Novec 1230?","FK-5-1-12","HFC-227ea","IG-541","Argó pur","Novec 1230 és FK-5-1-12; FM-200 és HFC-227ea; IG-541 és Inergen."],
+["Quin problema té l'agent FM-200 (HFC-227ea)?","És un HFC, afectat per la reducció progressiva de fluorats a la UE","Deixa residus que malmeten els equips electrònics després","És tòxic per a les persones a la concentració que s'usa","Exigeix una concentració més alta i ventilar després la sala","FM-200 és eficaç i no deixa residus, però els HFC s'estan reduint a la UE."],
+["Quina és la característica dels gasos inerts (nitrogen, argó, IG-541)?","Només aire, sense residus ni fluorats, però cal més concentració i ventilar","Funcionen amb concentracions més baixes que els gasos nets fluorats","Són gasos fluorats i estan en reducció progressiva a la UE","Deixen residus que obliguen a netejar els equips després","Els inerts eviten els fluorats, però necessiten més concentració i ventilació posterior."],
+["Quin és el perill de fer servir CO₂ com a agent extintor?","És perillós per a les persones: cal evacuar abans de la descàrrega","Danya els equips electrònics i deixa residus a les plaques","Només és eficaç en incendis lents sense flama visible","Està prohibit a la UE per ser un gas fluorat de tipus HFC","El CO₂ és molt efectiu però exigeix evacuació prèvia."],
+["On són acceptables els sprinklers d'aigua en un CPD?","Només a zones perimetrals o passadissos, no a la sala","A la sala, sempre que els racks siguin tancats i estancs","A la sala, si hi ha doble detecció confirmant l'incendi","En cap zona de l'edifici on hi hagi el CPD instal·lat","L'aigua malmet els equips; només s'accepta en zones perimetrals."],
+["Quin retard hi ha d'haver entre l'alarma i la descàrrega del gas, i per què?","30–60 s, perquè el personal pugui evacuar","30–60 s, perquè els detectors confirmin l'incendi","5–10 s, perquè el gas s'escalfi abans de sortir","3–5 min, perquè arribin els bombers","El retard de 30–60 s permet l'evacuació de les persones."],
+["Què s'indica a la unitat sobre el Novec 1230?","3M en va deixar la fabricació el 2025, però n'hi ha de genèric","Està prohibit a la UE des del 2025 per ser un gas HFC","3M el va substituir pel FM-200 a partir de l'any 2025","Només es fabrica per a ús naval des de l'any 2025","3M va deixar de fabricar-lo, però se'n troba de genèric."],
+["Quin és l'ordre creixent de seguretat dels mecanismes d'autenticació física?","PIN < targeta RFID < biometria < multifactor","Targeta RFID < PIN < multifactor < biometria","PIN < biometria < targeta RFID < multifactor","Biometria < PIN < targeta RFID < multifactor","PIN (baixa), RFID (mitjana), biometria (alta), multifactor (molt alta)."],
+["Quant de temps es poden conservar les gravacions de les càmeres de seguretat?","Un mes com a màxim, llevat que s'hagin de conservar com a prova","Tres mesos, ampliable en CPD de l'àmbit hospitalari","Un any complet, perquè poden servir en una auditoria","Quinze dies com a norma general, sense cap excepció","LOPDGDD art. 22: es suprimeixen en un màxim d'un mes, excepte si cal conservar-les com a prova."],
+["Quines dades ha de contenir el registre d'accessos?","Qui, quan, per quin accés i durant quant de temps","Qui, quan i quina tasca concreta ha fet dins la sala","Només qui i quan, perquè la durada ja la donen les càmeres","Qui, quan i el nivell de seguretat de la zona visitada","El registre ha de ser auditable: qui, quan, per quin accés i durant quant de temps."],
+["Què significa el principi de mínim privilegi en el control d'accés físic?","Cada persona només accedeix a la zona que el seu rol requereix","Només l'administrador principal té accés a totes les zones","Tothom accedeix a tot, però sempre amb autenticació multifactor","Cada persona té accés temporal únicament durant les guàrdies","Cap persona ha de tenir accés a més zones del que el seu rol requereix."],
+["Per què hi ha una zona antiestàtica a l'entrada de la sala?","Per evitar descàrregues electrostàtiques sobre els equips","Per eliminar la pols que entra amb el calçat del personal","Per descarregar les bateries dels dispositius personals dels visitants","Per impedir que el personal introdueixi imants o fonts d'EMI","Amb polsera o sòl conductiu es previenen les descàrregues."],
+["Quin és un exemple d'autenticació multifactor?","Targeta RFID i PIN, o targeta i empremta digital","Dos PIN introduïts en dos teclats diferents","Una contrasenya complexa de més de dotze caràcters","Una targeta RFID amb xip i etiqueta antirobatori","El multifactor combina diferents tipus de factor, com targeta i PIN."],
+["Quina mesura de vigilància es recomana per als CPD crítics?","Vigilants 24/7, a més de càmeres CCTV i sensors de presència","Vigilant només en horari laboral, ja que hi ha biometria","Accés lliure amb càmeres, que dissuadeixen sense vigilants","Cofre de formigó armat que substitueix qualsevol control humà","Per als CPD crítics es recomanen vigilants 24/7."],
+// ===== TEST 5: Continuitat i monitoritzacio =====
+["Quin RTO aproximat s'associa a un warm site?","Hores","Hores–dies","Minuts o menys","Setmanes","Warm: hores; cold: hores–dies; hot: minuts o menys."],
+["Quina parella tipus de centre–característica és correcta?","Warm site: equips instal·lats i configurats, dades semi-actualitzades","Cold site: equips instal·lats i configurats, dades semi-actualitzades","Hot site: espai preparat però sense cap equip actiu instal·lat","Warm site: rèplica en temps real de les dades i sempre actiu","Cold = espai sense equips actius; warm = equips i dades semi-actualitzades; hot = rèplica en temps real."],
+["Per què el centre de recolzament ha d'estar físicament allunyat del principal?","Perquè un desastre local no afecti els dos centres alhora","Perquè la rèplica en temps real exigeix una latència elevada","Perquè el Tier del centre de recolzament ha de ser inferior","Perquè així comparteix el subministrament elèctric del principal","Un incendi, una inundació o un tall de zona no ha de tombar els dos centres."],
+["Què és l'RTO (Recovery Time Objective)?","Temps màxim acceptable per restaurar el servei després d'una interrupció","Quantitat màxima de dades que es pot perdre, mesurada en unitats de temps","Temps mitjà entre dues fallades consecutives d'un mateix component","Temps que triga el centre de recolzament a rebre les còpies de dades","RTO = temps de recuperació; RPO = pèrdua de dades; MTBF = fiabilitat."],
+["Si les còpies de seguretat es fan cada 24 h, quin és l'RPO real?","De fins a 24 h, la freqüència de les còpies","De fins a 12 h, la meitat de la freqüència","Igual a l'RTO del centre de recolzament","De 0 h, perquè cada còpia és completa","Pots perdre tot el que s'ha fet des de l'última còpia, fins a 24 h."],
+["Què vol dir RTO = 2 h i RPO = 15 min?","Operatiu en ≤ 2 h i sense perdre més de 15 min de transaccions","Operatiu en ≤ 15 min i sense perdre més de 2 h de transaccions","Operatiu en 2 h i còpies fetes exactament cada 15 min","Fins a 2 h per detectar la fallada i 15 min per restaurar-la","L'RTO és temps de servei i l'RPO és pèrdua màxima de dades."],
+["Quina solució permet baixar l'RPO d'una empresa que fa còpies cada 24 h?","Còpies més freqüents o replicació","Un centre de recolzament de tipus cold site","Augmentar l'autonomia del SAI","Passar a un CPD d'un Tier superior","L'RPO depèn de la freqüència de les còpies o de la replicació."],
+["Una plataforma bancària de pagaments en línia necessita un centre de recolzament...","Hot site, amb RTO de minuts o menys i RPO gairebé nul","Warm site, perquè les dades semi-actualitzades són prou","Cold site, perquè els bancs ja tenen assegurança","Cap: un CPD Tier IV no necessita centre de recolzament","Cal rèplica en temps real; un Tier IV no cobreix un desastre local."],
+["Un disc dur té un MTBF de 1.400.000 h. Quina és la interpretació correcta?","En 1.000 discos alhora, n'hi fallarà un cada ≈ 1.400 h (≈ 58 dies)","Un disc concret dura gairebé 160 anys sense arribar a fallar","La meitat dels discos duren exactament 1.400.000 h seguides","El fabricant garanteix cada disc durant 160 anys complets","El MTBF és estadístic sobre un parc d'unitats; no prediu un disc concret."],
+["Quina és la taxa de fallada anual aproximada (AFR) amb un MTBF de 1.400.000 h?","≈ 0,6 %","≈ 6 %","≈ 0,06 %","≈ 16 %","AFR ≈ 8.760 / 1.400.000 ≈ 0,6 %."],
+["Per a què serveix realment el MTBF?","Per comparar la fiabilitat relativa entre models","Per predir el dia exacte en què fallarà un disc concret","Per calcular l'RTO d'un centre de recolzament","Per determinar quan caduca la garantia d'un SAI","El MTBF serveix per comparar models, no per predir un disc."],
+["Quin atribut SMART indica sectors defectuosos que ja s'han reubicat?","Reallocated_Sector_Ct","Current_Pending_Sector","Offline_Uncorrectable","Power_On_Hours","És preocupant si és > 0 i creixent."],
+["Què indica l'atribut Current_Pending_Sector?","Sectors pendents de re-verificació","Sectors defectuosos ja reubicats","Errors no corregibles detectats fora de línia","Operacions d'escriptura en cua a la memòria cau","Qualsevol valor > 0 és preocupant."],
+["Un disc porta 31.240 h de funcionament. Quant és això aproximadament?","≈ 3 anys i 7 mesos","≈ 1 any i 8 mesos","≈ 2 anys i 5 mesos","≈ 4 anys i 3 mesos","31.240 / 8.760 ≈ 3,57 anys. Cal mirar els altres atributs abans de decidir res."],
+["A partir de quina temperatura és preocupant l'atribut Temperature_Celsius?","> 50 °C en HDD i > 70 °C en SSD","> 70 °C en HDD i > 50 °C en SSD","> 40 °C en tots dos tipus de disc","> 85 °C en HDD i > 95 °C en SSD","Els valors de referència són 50 °C per a HDD i 70 °C per a SSD."],
+["Com es llegeix la salut d'un SSD NVMe i quins atributs s'hi miren?","Amb smartctl -a /dev/nvme0: Percentage Used i Available Spare","Amb smartctl -H /dev/nvme0: Reallocated_Sector_Ct i Power_On_Hours","Amb smartctl -t short /dev/nvme0: Percentage Used i Available Spare","Amb smartctl -l selftest /dev/nvme0: només Temperature_Celsius","Els NVMe tenen atributs propis, com Percentage Used, Available Spare i Media and Data Integrity Errors."],
+["Què passa en executar smartctl sobre un disc virtual (/dev/vda) d'una màquina virtual?","Informa que SMART no està disponible per al disc virtual","Mostra els atributs SMART del disc físic de l'amfitrió","Retorna sempre PASSED perquè un disc virtual no pot fallar","Només funciona si s'afegeix el flag -t short","El disc virtual no exposa SMART."],
+["Quina conclusió s'extreu d'un swpd > 0 de manera continuada a vmstat?","Falta de RAM: el sistema fa servir swap","Saturació de CPU per processos en bucle","Disc com a coll d'ampolla amb %util ≈ 100 %","Registres plens a /var/log i sense logrotate","swpd > 0 sostingut indica que la memòria no és suficient."],
+["Un servidor amb nproc = 4 mostra load average (1/5/15 min) de 6,2 / 4,1 / 2,3. Quina és la interpretació?","Hi ha cua (càrrega > 4) i la càrrega va creixent","Va al 100 % sense cua i la càrrega va baixant","Va sobrat de recursos i la càrrega va creixent","Hi ha cua, però la càrrega va baixant","1 min > 5 min > 15 min indica tendència a l'alça; en superar nproc hi ha cua."],
+["A /var/log queden 17 GB lliures i el volum creix 2 GB/h. En quant de temps s'omplirà?","≈ 8,5 h","≈ 34 h","≈ 0,12 h","≈ 19 h","Temps = espai lliure ÷ ritme de creixement = 17 ÷ 2 = 8,5 h."]
+];
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffleSeed(arr,seed){const r=rng(seed);const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const POS=[];for(let t=0;t<5;t++){const b=[];for(let k=0;k<20;k++)b.push(k%4);POS.push(...shuffleSeed(b,777+t))}
+const QS=RAW.map((r,i)=>{const w=shuffleSeed([1,2,3],i+5).map(k=>r[k+1]);const o=w.slice();o.splice(POS[i],0,r[1]);return{id:i,q:r[0],o:o,a:POS[i],e:r[5]}});
+/*DATA_END*/
+
+const TESTS=[
+ ["Test 1","CPD, Tier, PRD, ubicació i construcció de la sala"],
+ ["Test 2","Aïllament ambiental, ventilació i PUE"],
+ ["Test 3","Subministrament elèctric, SAI i grup electrogen"],
+ ["Test 4","Detecció i extinció d'incendis, control d'accés"],
+ ["Test 5","Continuïtat (RTO/RPO), MTBF, SMART i monitorització"]
+];
+const app=document.getElementById('app');
+function store(k,v){try{if(v===undefined){const r=localStorage.getItem(k);return r===null?null:JSON.parse(r)}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function setView(...nodes){window.onkeydown=null;app.replaceChildren(...nodes);window.scrollTo(0,0)}
+
+function ask(item,head,onAnswer,onNext){
+  const card=el('div','card');card.append(head);card.append(el('h2','q',item.q));
+  const list=el('div','opts');let done=false,moved=false;
+  const btns=item.o.map((t,k)=>{const b=el('button','opt');b.append(el('span','let','ABCD'[k]),el('span','txt',t));b.onclick=()=>pick(k);list.append(b);return b});
+  card.append(list);const fb=el('div','fb');card.append(fb);
+  function go(){if(moved)return;moved=true;onNext()}
+  function pick(k){
+    if(done)return;done=true;const ok=k===item.a;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===item.a)b.classList.add('ok');else if(j===k)b.classList.add('ko')});
+    fb.className='fb show '+(ok?'good':'bad');
+    fb.replaceChildren(el('strong','',ok?'Correcte. ':'Incorrecta. '),document.createTextNode(item.e));
+    const label=onAnswer(ok,k);
+    const nb=el('button','btn primary',label);nb.onclick=go;card.append(nb);
+  }
+  window.onkeydown=e=>{
+    const m={a:0,b:1,c:2,d:3,'1':0,'2':1,'3':2,'4':3}[e.key.toLowerCase()];
+    if(m!==undefined&&!done)pick(m);else if(e.key==='Enter'&&done){e.preventDefault();go()}
+  };
+  return card;
+}
+
+function home(){
+  const hd=el('div','');hd.append(el('h2','','Tria un test'));
+  const g=el('div','grid');
+  TESTS.forEach((t,i)=>{
+    const c=el('div','tile');c.append(el('h3','',t[0]),el('p','',t[1]+' · 20 preguntes'));
+    const b=store('best_t'+i);c.append(el('div','best',b===null?'Encara no fet':'Millor resultat: '+b+'/20'));
+    const bt=el('button','btn primary','Començar');bt.onclick=()=>runTest(i);c.append(bt);g.append(c);
+  });
+  const c=el('div','tile ch');c.append(el('h3','','Repte consecutiu'),el('p','','Encerta X preguntes seguides. Si falles, el comptador torna a zero i continuen sortint preguntes fins que ho aconsegueixis.'));
+  const bt=el('button','btn red','Configurar repte');bt.onclick=challengeSetup;c.append(bt);g.append(c);
+  setView(hd,g);
+}
+
+function runTest(ti){
+  const list=QS.slice(ti*20,ti*20+20);let i=0,score=0;const fails=[];
+  function show(){
+    const head=el('div','head');head.append(el('span','',TESTS[ti][0]+' · pregunta '+(i+1)+' de 20'),el('span','','Encerts: '+score));
+    const bar=el('div','bar');const f=el('i');f.style.width=(i/20*100)+'%';bar.append(f);
+    const wrap=el('div','');wrap.append(head,bar);
+    const q=list[i];
+    const card=ask(q,wrap,(ok,k)=>{if(ok)score++;else fails.push({q,k});return i<19?'Següent':'Veure resultat'},()=>{i++;i<20?show():result()});
+    setView(card);
+  }
+  function result(){
+    const prev=store('best_t'+ti);if(prev===null||score>prev)store('best_t'+ti,score);
+    const card=el('div','card');card.append(el('h2','',TESTS[ti][0]+' acabat'));
+    card.append(el('div','score',score+' / 20'));
+    card.append(el('p','',score>=18?'Excel·lent: domines aquest bloc.':score>=14?'Molt bé, però repassa els errors.':score>=10?'Aprovat just: cal repassar el temari.':'Cal tornar a llegir aquest bloc del temari.'));
+    if(fails.length){card.append(el('h3','','Preguntes fallades'));
+      fails.forEach(f=>{const d=el('div','fail');d.append(el('strong','',f.q.q));
+        const a=el('div','a','La teva resposta: '+f.q.o[f.k]);const c=el('div','c','Correcta: '+f.q.o[f.q.a]);d.append(a,c,el('div','best',f.q.e));card.append(d)})}
+    const r=el('div','row');const b1=el('button','btn primary','Repetir test');b1.onclick=()=>runTest(ti);
+    const b2=el('button','btn','Tornar a l\'inici');b2.onclick=home;r.append(b1,b2);card.append(r);setView(card);
+  }
+  show();
+}
+
+function challengeSetup(){
+  const card=el('div','card');card.append(el('h2','','Repte consecutiu'));
+  card.append(el('p','','Has d\'encertar X preguntes seguides del banc de 100. Cada error posa el comptador a zero. Les preguntes surten en ordre aleatori i les opcions es barregen.'));
+  const row=el('div','row');row.append(el('span','','Preguntes consecutives:'));
+  const inp=el('input');inp.type='number';inp.min=2;inp.max=50;inp.value=10;row.append(inp);
+  [5,10,15,20].forEach(n=>{const b=el('button','btn chip',String(n));b.onclick=()=>{inp.value=n};row.append(b)});
+  card.append(row);
+  const r=el('div','row');const go=el('button','btn red','Començar repte');
+  go.onclick=()=>{const x=Math.max(2,Math.min(50,parseInt(inp.value)||10));runChallenge(x)};
+  const bk=el('button','btn','Tornar');bk.onclick=home;r.append(go,bk);card.append(r);setView(card);
+}
+
+function runChallenge(x){
+  let pool=[],streak=0,att=0,err=0,best=0;
+  function next(){
+    if(!pool.length)pool=shuffle(QS);
+    const q=pool.pop();const ord=shuffle([0,1,2,3]);
+    return{q:q.q,o:ord.map(k=>q.o[k]),a:ord.indexOf(q.a),e:q.e};
+  }
+  function show(){
+    const head=el('div','');const top=el('div','head');
+    top.append(el('span','','Repte: '+x+' seguides'),el('span','','Ratxa '+streak+'/'+x+' · Intents '+att+' · Errors '+err));
+    const segs=el('div','segs');for(let k=0;k<x;k++){const s=el('i');if(k<streak)s.className='on';segs.append(s)}
+    const ab=el('button','btn','Abandonar');ab.onclick=home;
+    head.append(top,segs);
+    const item=next();let won=false;
+    const card=ask(item,head,ok=>{att++;if(ok){streak++;if(streak>best)best=streak}else{err++;streak=0}won=streak>=x;return won?'Veure resultat':'Següent'},()=>{won?win():show()});
+    card.append(ab);ab.style.marginLeft='8px';setView(card);
+  }
+  function win(){
+    const k='ch_best_'+x;const prev=store(k);if(prev===null||att<prev)store(k,att);
+    const card=el('div','card');card.append(el('h2','','Repte superat!'));
+    card.append(el('div','score',x+' seguides'));
+    card.append(el('p','','Has necessitat '+att+' preguntes ('+err+' errors) per encadenar '+x+' encerts seguits.'+(prev!==null?' Millor marca per a '+x+': '+Math.min(prev,att)+' preguntes.':'')));
+    const r=el('div','row');const a=el('button','btn red','Tornar-ho a provar');a.onclick=()=>runChallenge(x);
+    const b=el('button','btn','Canviar X');b.onclick=challengeSetup;const c=el('button','btn','Inici');c.onclick=home;
+    r.append(a,b,c);card.append(r);setView(card);
+  }
+  show();
+}
+home();
+</script>
+</body>
+</html>
+
+Es mostra test-ud3-seguretat-passiva.html.
