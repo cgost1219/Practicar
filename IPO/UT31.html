@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="document-title">Simulacre avançat · L’emprenedoria</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warning: #f59e0b;
+      --border: #334155;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      margin: 20px 0 10px;
+      color: var(--text);
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+    }
+
+    .motivation-box {
+      margin: 18px 0 8px;
+      padding: 18px 20px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      background: linear-gradient(120deg, rgba(56, 189, 248, 0.12), rgba(30, 41, 59, 0.55));
+    }
+    .motivation-quote {
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 650;
+      font-style: italic;
+      margin: 0 0 5px;
+    }
+    .motivation-caption {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin: 0;
+    }
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+
+    .rule-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .rule-box strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .rule-box span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #061322;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.25);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 700px) {
+      .hud {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .stat.timer-stat {
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .stat.timer-stat.is-warning {
+      border-color: var(--warning);
+      background: rgba(245, 158, 11, 0.10);
+    }
+
+    .stat.timer-stat.is-danger {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      animation: timer-pulse 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes timer-pulse {
+      from { box-shadow: 0 0 0 rgba(239, 68, 68, 0); }
+      to { box-shadow: 0 0 18px rgba(239, 68, 68, 0.22); }
+    }
+
+    .streak-bar-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+
+    .streak-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      transition: width 0.25s ease;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .q-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .svg-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #2e3f57;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 22px;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .feedback-box {
+      margin-top: 20px;
+      border-radius: 12px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.is-correct {
+      background: var(--success-bg);
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+
+    .feedback-box.is-wrong {
+      background: var(--danger-bg);
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .feedback-box.is-correct .feedback-title {
+      color: #4ade80;
+    }
+
+    .feedback-box.is-wrong .feedback-title {
+      color: #f87171;
+    }
+
+    .feedback-list {
+      margin: 8px 0 0 18px;
+      font-size: 0.94rem;
+    }
+
+    .feedback-list li {
+      margin-bottom: 6px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 22px;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--primary);
+    }
+
+    .review-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--danger);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .review-item .q-title {
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .pill-err {
+      color: #f87171;
+      font-weight: 600;
+    }
+
+    .pill-ok {
+      color: #4ade80;
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- PANTALLA 1: DESCRIPCIÓ DE LA DINÀMICA -->
+    <section id="intro-screen" class="card">
+      <div class="badge" id="intro-badge">QÜESTIONARI</div>
+      <h1 id="intro-title" style="margin-top: 10px;">Simulacre avançat · L’emprenedoria</h1>
+      <p class="subtitle" id="intro-description">Edita la configuració i el banc de preguntes per crear un qüestionari nou amb aquest mateix motor.</p>
+
+      <div class="motivation-box" aria-live="polite">
+        <p id="motivation-quote" class="motivation-quote">«Cada pregunta és una oportunitat per demostrar el que saps i aprendre una mica més.»</p>
+        <p class="motivation-caption">Un pas més cap al teu objectiu.</p>
+      </div>
+      <h2>Dinàmica del test</h2>
+      <div class="rules-grid">
+        <div class="rule-box">
+          <strong id="rule-streak-title">Condició de sortida</strong>
+          <span id="rule-streak-text"></span>
+        </div>
+        <div class="rule-box">
+          <strong id="rule-points-title">Puntuació</strong>
+          <span id="rule-points-text"></span>
+        </div>
+        <div class="rule-box">
+          <strong id="rule-timer-title">Temporitzador</strong>
+          <span id="rule-timer-text"></span>
+        </div>
+        <div class="rule-box">
+          <strong>Ordre aleatori i repetició</strong>
+          <span id="rule-random-text"></span>
+        </div>
+        <div class="rule-box">
+          <strong>Feedback immediat i repàs</strong>
+          <span>Després de cada resposta veuràs per què fallen les opcions incorrectes. Al final tindràs el <strong>resum per trams (10, 20, 30...)</strong> i el <strong>repàs d'errades</strong>.</span>
+        </div>
+      </div>
+
+      <p style="font-size: 0.92rem; color: var(--muted);">
+        Pots prémer en qualsevol moment el botó <strong>Finalitzar / Abandonar</strong> durant el test si vols veure el resum i la nota proporcional fins al moment actual.
+      </p>
+
+      <div class="actions-row">
+        <button id="start-btn" type="button" class="btn btn-primary">Començar l'examen</button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: TEST EN CURS -->
+    <section id="quiz-screen" class="hidden">
+      <div class="hud">
+        <div class="stat">
+          <div class="stat-label">Pregunta actual</div>
+          <div id="hud-qnum" class="stat-value">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Ratxa actual</div>
+          <div id="hud-streak" class="stat-value" style="color: var(--warning);">0 / 25</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Punts nets</div>
+          <div id="hud-points" class="stat-value">0,0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Nota / 10</div>
+          <div id="hud-grade" class="stat-value" style="color: var(--primary);">0,00</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Encerts / Errors</div>
+          <div id="hud-counts" class="stat-value" style="font-size: 1rem;">0✓ · 0✗</div>
+        </div>
+        <div id="timer-stat" class="stat timer-stat">
+          <div class="stat-label">Temps restant</div>
+          <div id="hud-timer" class="stat-value" role="timer" aria-live="off">30:00</div>
+        </div>
+      </div>
+
+      <div class="streak-bar-wrap">
+        <div class="streak-header">
+          <span>Objectiu: 25 respostes seguides correctes</span>
+          <span id="streak-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="streak-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="q-meta">
+          <span id="q-topic" class="badge">Apartat</span>
+          <span id="q-id-label"></span>
+          <span id="q-cycle-label"></span>
+        </div>
+
+        <div id="q-text" class="q-text"></div>
+        <div id="q-svg-container" class="svg-box hidden"></div>
+
+        <div id="q-options" class="options"></div>
+
+        <div id="feedback-box" class="feedback-box">
+          <div id="feedback-title" class="feedback-title"></div>
+          <div id="feedback-main" style="font-size: 0.96rem; margin-bottom: 8px;"></div>
+          <ul id="feedback-reasons" class="feedback-list"></ul>
+        </div>
+
+        <div class="actions-row">
+          <button id="quit-btn" type="button" class="btn btn-danger">Finalitzar / Abandonar</button>
+          <button id="next-btn" type="button" class="btn btn-primary" disabled>Següent pregunta →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: RESUM FINAL I REPÀS D'ERRADES -->
+    <section id="summary-screen" class="card hidden">
+      <div class="badge">Resultats del simulacre</div>
+      <h1 id="summary-title" style="margin-top: 10px;">Resum de l'examen</h1>
+      <p id="summary-subtitle" class="subtitle"></p>
+
+      <div class="rules-grid">
+        <div class="rule-box">
+          <strong>Preguntes respostes</strong>
+          <span id="sum-total"></span>
+        </div>
+        <div class="rule-box">
+          <strong>Encerts i errades</strong>
+          <span id="sum-right-wrong"></span>
+        </div>
+        <div class="rule-box">
+          <strong>Puntuació neta (+1 / -0,5)</strong>
+          <span id="sum-points"></span>
+        </div>
+        <div class="rule-box">
+          <strong>Nota final proporcional (sobre 10)</strong>
+          <span id="sum-final-grade" style="color: var(--primary); font-weight: 700; font-size: 1.05rem;"></span>
+        </div>
+      </div>
+
+      <h2>Nota proporcional per trams (10, 20, 30... preguntes)</h2>
+      <p style="font-size: 0.9rem; color: var(--muted);">
+        Càlcul proporcional sobre 10 a cada tall acumulat: <code>max(0, (punts_acumulats / n_preguntes) * 10)</code>.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Tall de preguntes</th>
+            <th>Encerts / Errors acumulats</th>
+            <th>Punts nets</th>
+            <th>Nota proporcional / 10</th>
+          </tr>
+        </thead>
+        <tbody id="milestones-body"></tbody>
+      </table>
+
+      <h2>Repàs de preguntes incorrectes</h2>
+      <div id="wrong-review-container"></div>
+
+      <div class="actions-row">
+        <button id="restart-btn" type="button" class="btn btn-primary">Tornar a fer l'examen</button>
+        <button id="home-btn" type="button" class="btn btn-secondary">Tornar a la descripció</button>
+      </div>
+    </section>
+  </div>
+  <script>
+    function renderFaceSVG(type) {
+      const schemas = {
+        ira: `<svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Ira"><circle cx="105" cy="75" r="58" fill="#334155" stroke="#f87171" stroke-width="2.5"/><line x1="68" y1="48" x2="98" y2="62" stroke="#f1f5f9" stroke-width="4" stroke-linecap="round"/><line x1="142" y1="48" x2="112" y2="62" stroke="#f1f5f9" stroke-width="4" stroke-linecap="round"/><circle cx="84" cy="67" r="5" fill="#f87171"/><circle cx="126" cy="67" r="5" fill="#f87171"/><line x1="80" y1="104" x2="130" y2="104" stroke="#f1f5f9" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+        tristesa: `<svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Tristesa"><circle cx="105" cy="75" r="58" fill="#334155" stroke="#60a5fa" stroke-width="2.5"/><path d="M70 65 Q84 73 98 65" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/><path d="M112 65 Q126 73 140 65" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/><circle cx="84" cy="71" r="3.5" fill="#93c5fd"/><circle cx="126" cy="71" r="3.5" fill="#93c5fd"/><path d="M82 108 Q105 95 128 108" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+        felicitat: `<svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Felicitat"><circle cx="105" cy="75" r="58" fill="#334155" stroke="#4ade80" stroke-width="2.5"/><path d="M70 66 Q84 55 98 66" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/><path d="M112 66 Q126 55 140 66" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/><line x1="62" y1="62" x2="68" y2="65" stroke="#4ade80" stroke-width="2"/><line x1="62" y1="68" x2="68" y2="68" stroke="#4ade80" stroke-width="2"/><line x1="148" y1="62" x2="142" y2="65" stroke="#4ade80" stroke-width="2"/><line x1="148" y1="68" x2="142" y2="68" stroke="#4ade80" stroke-width="2"/><path d="M78 96 Q105 118 132 96 Z" fill="#4ade80" stroke="#f1f5f9" stroke-width="2.5"/></svg>`,
+        por: `<svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Por"><circle cx="105" cy="75" r="58" fill="#334155" stroke="#f59e0b" stroke-width="2.5"/><path d="M70 54 Q88 38 105 52 Q122 38 140 54" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/><circle cx="84" cy="68" r="7" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/><circle cx="126" cy="68" r="7" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/><circle cx="84" cy="68" r="3" fill="#f1f5f9"/><circle cx="126" cy="68" r="3" fill="#f1f5f9"/><line x1="72" y1="103" x2="138" y2="103" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+        fastic: `<svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Fàstic"><circle cx="105" cy="75" r="58" fill="#334155" stroke="#a855f7" stroke-width="2.5"/><line x1="72" y1="64" x2="96" y2="66" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/><line x1="138" y1="64" x2="114" y2="66" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/><path d="M100 68 L110 73 L99 78 L111 83" fill="none" stroke="#c084fc" stroke-width="2.8" stroke-linecap="round"/><path d="M80 103 Q95 92 105 97 Q115 92 130 103" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+        sorpresa: `<svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Sorpresa"><circle cx="105" cy="75" r="58" fill="#334155" stroke="#38bdf8" stroke-width="2.5"/><path d="M70 50 Q84 36 98 50" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/><path d="M112 50 Q126 36 140 50" fill="none" stroke="#f1f5f9" stroke-width="3.5" stroke-linecap="round"/><circle cx="84" cy="66" r="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><circle cx="126" cy="66" r="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><ellipse cx="105" cy="103" rx="11" ry="15" fill="#0f172a" stroke="#f1f5f9" stroke-width="3"/></svg>`,
+        menyspreu: `<svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Esquema facial: Menyspreu"><circle cx="105" cy="75" r="58" fill="#334155" stroke="#fb7185" stroke-width="2.5"/><circle cx="84" cy="65" r="4" fill="#f1f5f9"/><circle cx="126" cy="65" r="4" fill="#f1f5f9"/><path d="M84 103 L114 101 L128 91" fill="none" stroke="#f1f5f9" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      };
+      return schemas[type] || "";
+    }
+
+    /* ================================================================
+       1) CONFIGURACIÓ DEL QÜESTIONARI
+       Per crear un qüestionari nou, modifica aquests valors i afegeix
+       les preguntes a QUESTION_BANK. La resta del codi no s'ha de tocar.
+       ================================================================ */
+    const QUIZ_CONFIG = {
+      title: "UT 3 · L’emprenedoria — Simulacre avançat",
+      badge: "IPO 2 · UNITAT 3",
+      description: "Banc de preguntes exigent basat en els apunts: emprenedoria i innovació, habilitats emprenedores, ocupació pública, Design Thinking, logotip i proposta de valor. Les opcions s’ordenen aleatòriament i cada resposta inclou justificació.",
+      timeLimitMinutes: 45,
+      targetStreak: 25,
+      pointsCorrect: 1,
+      pointsWrong: 0.5
+    };
+
+    /* ================================================================
+       2) BANC DE PREGUNTES
+       El banc comença buit: afegeix-hi les preguntes de la teva matèria.
+       Cada pregunta necessita: id, topic, q, options (4 opcions),
+       correct (índex 0-3) i explanations (4 explicacions).
+       correct: 0 = primera opció; 1 = segona; 2 = tercera; 3 = quarta.
+       ================================================================ */
+    const QUESTION_BANK = [
+      {
+            "id": 1,
+            "topic": "1.1–1.3 · Empresari, zona de confort i esperit emprenedor",
+            "q": "Una persona vol obrir una empresa, però no disposa d’estalvis suficients. Té accés a finançament extern, coneix el sector i accepta el risc. Quina valoració s’ajusta millor als requisits bàsics descrits als apunts?",
+            "options": [
+                  "No compleix el requisit de capital, perquè aquest ha de ser necessàriament propi.",
+                  "Pot complir el requisit de capital si aconsegueix finançament extern; els apunts no exigeixen que sigui capital propi.",
+                  "Només compleix els requisits si abans ha treballat com a empresari en el mateix sector.",
+                  "El finançament extern substitueix tant el coneixement del negoci com les habilitats de gestió."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: els apunts indiquen expressament que el capital inicial pot ser propi o procedir de fonts de finançament extern.",
+                  "Correcta: es requereix disposar de capital inicial per afrontar la creació, però no s’imposa que provingui dels estalvis personals.",
+                  "Incorrecta: es considera preferible tenir experiència prèvia en el sector, però no s’exigeix haver estat empresari anteriorment.",
+                  "Incorrecta: el capital no substitueix les habilitats. Conèixer el negoci, saber d’administració i gestió i tenir habilitats personals i socials formen part del bloc d’habilitats."
+            ]
+      },
+      {
+            "id": 2,
+            "topic": "1.1–1.3 · Empresari, zona de confort i esperit emprenedor",
+            "q": "Quina situació reflecteix amb més precisió la influència del context familiar en la decisió d’emprendre?",
+            "options": [
+                  "El context familiar determina legalment si una persona pot tenir capacitat d’obrar.",
+                  "Les responsabilitats familiars poden condicionar la disposició a assumir el risc, per exemple davant la cura dels fills o la possible pèrdua d’ocupació.",
+                  "El context familiar només afecta la disponibilitat de capital inicial, no l’acceptació del risc.",
+                  "Les responsabilitats familiars eliminen la possibilitat d’emprendre perquè són incompatibles amb una activitat per compte propi."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: els apunts relacionen el context familiar amb l’acceptació del risc, no amb la definició legal de capacitat d’obrar.",
+                  "Correcta: s’esmenta explícitament que la cura dels fills o la pèrdua d’ocupació poden limitar o no l’acceptació del risc que implica crear una empresa.",
+                  "Incorrecta: el material situa el context familiar dins la reflexió sobre el risc, no el limita al finançament.",
+                  "Incorrecta: el document diu que el context pot limitar o no l’acceptació del risc; no afirma que impedeixi necessàriament emprendre."
+            ]
+      },
+      {
+            "id": 3,
+            "topic": "1.1–1.3 · Empresari, zona de confort i esperit emprenedor",
+            "q": "Una tècnica informàtica que ha treballat per compte d’altri obre un negoci propi del mateix sector. Quina dimensió dels requisits de l’empresari exemplifica especialment aquest antecedent?",
+            "options": [
+                  "Coneixement del negoci mitjançant experiència prèvia en el sector.",
+                  "Capacitat d’obrar derivada automàticament de l’experiència professional.",
+                  "Capital inicial obtingut necessàriament de l’activitat anterior.",
+                  "Innovació en l’organigrama i la gestió dels recursos humans."
+            ],
+            "correct": 0,
+            "explanations": [
+                  "Correcta: els apunts posen precisament l’exemple d’una persona que ha estat tècnic informàtic per compte d’altri i després obre el seu negoci.",
+                  "Incorrecta: l’experiència sectorial no equival a la capacitat d’obrar, que apareix com un requisit diferent.",
+                  "Incorrecta: no es diu que l’experiència aporti necessàriament capital ni que aquest sigui el seu efecte.",
+                  "Incorrecta: reorganitzar l’empresa és una possible forma d’innovació, però no és el que descriu l’exemple d’experiència sectorial."
+            ]
+      },
+      {
+            "id": 4,
+            "topic": "1.1–1.3 · Empresari, zona de confort i esperit emprenedor",
+            "q": "Quina combinació reprodueix els requisits legals per ser empresari que apareixen als apunts, sense confondre’ls amb les habilitats recomanables?",
+            "options": [
+                  "Més de 18 anys, capacitat d’obrar i activitat per compte propi habitual, personal i directa.",
+                  "Més de 18 anys, experiència prèvia en el sector i coneixements d’administració.",
+                  "Capacitat d’obrar, capital propi i activitat per compte propi ocasional.",
+                  "Activitat personal i directa, lideratge i acceptació del risc econòmic."
+            ],
+            "correct": 0,
+            "explanations": [
+                  "Correcta: aquests són els tres requisits enumerats al document: edat superior a 18 anys, capacitat d’obrar i activitat per compte propi habitual, personal i directa.",
+                  "Incorrecta: l’experiència i els coneixements de gestió són habilitats importants, però no formen part de la llista de requisits legals presentada.",
+                  "Incorrecta: no s’exigeix capital propi en exclusiva i l’activitat indicada és habitual, no ocasional.",
+                  "Incorrecta: lideratge i acceptació del risc són característiques vinculades a emprendre, però no substitueixen els requisits legals enumerats."
+            ]
+      },
+      {
+            "id": 5,
+            "topic": "1.1–1.3 · Empresari, zona de confort i esperit emprenedor",
+            "q": "Una professional domina completament les tasques que fa cada dia i evita qualsevol situació desconeguda. Segons la definició dels apunts, on se situa principalment?",
+            "options": [
+                  "A la zona d’aprenentatge, perquè la repetició consolida coneixements nous.",
+                  "A la zona de confort, perquè actua en un entorn conegut i segur amb activitats habituals.",
+                  "Fora de la zona de confort, perquè no assumeix cap risc econòmic.",
+                  "A la zona d’innovació, perquè manté de manera estable els procediments coneguts."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: la zona d’aprenentatge s’associa a ampliar la visió, observar, experimentar i enriquir punts de vista.",
+                  "Correcta: la zona de confort és l’entorn que es domina, on es fan activitats habituals i no cal arriscar-se perquè resulta conegut i segur.",
+                  "Incorrecta: el criteri de la definició és la familiaritat de l’entorn, no si hi ha risc econòmic empresarial.",
+                  "Incorrecta: mantenir procediments coneguts no constitueix per si mateix la innovació descrita als apunts."
+            ]
+      },
+      {
+            "id": 6,
+            "topic": "1.1–1.3 · Empresari, zona de confort i esperit emprenedor",
+            "q": "Quina seqüència descriu millor el pas de la zona de confort a la zona d’aprenentatge segons el material?",
+            "options": [
+                  "Abandonar qualsevol activitat coneguda i assumir immediatament un risc econòmic elevat.",
+                  "Entrar en situacions que permetin observar i experimentar, ampliar la visió del món i enriquir els punts de vista.",
+                  "Repetir les mateixes tasques fins a dominar-les sense exposar-se a perspectives diferents.",
+                  "Substituir l’experiència personal per instruccions externes i evitar l’experimentació."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: els apunts no defineixen la sortida de la zona de confort com assumir necessàriament un risc econòmic elevat.",
+                  "Correcta: la zona d’aprenentatge s’explica com l’espai on s’amplia la visió del món, s’observa, s’experimenta i s’enriqueixen els punts de vista.",
+                  "Incorrecta: aquesta descripció continua centrada en activitats habituals i conegudes, pròpies de la zona de confort.",
+                  "Incorrecta: el material destaca observar i experimentar; no proposa evitar l’experimentació."
+            ]
+      },
+      {
+            "id": 7,
+            "topic": "1.1–1.3 · Empresari, zona de confort i esperit emprenedor",
+            "q": "Una empresa no crea un producte nou, però introdueix una manera diferent d’organitzar l’empresa i gestionar els recursos humans. Per què pot considerar-se una manifestació d’esperit emprenedor?",
+            "options": [
+                  "Perquè l’esperit emprenedor només consisteix a inventar productes que no existien.",
+                  "Perquè innovar també pot consistir a organitzar l’empresa d’una manera diferent en relació amb l’organigrama o la gestió de recursos humans.",
+                  "Perquè qualsevol canvi intern és automàticament una diferenciació de preus.",
+                  "Perquè l’esperit emprenedor exigeix obrir-se a un mercat internacional nou."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: el document inclou diverses vies d’innovació, no només la presentació d’un producte nou.",
+                  "Correcta: reorganitzar l’empresa i modificar la gestió dels recursos humans apareixen explícitament entre les formes de provar coses noves o fer-les diferent.",
+                  "Incorrecta: el canvi organitzatiu no implica necessàriament una estratègia de preus ni una diferenciació basada en el preu.",
+                  "Incorrecta: obrir-se a nous mercats és una possibilitat, però no és una condició obligatòria per a qualsevol iniciativa emprenedora."
+            ]
+      },
+      {
+            "id": 8,
+            "topic": "1.1–1.3 · Empresari, zona de confort i esperit emprenedor",
+            "q": "Quin cas encaixa amb la definició d’emprenedor del document encara que no es constitueixi una empresa amb finalitat lucrativa?",
+            "options": [
+                  "Una persona que transforma una idea en un projecte d’una associació social i hi genera innovació i beneficis socials.",
+                  "Una persona que conserva una idea sense convertir-la en cap projecte concret.",
+                  "Una persona que únicament replica una activitat existent sense introduir cap innovació en l’entorn.",
+                  "Una persona que només pot ser considerada emprenedora si obté beneficis econòmics personals."
+            ],
+            "correct": 0,
+            "explanations": [
+                  "Correcta: els apunts indiquen que el projecte pot ser una empresa o una organització amb finalitats socials, com una ONG, associació o fundació, i que pot generar beneficis econòmics i socials.",
+                  "Incorrecta: la característica central és convertir la idea en un projecte concret; mantenir-la només com a idea no compleix aquesta condició.",
+                  "Incorrecta: la definició vincula l’emprenedor amb la generació d’algun tipus d’innovació en l’entorn.",
+                  "Incorrecta: el document no limita l’emprenedoria al benefici econòmic individual; també destaca els beneficis socials i les organitzacions socials."
+            ]
+      },
+      {
+            "id": 9,
+            "topic": "1.1–1.3 · Empresari, zona de confort i esperit emprenedor",
+            "q": "Quina de les actuacions següents correspon a una de les formes concretes d’innovació enumerades als apunts?",
+            "options": [
+                  "Canviar la forma de comunicar-se amb els clients sense modificar necessàriament el producte.",
+                  "Augmentar la jornada del personal com a única mesura per incrementar la producció.",
+                  "Eliminar les activitats de postvenda per concentrar-se exclusivament en la venda inicial.",
+                  "Mantenir inalterats els canals de comercialització i la promoció per preservar la identitat."
+            ],
+            "correct": 0,
+            "explanations": [
+                  "Correcta: modificar la manera de comunicar-se amb els clients figura expressament com una via d’innovació.",
+                  "Incorrecta: aquesta mesura no apareix com una de les formes d’innovació indicades al document.",
+                  "Incorrecta: els apunts presenten ampliar serveis i complementar el negoci amb prevenda i postvenda com una possible innovació, no eliminar-los.",
+                  "Incorrecta: el material contempla innovar en la forma de vendre, comercialitzar, publicar i promocionar."
+            ]
+      },
+      {
+            "id": 10,
+            "topic": "1.1–1.3 · Empresari, zona de confort i esperit emprenedor",
+            "q": "Una botiga ven el mateix tipus de producte que els competidors, però es posiciona gràcies a l’atenció professional del personal i a una imatge corporativa singular. Quin concepte explica millor aquesta estratègia?",
+            "options": [
+                  "Innovació tecnològica, perquè l’atenció al client implica necessàriament introduir tecnologia.",
+                  "Diferenciació, perquè obté un avantatge competitiu mitjançant elements que la distingeixen dels competidors.",
+                  "Zona d’aprenentatge, perquè els clients observen i experimenten el servei.",
+                  "Proposta de valor, entesa exclusivament com el producte físic que es ven."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: no s’ha indicat cap introducció de tecnologia; els elements destacats són el personal i la imatge corporativa.",
+                  "Correcta: els apunts defineixen la diferenciació com l’avantatge competitiu que s’obté en distingir-se efectivament dels competidors; el personal i la imatge corporativa són vies enumerades.",
+                  "Incorrecta: la zona d’aprenentatge descriu un procés personal d’ampliació de perspectives, no l’estratègia competitiva de l’empresa.",
+                  "Incorrecta: la proposta de valor no s’identifica simplement amb el producte físic; el document posa l’accent en el valor que hi ha al darrere."
+            ]
+      },
+      {
+            "id": 11,
+            "topic": "1.4 · Innovació, diferenciació i avantatge competitiu",
+            "q": "Una empresa actualitza un servei existent, introdueix una nova tecnologia i canvia el sistema de prevenda i postvenda. Quina interpretació és més ajustada als apunts?",
+            "options": [
+                  "Només hi ha innovació si el resultat és un producte completament nou.",
+                  "Hi ha diverses vies d’innovació: actualització del servei, introducció tecnològica i ampliació de serveis complementaris.",
+                  "La prevenda i la postvenda són exclusivament tècniques de diferenciació basades en el preu.",
+                  "La innovació només es produeix quan es modifica la imatge corporativa."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: el material inclou renovar, actualitzar o modificar productes i serveis ja existents, a més de crear-ne de nous.",
+                  "Correcta: les tres actuacions corresponen a formes d’innovació que apareixen a la llista del document.",
+                  "Incorrecta: els apunts situen prevenda i postvenda com a ampliació de serveis i complement del negoci, no com a diferenciació de preu.",
+                  "Incorrecta: la imatge corporativa és una possible manera de diferenciar-se, però no l’única forma d’innovació."
+            ]
+      },
+      {
+            "id": 12,
+            "topic": "1.4 · Innovació, diferenciació i avantatge competitiu",
+            "q": "Abans de decidir com diferenciar un servei, una empresa analitza què cerquen els clients, quines necessitats cobreix i en què destaquen els competidors. Quin sentit té aquest diagnòstic?",
+            "options": [
+                  "Permet identificar els elements distintius rellevants i contrastar-los amb les necessitats dels clients i l’oferta rival.",
+                  "Permet substituir l’anàlisi dels competidors per una decisió basada únicament en el gust de l’empresari.",
+                  "Serveix per demostrar que la diferenciació només pot basar-se en oferir un preu inferior.",
+                  "Permet determinar directament quin grup de funcionaris ha de contractar l’empresa."
+            ],
+            "correct": 0,
+            "explanations": [
+                  "Correcta: les preguntes dels apunts relacionen diferències pròpies, necessitats dels clients, què cerquen i punts forts dels competidors.",
+                  "Incorrecta: el material proposa expressament examinar què ofereixen els competidors i en què destaquen.",
+                  "Incorrecta: el preu és només una de les diverses maneres de diferenciar-se; també hi ha producte, personal, distribució i imatge corporativa.",
+                  "Incorrecta: el diagnòstic és una eina d’anàlisi de diferenciació i no tracta la classificació de personal públic."
+            ]
+      },
+      {
+            "id": 13,
+            "topic": "1.4 · Innovació, diferenciació i avantatge competitiu",
+            "q": "Quina opció recull únicament vies de diferenciació que apareixen explícitament al document?",
+            "options": [
+                  "Característiques particulars del producte, preus, personal, canal de distribució i imatge corporativa.",
+                  "Nombre de patents, dimensió de les instal·lacions, antiguitat del negoci i titulació dels directius.",
+                  "Capital inicial, capacitat d’obrar, edat de l’empresari i horari de treball.",
+                  "Zona de confort, zona d’aprenentatge, prototipatge i validació amb usuaris."
+            ],
+            "correct": 0,
+            "explanations": [
+                  "Correcta: tots cinc elements són enumerats a l’apartat sobre maneres de diferenciar-se.",
+                  "Incorrecta: aquests elements no són la llista que ofereixen els apunts per explicar les vies de diferenciació.",
+                  "Incorrecta: són qüestions vinculades a requisits i condicions de l’activitat empresarial, no a la llista de diferenciació.",
+                  "Incorrecta: combina conceptes de zona de confort i fases de Design Thinking, que pertanyen a altres apartats."
+            ]
+      },
+      {
+            "id": 14,
+            "topic": "1.4 · Innovació, diferenciació i avantatge competitiu",
+            "q": "Una empresa aconsegueix que un producte similar al dels rivals sigui percebut com una opció diferenciada gràcies a un canal de distribució més adequat. Quin element crea aquí la diferència?",
+            "options": [
+                  "El canal de distribució, és a dir, la manera com fa arribar els productes als clients.",
+                  "La font d’aprovisionament, perquè qualsevol canvi de proveïdor és equivalent al canal de distribució.",
+                  "La capacitat d’obrar, perquè determina com es lliura el producte.",
+                  "El procés de selecció de personal de l’Administració pública."
+            ],
+            "correct": 0,
+            "explanations": [
+                  "Correcta: els apunts defineixen el canal de distribució com la manera de fer arribar els productes als clients i l’inclouen com a via de diferenciació.",
+                  "Incorrecta: una nova font d’aprovisionament apareix com a possible innovació, però no és el mateix que el canal de distribució cap al client.",
+                  "Incorrecta: la capacitat d’obrar és un requisit legal esmentat en relació amb ser empresari, no un canal de distribució.",
+                  "Incorrecta: el procés selectiu públic és aliè a l’estratègia de distribució comercial."
+            ]
+      },
+      {
+            "id": 15,
+            "topic": "2.1 · Treball per compte propi o aliè",
+            "q": "Una persona compara l’opció d’autònom amb la d’empresa privada. Quin balanç reprodueix correctament els apunts?",
+            "options": [
+                  "L’autònom té horari estable i major facilitat de promoció; l’empresa privada implica incertesa econòmica personal.",
+                  "L’autònom destaca per independència i autonomia, però comporta dedicació elevada i risc econòmic; l’empresa privada ofereix, entre altres, més oferta de feina i horari estable.",
+                  "L’autònom té sou garantit i càrrega assumible; l’empresa privada ofereix necessàriament estabilitat indefinida.",
+                  "L’autònom no depèn del mercat laboral; l’empresa privada no presenta pressió per aconseguir objectius."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: l’horari estable i la facilitat de promoció apareixen entre els avantatges de l’empresa privada, no de l’autònom.",
+                  "Correcta: la taula associa l’autònom amb independència, autonomia i satisfacció, però també molta dedicació, incertesa i risc; a l’empresa privada li atribueix major oferta de feina i horari estable, entre altres avantatges.",
+                  "Incorrecta: sou garantit i càrrega assumible són avantatges del sector públic; no es presenten com a característiques de l’autònom ni de l’empresa privada.",
+                  "Incorrecta: la dependència del mercat laboral figura com a inconvenient de l’autònom, i l’alta pressió per assolir objectius com a inconvenient de l’empresa privada."
+            ]
+      },
+      {
+            "id": 16,
+            "topic": "2.1 · Treball per compte propi o aliè",
+            "q": "Quina afirmació distingeix correctament els inconvenients de treballar en una empresa privada dels del sector públic segons la taula?",
+            "options": [
+                  "La pressió per aconseguir objectius s’atribueix a l’empresa privada; el procés de selecció llarg i competitiu, al sector públic.",
+                  "La poca autonomia i les tasques repetitives s’atribueixen a l’empresa privada; la precarietat laboral, al sector públic.",
+                  "La possibilitat d’acomiadament immediat s’atribueix al sector públic; les poques oportunitats d’ascens, a l’empresa privada.",
+                  "La major disponibilitat horària s’atribueix al sector públic; la poca autonomia, a l’autònom."
+            ],
+            "correct": 0,
+            "explanations": [
+                  "Correcta: tots dos elements estan ubicats en els apartats corresponents de la taula: pressió per objectius en empresa privada i procés selectiu llarg i competitiu en sector públic.",
+                  "Incorrecta: la poca autonomia i les tasques repetitives s’atribueixen al sector públic; la precarietat laboral, a l’empresa privada.",
+                  "Incorrecta: la possibilitat d’acomiadament immediat apareix en empresa privada; les poques oportunitats d’ascens, en sector públic.",
+                  "Incorrecta: la major disponibilitat horària és un inconvenient de l’empresa privada; la poca autonomia és un inconvenient del sector públic."
+            ]
+      },
+      {
+            "id": 17,
+            "topic": "2.1 · Treball per compte propi o aliè",
+            "q": "Una persona valora positivament un horari fix compatible amb la conciliació familiar i un sou garantit, però accepta un procés de selecció llarg i poca autonomia en les tasques. Quina opció professional descriu la taula?",
+            "options": [
+                  "Autònom.",
+                  "Empresa privada.",
+                  "Sector públic.",
+                  "Emprenedor corporatiu."
+            ],
+            "correct": 2,
+            "explanations": [
+                  "Incorrecta: la taula no atribueix a l’autònom un sou garantit ni un horari fix; assenyala incertesa i horaris flexibles.",
+                  "Incorrecta: l’empresa privada s’associa a horari estable com a avantatge, però no a sou garantit i poca autonomia com a combinació característica.",
+                  "Correcta: sou garantit i horari fix compatible amb la conciliació són avantatges del sector públic; el procés selectiu llarg i la poca autonomia en són inconvenients.",
+                  "Incorrecta: l’emprenedor corporatiu és una persona que desenvolupa projectes dins d’una organització amb autonomia suficient, no una categoria de la taula d’opcions professionals."
+            ]
+      },
+      {
+            "id": 18,
+            "topic": "2.1 · Treball per compte propi o aliè",
+            "q": "Quina conclusió és coherent amb la comparació dels tres itineraris professionals presentada als apunts?",
+            "options": [
+                  "El sector públic concentra avantatges de conciliació i sou garantit, però pot implicar selecció competitiva i tasques menys innovadores.",
+                  "L’empresa privada garanteix absència de discriminació i estabilitat laboral indefinida.",
+                  "L’autònom té menys dedicació que un treballador per compte d’altri i no depèn del mercat.",
+                  "El sector públic ofereix sempre més autonomia i més oportunitats d’ascens que l’empresa privada."
+            ],
+            "correct": 0,
+            "explanations": [
+                  "Correcta: aquesta síntesi combina avantatges i inconvenients que la taula atribueix al sector públic.",
+                  "Incorrecta: absència de discriminació i treball indefinit s’atribueixen al sector públic en la taula; l’empresa privada inclou riscos de discriminació i acomiadament.",
+                  "Incorrecta: molta dedicació i dependència del mercat laboral figuren com a inconvenients de l’autònom.",
+                  "Incorrecta: el sector públic s’associa a poca autonomia i poques oportunitats d’ascens, no a més autonomia i ascens garantit."
+            ]
+      },
+      {
+            "id": 19,
+            "topic": "2.2 · Accés a l’Administració pública i tipus de personal",
+            "q": "En un procés de selecció, primer es fan proves i després es tenen en compte els mèrits acreditats per experiència com a interí i per formació. De quin sistema es tracta?",
+            "options": [
+                  "Oposició, perquè només compta superar les proves i obtenir millor resultat.",
+                  "Concurs-oposició, perquè combina resultats de proves amb valoració de mèrits.",
+                  "Concurs de mèrits, perquè només es valoren experiència, títols, cursos i idiomes.",
+                  "Contractació laboral, perquè no hi ha cap valoració de proves ni de mèrits."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: en l’oposició descrita als apunts es competeix mitjançant la superació de proves i els resultats, sense afegir-hi una fase de mèrits.",
+                  "Correcta: el concurs-oposició combina els millors resultats en unes proves amb la suma dels mèrits aconseguits, per exemple com a interí o estudiant.",
+                  "Incorrecta: el concurs de mèrits només valora els mèrits aportats, sense la fase de proves descrita en el cas.",
+                  "Incorrecta: el supòsit descriu un sistema de selecció, no la naturalesa del vincle contractual del personal laboral."
+            ]
+      },
+      {
+            "id": 20,
+            "topic": "2.2 · Accés a l’Administració pública i tipus de personal",
+            "q": "Quin cas correspon a un concurs de mèrits i no a un concurs-oposició?",
+            "options": [
+                  "Es fan proves selectives i, a més, es puntuen cursos i experiència.",
+                  "Es comparen únicament els mèrits aportats, com experiència prèvia, títols, cursos i idiomes.",
+                  "Es fan proves i s’ordenen els aspirants només segons la nota obtinguda.",
+                  "Es contracta una persona mitjançant un contracte laboral temporal sense procés de valoració."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: proves més mèrits defineixen el concurs-oposició.",
+                  "Correcta: el concurs de mèrits es descriu com el sistema en què només es valoren els mèrits que aporta l’aspirant.",
+                  "Incorrecta: proves i classificació pels resultats corresponen a l’oposició.",
+                  "Incorrecta: el contracte laboral descriu un tipus de vinculació amb l’Administració, no el sistema de selecció per mèrits."
+            ]
+      },
+      {
+            "id": 21,
+            "topic": "2.2 · Accés a l’Administració pública i tipus de personal",
+            "q": "Una aspirant supera les proves selectives i obté una plaça permanent en propietat a l’Administració. Com es classifica segons els apunts?",
+            "options": [
+                  "Funcionària interina.",
+                  "Personal laboral indefinit.",
+                  "Funcionària de carrera.",
+                  "Personal laboral temporal."
+            ],
+            "correct": 2,
+            "explanations": [
+                  "Incorrecta: el personal interí ocupa temporalment un lloc mentre no sigui ocupat per un funcionari de carrera.",
+                  "Incorrecta: el personal laboral és contractat mitjançant contracte de treball; el cas descriu una plaça en propietat després de procés selectiu.",
+                  "Correcta: la persona que supera el procés selectiu i treballa permanentment amb plaça en propietat és funcionària de carrera.",
+                  "Incorrecta: un contracte laboral temporal no equival a una plaça en propietat com a funcionari de carrera."
+            ]
+      },
+      {
+            "id": 22,
+            "topic": "2.2 · Accés a l’Administració pública i tipus de personal",
+            "q": "Una persona ha entrat en una borsa de feina després d’apuntar-se a un procés de selecció i ocupa temporalment un lloc fins que l’ocupi un funcionari de carrera. Quina figura és?",
+            "options": [
+                  "Funcionari de carrera.",
+                  "Funcionari interí o interina.",
+                  "Personal laboral indefinit.",
+                  "Personal laboral temporal."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: el funcionari de carrera ocupa permanentment una plaça en propietat després de superar el procés selectiu.",
+                  "Correcta: la descripció coincideix amb la definició de funcionari interí: borsa de feina i ocupació temporal fins a la cobertura per un funcionari de carrera.",
+                  "Incorrecta: el personal laboral té un contracte de treball; no és la figura descrita per la borsa i la substitució temporal de la plaça.",
+                  "Incorrecta: encara que sigui temporal, el personal laboral es defineix pel contracte de treball, no per la condició d’interí en una plaça pública."
+            ]
+      },
+      {
+            "id": 23,
+            "topic": "2.2 · Accés a l’Administració pública i tipus de personal",
+            "q": "L’Administració contracta una persona mitjançant un contracte de treball, que pot ser indefinit o temporal. Quina classificació correspon?",
+            "options": [
+                  "Funcionari de carrera, perquè el contracte pot ser indefinit.",
+                  "Funcionari interí, perquè tota contractació temporal és interinitat.",
+                  "Personal laboral, perquè el vincle es formalitza mitjançant contracte de treball.",
+                  "Funcionari de carrera o interí indistintament, segons la durada del contracte."
+            ],
+            "correct": 2,
+            "explanations": [
+                  "Incorrecta: la permanència i la plaça en propietat defineixen el funcionari de carrera, no el simple caràcter indefinit d’un contracte laboral.",
+                  "Incorrecta: temporalitat contractual no equival automàticament a interinitat; el personal laboral també pot tenir contracte temporal.",
+                  "Correcta: els apunts defineixen el personal laboral com qui és contractat per l’Administració mitjançant contracte de treball indefinit o temporal.",
+                  "Incorrecta: el document diferencia les categories per la forma de vinculació i el procés, no només per la durada."
+            ]
+      },
+      {
+            "id": 24,
+            "topic": "2.2 · Accés a l’Administració pública i tipus de personal",
+            "q": "Quina correspondència entre grup, subgrup i titulació d’accés és correcta segons la taula dels apunts?",
+            "options": [
+                  "Grup A, subgrup A1: grau, llicenciatura, enginyeria o arquitectura.",
+                  "Grup A, subgrup A2: batxillerat o tècnic de FP de grau mitjà.",
+                  "Grup B, subgrup B1: ESO o equivalent.",
+                  "Grup C, subgrup C2: tècnic superior de FP."
+            ],
+            "correct": 0,
+            "explanations": [
+                  "Correcta: la taula associa A1 amb grau, llicenciatura, enginyeria o arquitectura.",
+                  "Incorrecta: A2 s’associa a grau, diplomatura, enginyeria o arquitectura tècnica; batxillerat o tècnic de grau mitjà correspon a C1.",
+                  "Incorrecta: B1 s’associa a tècnic superior de FP; ESO o equivalent correspon a C2.",
+                  "Incorrecta: C2 requereix ESO o equivalent; tècnic superior de FP apareix al grup B, subgrup B1."
+            ]
+      },
+      {
+            "id": 25,
+            "topic": "2.2 · Accés a l’Administració pública i tipus de personal",
+            "q": "Una plaça exigeix com a titulació d’accés batxillerat o títol de tècnic de FP de grau mitjà. A quin subgrup correspon en la classificació mostrada?",
+            "options": [
+                  "A2.",
+                  "B1.",
+                  "C1.",
+                  "C2."
+            ],
+            "correct": 2,
+            "explanations": [
+                  "Incorrecta: A2 s’associa a grau, diplomatura, enginyeria o arquitectura tècnica.",
+                  "Incorrecta: B1 s’associa a tècnic superior de FP.",
+                  "Correcta: C1 correspon a batxillerat o tècnic de FP de grau mitjà.",
+                  "Incorrecta: C2 correspon a ESO o equivalent."
+            ]
+      },
+      {
+            "id": 26,
+            "topic": "2.2 · Accés a l’Administració pública i tipus de personal",
+            "q": "Quina afirmació diferencia amb precisió l’oposició del concurs-oposició?",
+            "options": [
+                  "L’oposició valora només mèrits; el concurs-oposició valora només proves.",
+                  "L’oposició es basa en superar proves i obtenir millors resultats; el concurs-oposició hi afegeix la valoració de mèrits.",
+                  "L’oposició és exclusiva per a personal laboral; el concurs-oposició, per a funcionaris interins.",
+                  "L’oposició no és un procés selectiu; el concurs-oposició sí que ho és."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: inverteix els criteris i atribueix a cada sistema una valoració que no li correspon.",
+                  "Correcta: aquesta és la distinció expressa del material: proves i resultats en l’oposició, i proves més mèrits en el concurs-oposició.",
+                  "Incorrecta: els apunts no restringeixen aquests sistemes a aquestes categories de personal.",
+                  "Incorrecta: tant l’oposició com el concurs-oposició apareixen com a formes d’accés mitjançant proves selectives."
+            ]
+      },
+      {
+            "id": 27,
+            "topic": "2.3–2.4 · Habilitats personals i intraemprenedoria",
+            "q": "Una treballadora d’una organització no n’és la propietària, però té autonomia suficient per proposar i desenvolupar un projecte nou com si fos propi. Com la defineixen els apunts?",
+            "options": [
+                  "Empresària emprenedora, perquè assumeix necessàriament el risc econòmic de crear una empresa des de zero.",
+                  "Emprenedora corporativa o intraprenedora.",
+                  "Funcionària interina, perquè desenvolupa un projecte temporal dins una organització.",
+                  "Autònoma, perquè qualsevol iniciativa pròpia implica treballar per compte propi."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: l’empresari emprenedor llança un nou projecte empresarial, crea l’empresa des de l’inici i assumeix el risc econòmic.",
+                  "Correcta: l’emprenedor corporatiu treballa dins d’una organització i disposa d’autonomia per plantejar i desenvolupar nous projectes com si fossin propis; és l’intraprenedor.",
+                  "Incorrecta: la interinitat és una categoria de personal de l’Administració pública i no descriu la iniciativa innovadora dins una organització.",
+                  "Incorrecta: els apunts remarquen que no cal crear una empresa per ser emprenedor; també es pot emprendre des de dins d’una organització."
+            ]
+      },
+      {
+            "id": 28,
+            "topic": "2.3–2.4 · Habilitats personals i intraemprenedoria",
+            "q": "Quina diferència essencial estableix el document entre empresari emprenedor i emprenedor corporatiu?",
+            "options": [
+                  "El primer crea una empresa des de l’inici i assumeix el risc econòmic; el segon impulsa projectes des de dins d’una organització amb autonomia.",
+                  "El primer treballa sempre per compte d’altri; el segon és propietari de l’organització.",
+                  "El primer només innova en productes; el segon només innova en recursos humans.",
+                  "No hi ha diferència: tots dos han de constituir una empresa nova i assumir-ne personalment el risc econòmic."
+            ],
+            "correct": 0,
+            "explanations": [
+                  "Correcta: és la distinció que presenten els apunts entre qui crea una empresa assumint-ne el risc i qui emprèn dins d’una organització.",
+                  "Incorrecta: les definicions no assignen aquests rols d’aquesta manera; el corporatiu treballa dins d’una organització i no se’n diu que n’hagi de ser propietari.",
+                  "Incorrecta: el document no restringeix les seves innovacions a aquests àmbits específics.",
+                  "Incorrecta: precisament s’indica que no cal crear una empresa per ser emprenedor i que l’intraprenedor desenvolupa projectes dins una organització."
+            ]
+      },
+      {
+            "id": 29,
+            "topic": "2.3–2.4 · Habilitats personals i intraemprenedoria",
+            "q": "Un responsable d’equip proposa un projecte innovador i el desenvolupa amb autonomia dins l’empresa on ja treballa. Quina idea general dels apunts justifica que pugui ser considerat emprenedor?",
+            "options": [
+                  "Només es pot emprendre quan es treballa per compte propi i s’és titular d’una empresa.",
+                  "El personal directiu o amb certa responsabilitat també pot emprendre dins una organització.",
+                  "La iniciativa només és emprenedora si es converteix en una ONG o fundació.",
+                  "Qualsevol tasca assignada per un superior és, per definició, intraemprenedoria."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: el document nega expressament que sigui imprescindible crear una empresa per ser emprenedor.",
+                  "Correcta: els apunts indiquen que el personal directiu o amb certa responsabilitat pot ser considerat emprenedor, i desenvolupen la figura de l’intraprenedor.",
+                  "Incorrecta: les organitzacions socials són una possible forma de projecte emprenedor, però no l’única.",
+                  "Incorrecta: la definició exigeix autonomia suficient per plantejar nous projectes i desenvolupar-los com si fossin propis; no qualsevol tasca ordinària."
+            ]
+      },
+      {
+            "id": 30,
+            "topic": "3.1 · Design Thinking",
+            "q": "Un equip comença a dissenyar una aplicació a partir de les seves preferències i només consulta els usuaris quan el producte està acabat. Quina característica clau del Design Thinking està incomplint principalment?",
+            "options": [
+                  "El centrat en l’usuari, perquè les necessitats de qui farà servir el producte han d’orientar el procés.",
+                  "El caràcter col·laboratiu, perquè els usuaris finals han de formar part necessàriament de l’equip multidisciplinari.",
+                  "El caràcter no lineal, perquè les fases s’han de completar una sola vegada i en ordre estricte.",
+                  "La fase de prototipar, perquè els models només es poden crear després de validar la solució definitiva."
+            ],
+            "correct": 0,
+            "explanations": [
+                  "Correcta: Design Thinking posa al centre comprendre què vol i necessita la persona usuària; consultar-la només al final no orienta el procés des del principi.",
+                  "Incorrecta: el document parla de creativitat i treball en equip multidisciplinari, però no afirma que els usuaris hagin de formar part necessàriament de l’equip.",
+                  "Incorrecta: el procés és interactiu i no lineal; es prova, es falla, s’aprèn i es millora contínuament.",
+                  "Incorrecta: el prototipatge crea models bàsics per testar-los abans de la validació amb usuaris reals."
+            ]
+      },
+      {
+            "id": 31,
+            "topic": "3.1 · Design Thinking",
+            "q": "En un projecte, l’equip ha recollit observacions i entrevistes i ara les sintetitza per formular amb precisió quin problema ha de resoldre. En quina fase es troba?",
+            "options": [
+                  "Empatitzar.",
+                  "Definir.",
+                  "Idear.",
+                  "Provar."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: empatitzar consisteix a entendre l’usuari, les seves motivacions i problemes; és l’obtenció de comprensió inicial.",
+                  "Correcta: definir és sintetitzar la informació recollida per formular clarament el problema.",
+                  "Incorrecta: idear és generar moltes solucions possibles sense jutjar-les, una vegada definit el problema.",
+                  "Incorrecta: provar és validar les solucions amb usuaris reals i ajustar-les segons el feedback."
+            ]
+      },
+      {
+            "id": 32,
+            "topic": "3.1 · Design Thinking",
+            "q": "Després de comprendre les necessitats dels usuaris i definir el problema, un equip genera moltes alternatives sense descartar-les ni jutjar-les. Quina fase està aplicant?",
+            "options": [
+                  "Prototipar.",
+                  "Empatitzar.",
+                  "Idear.",
+                  "Definir."
+            ],
+            "correct": 2,
+            "explanations": [
+                  "Incorrecta: prototipar consisteix a crear models o versions bàsiques d’una solució, no a generar inicialment moltes idees.",
+                  "Incorrecta: empatitzar és comprendre l’usuari i les seves necessitats.",
+                  "Correcta: idear consisteix a generar moltes idees possibles sense jutjar-les.",
+                  "Incorrecta: definir sintetitza la informació per delimitar el problema; no és la fase de generació d’alternatives."
+            ]
+      },
+      {
+            "id": 33,
+            "topic": "3.1 · Design Thinking",
+            "q": "Un grup construeix una versió bàsica d’una solució per poder-la examinar abans de presentar-la a persones usuàries. Quina fase descriu aquesta acció?",
+            "options": [
+                  "Definir.",
+                  "Idear.",
+                  "Prototipar.",
+                  "Empatitzar."
+            ],
+            "correct": 2,
+            "explanations": [
+                  "Incorrecta: definir concreta el problema a partir de la informació recollida.",
+                  "Incorrecta: idear produeix alternatives; encara no implica construir-ne una versió tangible o bàsica.",
+                  "Correcta: prototipar és crear models o versions bàsiques de la solució per testar-les.",
+                  "Incorrecta: empatitzar és entendre l’usuari, les seves motivacions i els seus problemes."
+            ]
+      },
+      {
+            "id": 34,
+            "topic": "3.1 · Design Thinking",
+            "q": "Un prototip ja s’ha construït. L’equip el posa en mans d’usuaris reals, recull comentaris i introdueix ajustos. Quina fase és?",
+            "options": [
+                  "Provar.",
+                  "Idear.",
+                  "Definir.",
+                  "Empatitzar exclusivament, perquè ja no es poden modificar les solucions."
+            ],
+            "correct": 0,
+            "explanations": [
+                  "Correcta: provar valida les solucions amb usuaris reals i les ajusta a partir del feedback.",
+                  "Incorrecta: idear és generar opcions possibles sense jutjar-les, no validar un prototip.",
+                  "Incorrecta: definir és concretar el problema; el cas ja es troba en la validació d’una solució.",
+                  "Incorrecta: la comprensió de l’usuari és important, però la fase descrita explícitament és provar; a més, el procés permet ajustar les solucions."
+            ]
+      },
+      {
+            "id": 35,
+            "topic": "3.1 · Design Thinking",
+            "q": "Quina seqüència de fases reprodueix l’ordre principal presentat als apunts?",
+            "options": [
+                  "Idear → empatitzar → prototipar → definir → provar.",
+                  "Empatitzar → definir → idear → prototipar → provar.",
+                  "Definir → provar → empatitzar → idear → prototipar.",
+                  "Empatitzar → prototipar → provar → definir → idear."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: situa la generació d’idees abans de comprendre i definir el problema, alterant l’ordre presentat.",
+                  "Correcta: és la seqüència de cinc fases del document: entendre l’usuari, delimitar el problema, generar idees, crear models i validar-los.",
+                  "Incorrecta: col·loca la validació abans de comprendre i idear, i no respecta l’ordre principal.",
+                  "Incorrecta: prototipa i prova abans de definir i idear, de manera que no segueix la seqüència dels apunts."
+            ]
+      },
+      {
+            "id": 36,
+            "topic": "3.1 · Design Thinking",
+            "q": "Quina afirmació resumeix millor per què Design Thinking no s’ha d’entendre com un procediment rígid i lineal?",
+            "options": [
+                  "Perquè elimina les fases i deixa que cada participant actuï sense cap estructura.",
+                  "Perquè combina una estructura de fases amb iteració: es prova, es falla, s’aprèn i es millora contínuament.",
+                  "Perquè només es pot aplicar a productes físics i no a serveis o processos.",
+                  "Perquè substitueix la comprensió de les persones per l’avaluació exclusiva de costos."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: els apunts el descriuen com una manera estructurada, encara que flexible, de resoldre problemes complexos.",
+                  "Correcta: la característica interactiva implica que el procés no és lineal i incorpora prova, error, aprenentatge i millora contínua.",
+                  "Incorrecta: la metodologia s’utilitza en productes, serveis i processos i és aplicable pràcticament a qualsevol àmbit.",
+                  "Incorrecta: la metodologia és centrada en les persones i parteix de l’empatia amb l’usuari final."
+            ]
+      },
+      {
+            "id": 37,
+            "topic": "3.1 · Design Thinking",
+            "q": "Un centre educatiu vol millorar l’experiència de la biblioteca. Quin enfocament és més coherent amb el Design Thinking descrit?",
+            "options": [
+                  "Decidir primer la solució que prefereix la direcció i demanar als estudiants que la valorin al final.",
+                  "Entendre les motivacions i dificultats dels estudiants, definir el problema, generar idees, prototipar i provar-les amb usuaris.",
+                  "Comprar directament el producte més innovador del mercat sense observar l’ús que en fan els estudiants.",
+                  "Limitar el projecte a una sessió de pluja d’idees i considerar-la equivalent a totes les fases."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: parteix de la preferència de la direcció i deixa l’usuari fora de la comprensió inicial del problema.",
+                  "Correcta: aplica les cinc fases i manté el focus en l’experiència i les necessitats de l’usuari final.",
+                  "Incorrecta: no comprèn l’usuari ni defineix el problema; tampoc incorpora prototipatge i prova.",
+                  "Incorrecta: idear és només una de les cinc fases i no substitueix l’empatia, la definició, el prototipatge i la prova."
+            ]
+      },
+      {
+            "id": 38,
+            "topic": "3 · Logotip i proposta de valor",
+            "q": "Una empresa dissenya un símbol visual que permet identificar-la, reconèixer-la i distingir-la d’altres marques. Quina funció del logotip està descrivint?",
+            "options": [
+                  "Identificar l’empresa, marca o producte i facilitar-ne el reconeixement i la diferenciació respecte de la competència.",
+                  "Explicar íntegrament el procés de producció i garantir que el producte sigui innovador.",
+                  "Substituir la proposta de valor i demostrar per si mateix quines necessitats cobreix el producte.",
+                  "Classificar l’empresa segons el grup de titulació del personal que hi treballa."
+            ],
+            "correct": 0,
+            "explanations": [
+                  "Correcta: és la definició del logotip dels apunts: element gràfic identificador que facilita reconeixement i diferenciació.",
+                  "Incorrecta: el document no atribueix al logotip la funció d’explicar el procés productiu ni de garantir innovació.",
+                  "Incorrecta: el logotip comunica identitat i ajuda a reconèixer la marca, però no substitueix l’anàlisi de la proposta de valor.",
+                  "Incorrecta: la classificació de titulacions correspon a l’accés a l’ocupació pública, no a la funció del logotip."
+            ]
+      },
+      {
+            "id": 39,
+            "topic": "3 · Logotip i proposta de valor",
+            "q": "Segons els apunts, quin criteri hauria de complir un bon logotip més enllà de permetre identificar visualment l’empresa?",
+            "options": [
+                  "Ha de contenir una descripció exhaustiva de tots els serveis i preus.",
+                  "Ha de transmetre la personalitat de l’empresa i ser fàcil de recordar.",
+                  "Ha de representar necessàriament el producte de manera literal i detallada.",
+                  "Ha de canviar cada vegada que l’empresa modifica el canal de distribució."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: no s’exigeix incorporar tota la informació comercial en el logotip.",
+                  "Correcta: els apunts assenyalen expressament aquests dos criteris: transmetre la personalitat de l’empresa i ser memorable.",
+                  "Incorrecta: el document no imposa una representació literal ni detallada del producte.",
+                  "Incorrecta: no s’estableix cap obligació de canviar el logotip davant cada modificació del canal de distribució."
+            ]
+      },
+      {
+            "id": 40,
+            "topic": "3 · Logotip i proposta de valor",
+            "q": "En valorar una idea de negoci, una persona afirma que el més important és descriure exactament quin objecte vendrà. Quina correcció reflecteix millor el plantejament dels apunts?",
+            "options": [
+                  "La idea de negoci s’ha de centrar exclusivament en el cost de fabricar l’objecte.",
+                  "El més important no és el producte en si, sinó el valor que hi ha al darrere i els beneficis que aporta al client.",
+                  "La proposta de valor equival al logotip perquè tots dos identifiquen visualment l’oferta.",
+                  "La proposta de valor només es pot determinar després de constituir legalment l’empresa."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: el document no defineix la proposta de valor com el cost de fabricació.",
+                  "Correcta: l’apartat afirma que allò important en la idea de negoci no és el producte que es vendrà, sinó el valor que hi ha al darrere.",
+                  "Incorrecta: el logotip és un element gràfic d’identificació; la proposta de valor explica per què l’oferta és valuosa per als clients.",
+                  "Incorrecta: els apunts proposen preguntes per pensar la proposta de valor de la idea, sense exigir haver constituït prèviament l’empresa."
+            ]
+      },
+      {
+            "id": 41,
+            "topic": "3 · Logotip i proposta de valor",
+            "q": "Quin conjunt de preguntes és el més directament orientat a identificar la proposta de valor segons el material?",
+            "options": [
+                  "Quants treballadors contractarem, quin serà l’organigrama i quins mèrits tenen?",
+                  "Per què es vendrà, què oferim perquè el client ho compri, què ho fa diferent i quines necessitats i beneficis implica?",
+                  "Quin grup funcionarial correspon, quin procés selectiu s’aplica i quina titulació es requereix?",
+                  "Quin és el nostre horari, quina zona de confort tenim i quantes fases té el procés d’innovació?"
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: aquestes qüestions poden relacionar-se amb organització i personal, però no són les preguntes de proposta de valor enumerades.",
+                  "Correcta: recull els eixos del document: motiu de compra, oferta al client, diferència, necessitats cobertes i beneficis aportats.",
+                  "Incorrecta: són qüestions d’accés a l’Administració pública, no d’anàlisi del valor per al client.",
+                  "Incorrecta: barreja qüestions laborals i de zona de confort, però no identifica el valor que justifica la compra."
+            ]
+      },
+      {
+            "id": 42,
+            "topic": "3 · Logotip i proposta de valor",
+            "q": "Un producte és tècnicament semblant al dels competidors. L’equip vol justificar per què els clients l’haurien de comprar. Quina anàlisi respon millor a la proposta de valor?",
+            "options": [
+                  "Descriure només les característiques físiques, sense relacionar-les amb cap necessitat del client.",
+                  "Identificar quina necessitat cobreix, què el fa diferent i quins beneficis obté el client en comprar-lo.",
+                  "Enumerar únicament les titulacions dels treballadors que el fabriquen.",
+                  "Concentrar-se en el nom de marca i considerar que la identitat gràfica explica tots els beneficis."
+            ],
+            "correct": 1,
+            "explanations": [
+                  "Incorrecta: les característiques del producte per si soles no expliquen el valor que hi ha al darrere ni per què es compra.",
+                  "Correcta: connecta diferència, necessitat coberta i beneficis per al client, que són preguntes centrals de la proposta de valor.",
+                  "Incorrecta: les titulacions del personal no responen directament a la pregunta de per què el client compraria el producte.",
+                  "Incorrecta: el logotip ajuda a identificar i diferenciar la marca, però no substitueix la formulació dels beneficis i necessitats cobertes."
+            ]
+      }
+];
+
+    const state = {
+      queue: [],
+      cycle: 1,
+      questionCount: 0,
+      streak: 0,
+      targetStreak: QUIZ_CONFIG.targetStreak,
+      timeLimitSeconds: QUIZ_CONFIG.timeLimitMinutes * 60,
+      remainingSeconds: QUIZ_CONFIG.timeLimitMinutes * 60,
+      deadline: null,
+      correctCount: 0,
+      wrongCount: 0,
+      points: 0,
+      answeredCurrent: false,
+      milestones: [],
+      wrongHistory: []
+    };
+
+    let introScreen, quizScreen, summaryScreen;
+    let startBtn, quitBtn, nextBtn, restartBtn, homeBtn;
+    let hudQnum, hudStreak, hudPoints, hudGrade, hudCounts, hudTimer, timerStat;
+    let timerInterval = null;
+    let streakPct, streakFill;
+    let qTopic, qIdLabel, qCycleLabel, qText, qSvgContainer, qOptions;
+    let feedbackBox, feedbackTitle, feedbackMain, feedbackReasons;
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    function formatCaNumber(num, decimals) {
+      const d = typeof decimals === "number" ? decimals : 2;
+      return num.toFixed(d).replace(".", ",");
+    }
+
+    function calcGrade(points, totalQ) {
+      if (totalQ <= 0) return 0;
+      const raw = (points / (totalQ * QUIZ_CONFIG.pointsCorrect)) * 10;
+      return Math.max(0, raw);
+    }
+
+    function refillQueue() {
+      state.queue = shuffleArray(QUESTION_BANK).map(function (item) {
+        const wrapped = item.options.map(function (text, idx) {
+          return {
+            text: text,
+            explanation: item.explanations[idx],
+            isCorrect: idx === item.correct
+          };
+        });
+        return {
+          id: item.id,
+          topic: item.topic,
+          q: item.q,
+          svgType: item.svgType || null,
+          options: shuffleArray(wrapped)
+        };
+      });
+    }
+
+    function formatTime(totalSeconds) {
+      const safeSeconds = Math.max(0, totalSeconds);
+      const minutes = Math.floor(safeSeconds / 60);
+      const seconds = safeSeconds % 60;
+      return String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+    }
+
+    function stopTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      hudTimer.textContent = formatTime(state.remainingSeconds);
+      timerStat.classList.toggle("is-warning", state.remainingSeconds <= 5 * 60 && state.remainingSeconds > 60);
+      timerStat.classList.toggle("is-danger", state.remainingSeconds <= 60);
+      hudTimer.setAttribute("aria-label", "Temps restant: " + formatTime(state.remainingSeconds));
+    }
+
+    function tickTimer() {
+      if (!state.deadline) return;
+      state.remainingSeconds = Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000));
+      updateTimerDisplay();
+
+      if (state.remainingSeconds <= 0) {
+        stopTimer();
+        state.deadline = null;
+        showSummary("time");
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.remainingSeconds = state.timeLimitSeconds;
+      state.deadline = Date.now() + state.timeLimitSeconds * 1000;
+      updateTimerDisplay();
+      timerInterval = setInterval(tickTimer, 250);
+    }
+
+    function resetState() {
+      stopTimer();
+      state.deadline = null;
+      state.remainingSeconds = state.timeLimitSeconds;
+      state.cycle = 1;
+      state.questionCount = 0;
+      state.streak = 0;
+      state.correctCount = 0;
+      state.wrongCount = 0;
+      state.points = 0;
+      state.answeredCurrent = false;
+      state.milestones = [];
+      state.wrongHistory = [];
+      refillQueue();
+    }
+
+    function updateHUD() {
+      hudQnum.textContent = String(state.questionCount);
+      hudStreak.textContent = state.streak + " / " + state.targetStreak;
+      hudPoints.textContent = formatCaNumber(state.points, 1);
+      const currentGrade = calcGrade(state.points, state.questionCount);
+      hudGrade.textContent = formatCaNumber(currentGrade, 2);
+      hudCounts.textContent = state.correctCount + "✓ · " + state.wrongCount + "✗";
+      updateTimerDisplay();
+
+      const pct = Math.min(100, Math.round((state.streak / state.targetStreak) * 100));
+      streakPct.textContent = pct + "%";
+      streakFill.style.width = pct + "%";
+    }
+
+    function renderNextQuestion() {
+      if (state.queue.length === 0) {
+        state.cycle += 1;
+        refillQueue();
+      }
+
+      const currentQ = state.queue.pop();
+      state.questionCount += 1;
+      state.answeredCurrent = false;
+      nextBtn.disabled = true;
+
+      feedbackBox.className = "feedback-box";
+      feedbackTitle.textContent = "";
+      feedbackMain.textContent = "";
+      feedbackReasons.innerHTML = "";
+
+      qTopic.textContent = currentQ.topic;
+      qIdLabel.textContent = "Pregunta del banc #" + currentQ.id;
+      qCycleLabel.textContent = state.cycle > 1 ? "· Volta " + state.cycle + " (banc re-barrejat)" : "";
+      qText.textContent = currentQ.q;
+
+      if (currentQ.svgType) {
+        qSvgContainer.innerHTML = renderFaceSVG(currentQ.svgType);
+        qSvgContainer.classList.remove("hidden");
+      } else {
+        qSvgContainer.innerHTML = "";
+        qSvgContainer.classList.add("hidden");
+      }
+        qOptions.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      currentQ.options.forEach(function (opt, idx) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.innerHTML = '<span class="option-key">' + letters[idx] + '.</span><span>' + opt.text + "</span>";
+        btn.addEventListener("click", function () {
+          handleAnswer(currentQ, idx, letters[idx]);
+        });
+        qOptions.appendChild(btn);
+      });
+
+      updateHUD();
+    }
+
+    function handleAnswer(currentQ, chosenIdx, chosenLetter) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+
+      const allButtons = qOptions.querySelectorAll(".option-btn");
+      allButtons.forEach(function (b) {
+        b.disabled = true;
+      });
+
+      const chosenOpt = currentQ.options[chosenIdx];
+      const correctIdx = currentQ.options.findIndex(function (o) {
+        return o.isCorrect;
+      });
+      const correctOpt = currentQ.options[correctIdx];
+      const letters = ["A", "B", "C", "D"];
+
+      if (chosenOpt.isCorrect) {
+        allButtons[chosenIdx].classList.add("correct");
+        state.correctCount += 1;
+        state.points += QUIZ_CONFIG.pointsCorrect;
+        state.streak += 1;
+
+        feedbackBox.classList.add("is-correct", "show");
+        feedbackTitle.textContent = "✓ Correcte (+" + formatCaNumber(QUIZ_CONFIG.pointsCorrect, 1) + " punts) · Ratxa: " + state.streak + "/" + state.targetStreak;
+        feedbackMain.textContent = correctOpt.explanation;
+      } else {
+        allButtons[chosenIdx].classList.add("wrong");
+        allButtons[correctIdx].classList.add("correct");
+        state.wrongCount += 1;
+        state.points -= QUIZ_CONFIG.pointsWrong;
+        const previousStreak = state.streak;
+        state.streak = 0;
+
+        feedbackBox.classList.add("is-wrong", "show");
+        feedbackTitle.textContent = "✗ Incorrecte (-" + formatCaNumber(QUIZ_CONFIG.pointsWrong, 1) + " punts) · La ratxa de " + previousStreak + " ha tornat a 0";
+        feedbackMain.textContent = 'La resposta correcta era la ' + letters[correctIdx] + ': "' + correctOpt.text + '".';
+
+        currentQ.options.forEach(function (opt, idx) {
+          if (!opt.isCorrect) {
+            const li = document.createElement("li");
+            const tag = idx === chosenIdx ? " [La teva tria]" : "";
+            li.innerHTML = "<strong>Opció " + letters[idx] + tag + ":</strong> " + opt.explanation;
+            feedbackReasons.appendChild(li);
+          }
+        });
+
+        state.wrongHistory.push({
+          qNum: state.questionCount,
+          topic: currentQ.topic,
+          qText: currentQ.q,
+          svgType: currentQ.svgType,
+          chosenText: chosenLetter + ". " + chosenOpt.text,
+          correctText: letters[correctIdx] + ". " + correctOpt.text,
+          wrongReason: chosenOpt.explanation,
+          correctReason: correctOpt.explanation
+        });
+      }
+
+      if (state.questionCount % 10 === 0) {
+        state.milestones.push({
+          qNum: state.questionCount,
+          right: state.correctCount,
+          wrong: state.wrongCount,
+          points: state.points,
+          grade: calcGrade(state.points, state.questionCount)
+        });
+      }
+
+      updateHUD();
+
+      if (state.streak >= state.targetStreak) {
+        nextBtn.textContent = "Has assolit la ratxa! Veure resum →";
+      } else {
+        nextBtn.textContent = "Següent pregunta →";
+      }
+      nextBtn.disabled = false;
+    }
+
+    function showSummary(reason) {
+      stopTimer();
+      state.deadline = null;
+      quizScreen.classList.add("hidden");
+      introScreen.classList.add("hidden");
+      summaryScreen.classList.remove("hidden");
+
+      const finalGrade = calcGrade(state.points, state.questionCount);
+
+      document.getElementById("summary-title").textContent =
+        reason === "streak"
+          ? "Enhorabona! Has completat " + state.targetStreak + " preguntes seguides correctes"
+          : reason === "time"
+            ? "S'ha acabat el temps"
+            : "Examen finalitzat abans d'hora";
+
+      document.getElementById("summary-subtitle").textContent =
+        reason === "streak"
+          ? "Has assolit l'objectiu de " + state.targetStreak + " encerts consecutius després de " + state.questionCount + " preguntes respostes."
+          : reason === "time"
+            ? "El temps s'ha exhaurit després de respondre " + state.questionCount + " preguntes (ratxa final: " + state.streak + "/" + state.targetStreak + ")."
+            : "Has tancat el qüestionari després de respondre " + state.questionCount + " preguntes (ratxa final: " + state.streak + "/" + state.targetStreak + ").";
+
+      document.getElementById("sum-total").textContent = state.questionCount + " preguntes";
+      document.getElementById("sum-right-wrong").textContent =
+        state.correctCount + " encerts · " + state.wrongCount + " errades";
+      document.getElementById("sum-points").textContent = formatCaNumber(state.points, 1) + " punts";
+      document.getElementById("sum-final-grade").textContent = formatCaNumber(finalGrade, 2) + " / 10";
+
+      const tbody = document.getElementById("milestones-body");
+      tbody.innerHTML = "";
+
+      if (state.milestones.length === 0 && state.questionCount === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="color: var(--muted);">Encara no has respost cap pregunta.</td></tr>';
+      } else {
+        state.milestones.forEach(function (m) {
+          const tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td><strong>Pregunta " + m.qNum + "</strong></td>" +
+            "<td>" + m.right + "✓ · " + m.wrong + "✗</td>" +
+            "<td>" + formatCaNumber(m.points, 1) + "</td>" +
+            "<td><strong>" + formatCaNumber(m.grade, 2) + " / 10</strong></td>";
+          tbody.appendChild(tr);
+        });
+
+        if (state.questionCount > 0 && state.questionCount % 10 !== 0) {
+          const trFinal = document.createElement("tr");
+          trFinal.innerHTML =
+            "<td><strong>Final (Pregunta " + state.questionCount + ")</strong></td>" +
+            "<td>" + state.correctCount + "✓ · " + state.wrongCount + "✗</td>" +
+            "<td>" + formatCaNumber(state.points, 1) + "</td>" +
+            "<td><strong>" + formatCaNumber(finalGrade, 2) + " / 10</strong></td>";
+          tbody.appendChild(trFinal);
+        }
+      }
+
+      const reviewContainer = document.getElementById("wrong-review-container");
+      reviewContainer.innerHTML = "";
+
+      if (state.wrongHistory.length === 0) {
+        reviewContainer.innerHTML = '<p style="color: var(--success);">No has tingut cap resposta incorrecta en aquest intent!</p>';
+      } else {
+        state.wrongHistory.forEach(function (item) {
+          const div = document.createElement("div");
+          div.className = "review-item";
+          div.innerHTML =
+            '<div class="q-title">Pregunta #' + item.qNum + ' · <span style="color: var(--primary); font-weight: 600;">' + item.topic + "</span></div>" +
+            '<p style="margin-bottom: 10px;">' + item.qText + "</p>" +
+            '<p style="margin-bottom: 6px;"><span class="pill-err">La teva resposta:</span> ' + item.chosenText + "</p>" +
+            '<p style="margin-bottom: 8px; font-size: 0.92rem; color: var(--muted);"><strong>Per què va fallar:</strong> ' + item.wrongReason + "</p>" +
+            '<p style="margin-bottom: 4px;"><span class="pill-ok">Resposta correcta:</span> ' + item.correctText + "</p>" +
+            '<p style="font-size: 0.92rem; color: var(--muted);"><strong>Explicació:</strong> ' + item.correctReason + "</p>";
+          reviewContainer.appendChild(div);
+        });
+      }
+    }
+
+    function startExam() {
+      if (!Array.isArray(QUESTION_BANK) || QUESTION_BANK.length === 0) {
+        alert("Encara no has afegit cap pregunta. Completa el banc QUESTION_BANK abans d'iniciar el qüestionari.");
+        return;
+      }
+      resetState();
+      introScreen.classList.add("hidden");
+      summaryScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      renderNextQuestion();
+      startTimer();
+    }
+
+    function applyQuizConfig() {
+      document.title = QUIZ_CONFIG.title;
+      document.getElementById("intro-title").textContent = QUIZ_CONFIG.title;
+      document.getElementById("intro-badge").textContent = QUIZ_CONFIG.badge || "QÜESTIONARI";
+      const questionCount = QUESTION_BANK.length;
+      document.getElementById("intro-description").textContent =
+        (QUIZ_CONFIG.description || "Respon les preguntes del qüestionari.") +
+        (questionCount > 0 ? " Banc de " + questionCount + " preguntes." : " Encara no hi ha preguntes: afegeix-les a QUESTION_BANK per activar el qüestionari.");
+      document.getElementById("start-btn").disabled = questionCount === 0;
+      document.getElementById("start-btn").textContent = questionCount === 0 ? "Afegeix preguntes per començar" : "Començar el qüestionari";
+      document.getElementById("restart-btn").disabled = questionCount === 0;
+      document.querySelector(".streak-header span:first-child").textContent = "Objectiu: " + QUIZ_CONFIG.targetStreak + " respostes seguides correctes";
+      document.getElementById("hud-streak").textContent = "0 / " + QUIZ_CONFIG.targetStreak;
+
+      const motivationalQuotes = [
+        "«No cal saber-ho tot avui: només avançar una mica més que ahir.»",
+        "«La constància transforma els petits esforços en grans resultats.»",
+        "«Equivocar-se forma part d'aprendre. Continua intentant-ho!»",
+        "«Confia en la preparació que has fet: estàs més a prop del teu objectiu.»",
+        "«Cada pregunta és una oportunitat per demostrar el que saps i aprendre una mica més.»",
+        "«Ves pas a pas, mantén la calma i dona el millor de tu.»",
+        "«L'èxit és la suma de petits esforços repetits cada dia.»",
+        "«Respira, concentra't i recorda tot el que has après.»",
+        "«No et rendeixis: la perseverança també és una forma d'intel·ligència.»",
+        "«Avui és un bon dia per superar els teus propis límits.»"
+      ];
+      document.getElementById("motivation-quote").textContent =
+        motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
+
+      document.getElementById("rule-streak-title").textContent = "Condició de sortida: " + QUIZ_CONFIG.targetStreak + " seguides";
+      document.getElementById("rule-streak-text").innerHTML = "El qüestionari s'acaba quan encertis <strong>" + QUIZ_CONFIG.targetStreak + " preguntes consecutives</strong>. Si en falles una, la ratxa torna a 0 i continues.";
+      document.getElementById("rule-timer-title").textContent = "Temporitzador: " + QUIZ_CONFIG.timeLimitMinutes + " minuts";
+      document.getElementById("rule-timer-text").textContent = "Tens " + QUIZ_CONFIG.timeLimitMinutes + " minuts. El compte enrere comença en iniciar el qüestionari i, quan arriba a zero, es tanca automàticament i mostra els resultats.";
+      document.getElementById("rule-random-text").textContent = "Quan afegeixis preguntes, tant les preguntes com les quatre opcions es barrejaran a cada execució. Si s'esgota el banc sense assolir la ratxa, es tornarà a barrejar.";
+      document.getElementById("rule-points-title").textContent = "Puntuació: +" + formatCaNumber(QUIZ_CONFIG.pointsCorrect, 1) + " / -" + formatCaNumber(QUIZ_CONFIG.pointsWrong, 1);
+      document.getElementById("rule-points-text").innerHTML = "Cada encert suma <strong>+" + formatCaNumber(QUIZ_CONFIG.pointsCorrect, 1) + " punts</strong> i cada errada resta <strong>" + formatCaNumber(QUIZ_CONFIG.pointsWrong, 1) + " punts</strong>. La nota es calcula proporcionalment sobre 10.";
+    }
+
+    function initApp() {
+      applyQuizConfig();
+      introScreen = document.getElementById("intro-screen");
+      quizScreen = document.getElementById("quiz-screen");
+      summaryScreen = document.getElementById("summary-screen");
+
+      startBtn = document.getElementById("start-btn");
+      quitBtn = document.getElementById("quit-btn");
+      nextBtn = document.getElementById("next-btn");
+      restartBtn = document.getElementById("restart-btn");
+      homeBtn = document.getElementById("home-btn");
+
+      hudQnum = document.getElementById("hud-qnum");
+      hudStreak = document.getElementById("hud-streak");
+      hudPoints = document.getElementById("hud-points");
+      hudGrade = document.getElementById("hud-grade");
+      hudCounts = document.getElementById("hud-counts");
+      hudTimer = document.getElementById("hud-timer");
+      timerStat = document.getElementById("timer-stat");
+
+      streakPct = document.getElementById("streak-pct");
+      streakFill = document.getElementById("streak-fill");
+
+      qTopic = document.getElementById("q-topic");
+      qIdLabel = document.getElementById("q-id-label");
+      qCycleLabel = document.getElementById("q-cycle-label");
+      qText = document.getElementById("q-text");
+      qSvgContainer = document.getElementById("q-svg-container");
+      qOptions = document.getElementById("q-options");
+
+      feedbackBox = document.getElementById("feedback-box");
+      feedbackTitle = document.getElementById("feedback-title");
+      feedbackMain = document.getElementById("feedback-main");
+      feedbackReasons = document.getElementById("feedback-reasons");
+
+      startBtn.addEventListener("click", startExam);
+      restartBtn.addEventListener("click", startExam);
+
+      homeBtn.addEventListener("click", function () {
+        stopTimer();
+        state.deadline = null;
+        summaryScreen.classList.add("hidden");
+        quizScreen.classList.add("hidden");
+        introScreen.classList.remove("hidden");
+      });
+
+      quitBtn.addEventListener("click", function () {
+        showSummary("quit");
+      });
+
+      nextBtn.addEventListener("click", function () {
+        if (!state.answeredCurrent) return;
+        if (state.streak >= state.targetStreak) {
+          showSummary("streak");
+        } else {
+          renderNextQuestion();
+        }
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
